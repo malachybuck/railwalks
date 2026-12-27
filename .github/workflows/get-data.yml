@@ -49,4 +49,11 @@ jobs:
       - run: pip install -r requirements.txt
       # One page only. It is used here and then thrown away, never published.
       - run: python -u scripts/fetch_swc.py --list-only --refresh-list
-      - run: python scripts/describe_swc.py
+      - run: python scripts/extract_swc.py
+      - name: Save the walks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Update walks"
+          git push
