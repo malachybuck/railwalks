@@ -99,16 +99,13 @@ London Charing Cross,9100TUNWELL,TBW,57,4.0,0,Southeastern
 London Charing Cross,9100TONBDG,TON,43,6.0,0,Southeastern
 London Charing Cross,9100WADHRST,WAD,63,2.0,0,Southeastern
 London Charing Cross,9100WMALING,WMA,54,1.7,0,Southeastern
-London Charing Cross,9100WINCHLS,WSE,132,2.0,2,
 London Charing Cross,9100WTRNGBY,WTR,70,2.3,1,
 London Charing Cross,9100WYEE,WYE,90,1.0,0,Southeastern
 London Charing Cross,9100YALDING,YAL,66,2.3,1,
-London Euston,9100BAMFORD,BAM,202,1.3,3,
 London Euston,9100BERKHMD,BKM,34,4.0,0,West Midlands Trains
 London Euston,9100BOWBRKH,BWB,62,1.0,1,
 London Euston,9100CHDNGTN,CED,48,2.0,0,West Midlands Trains
 London Euston,9100HAGLEY,HAG,143,2.3,2,
-London Euston,9100HATHRSG,HSG,198,1.3,3,
 London Euston,9100LDLNGTN,LID,77,1.0,1,
 London Euston,9100MACLSFD,MAC,109,1.0,0,Avanti West Coast
 London Euston,9100STWRTBY,SWR,84,1.0,1,
@@ -116,6 +113,7 @@ London Euston,9100TRING,TRI,40,4.0,0,West Midlands Trains
 London Euston,9100WOBURNS,WOB,67,1.0,1,
 London Euston,9100WLVR,WOL,47,2.0,0,West Midlands Trains
 London Fenchurch Street,9100BENFLET,BEF,43,2.3,0,c2c
+London Fenchurch Street,9100LAINDON,LAI,32,2.0,0,c2c
 London Fenchurch Street,9100LHONSEA,LES,47,2.3,0,c2c
 London Fenchurch Street,9100RNHAME,RNM,24,2.0,0,c2c
 London Fenchurch Street,9100TLBYTWN,TIL,40,2.0,0,c2c
@@ -134,6 +132,7 @@ London Kings Cross,9100SNDY,SDY,59,2.3,1,
 London Liverpool Street,9100AUDLEYE,AUD,57,2.0,0,Greater Anglia
 London Liverpool Street,9100BENFLET,BEF,45,1.7,0,c2c
 London Liverpool Street,9100BURES,BUE,97,1.3,1,
+London Liverpool Street,9100BROXBRN,BXB,29,4.0,0,Greater Anglia
 London Liverpool Street,9100CAMBDGE,CBG,79,2.0,0,Greater Anglia
 London Liverpool Street,9100CHESHNT,CHN,24,4.0,0,Greater Anglia
 London Liverpool Street,9100CLACTON,CLT,86,1.0,0,Greater Anglia
@@ -141,6 +140,7 @@ London Liverpool Street,9100CHPWKSC,CWC,91,1.3,1,
 London Liverpool Street,9100GTCHSFD,GRC,67,1.0,0,Greater Anglia
 London Liverpool Street,9100INGTSTN,INT,27,2.0,0,Greater Anglia
 London Liverpool Street,9100KELVEDN,KEL,49,2.0,0,Greater Anglia
+London Liverpool Street,9100LAINDON,LAI,36,1.7,0,c2c
 London Liverpool Street,9100MELTON,MES,95,1.3,1,
 London Liverpool Street,9100MANNGTR,MNG,55,3.0,0,Greater Anglia
 London Liverpool Street,9100MANRPK,MNP,14,8.0,0,Elizabeth line
@@ -157,14 +157,20 @@ London Liverpool Street,9100WONNAZE,WON,95,1.3,1,
 London Marylebone,9100AYLSPWY,AVP,66,1.0,0,Chiltern Railways
 London Marylebone,9100BNBR,BAN,66,2.0,0,Chiltern Railways
 London Marylebone,9100BCNSFLD,BCF,36,3.0,0,Chiltern Railways
+London Marylebone,9100GERRDSX,GER,27,3.0,0,Chiltern Railways
 London Marylebone,9100GTMSNDN,GMN,43,1.0,0,Chiltern Railways
+London Marylebone,9100HADMATP,HDM,39,3.0,0,Chiltern Railways
+London Marylebone,9100ISLIP,ISP,78,0.7,0,Chiltern Railways
 London Marylebone,9100KINSSTN,KGS,61,0.7,0,Chiltern Railways
 London Marylebone,9100LTLKMBL,LTK,73,1.0,0,Chiltern Railways
 London Marylebone,9100OXFD,OXF,88,2.0,0,Chiltern Railways
+London Marylebone,9100PRINRIS,PRR,55,2.0,0,Chiltern Railways
+London Marylebone,9100SUNDRTN,SDR,59,1.0,0,Chiltern Railways
 London Marylebone,9100WENDOVR,WND,49,1.0,0,Chiltern Railways
 London Paddington,9100ASHH,ASH,89,2.3,2,
 London Paddington,9100BEDYN,BDW,80,1.3,1,
 London Paddington,9100BRDFDOA,BOA,107,3.3,1,
+London Paddington,9100BRUTON,BRU,138,1.3,1,
 London Paddington,9100BATHSPA,BTH,77,2.3,0,GWR
 London Paddington,9100CHOLSEY,CHO,62,2.0,0,GWR
 London Paddington,9100CCARY,CLC,96,1.0,0,GWR
@@ -190,6 +196,7 @@ London Paddington,9100PEWSEY,PEW,62,0.7,0,GWR
 London Paddington,9100RDNG4AB,RDG,23,8.7,0,GWR
 London Paddington,9100SHPLAKE,SHI,44,2.3,1,
 London Paddington,9100SLOUGH,SLO,23,4.0,0,Elizabeth line
+London Paddington,9100WDRYTON,WDT,22,3.3,0,Elizabeth line
 London Paddington,9100WSTBRYW,WSB,80,0.7,0,GWR
 London St Pancras,9100ASHFKY,AFK,38,2.0,0,Southeastern
 London St Pancras,9100BAMFORD,BAM,153,1.3,1,
@@ -244,14 +251,13 @@ London Victoria,9100BERWICK,BRK,105,2.3,1,
 London Victoria,9100BURGESH,BUG,53,2.0,0,Southern
 London Victoria,9100BOXHAWH,BXW,56,1.0,0,Southern
 London Victoria,9100CHRSTSH,CHH,65,2.3,1,
-London Victoria,9100CLMN,CIL,120,1.3,3,
 London Victoria,9100CRYSTLP,CYP,31,4.0,0,Southern
 London Victoria,9100DARTFD,DFD,52,2.0,0,Southeastern
 London Victoria,9100DORKING,DKG,58,2.0,0,Southern
 London Victoria,9100DORMANS,DMS,54,2.0,0,Southern
 London Victoria,9100DOVERP,DVP,119,1.0,0,Southeastern
 London Victoria,9100EBOURNE,EBN,85,2.0,0,Southern
-London Victoria,9100EDNB,EBR,68,1.3,1,
+London Victoria,9100EDNT,EBT,51,1.3,1,
 London Victoria,9100EGRNSTD,EGR,60,2.0,0,Southern
 London Victoria,9100EARLSWD,ELD,48,4.3,1,
 London Victoria,9100EYNSFD,EYN,46,2.3,1,
@@ -293,21 +299,19 @@ London Victoria,9100WHYTELF,WHY,41,2.3,1,
 London Victoria,9100WMALING,WMA,53,2.0,0,Southeastern
 London Victoria,9100WLDNGHM,WOH,36,2.0,0,Southern
 London Victoria,9100WVLSFLD,WVF,48,2.0,0,Southern
-London Victoria,9100WYEE,WYE,113,1.3,3,
 London Waterloo,9100ASHVALE,AHV,50,2.0,0,South Western Railway
 London Waterloo,9100ALTON,AON,74,2.0,0,South Western Railway
 London Waterloo,9100ASHH,ASH,54,2.3,1,
 London Waterloo,9100BCKWATR,BAW,67,2.3,1,
 London Waterloo,9100BKNHRST,BCU,91,2.0,0,South Western Railway
 London Waterloo,9100BRDFDOA,BOA,157,3.0,1,
-London Waterloo,9100BATHSPA,BTH,145,2.7,2,
 London Waterloo,9100BNTEY,BTY,68,1.0,0,South Western Railway
 London Waterloo,9100BOXHAWH,BXW,48,1.0,0,South Western Railway
 London Waterloo,9100MOTFONT,DBG,114,2.3,1,
 London Waterloo,9100DEAN,DEN,117,2.3,1,
 London Waterloo,9100DORKING,DKG,51,1.0,0,South Western Railway
 London Waterloo,9100DORMANS,DMS,62,2.3,1,
-London Waterloo,9100EDNB,EBR,77,1.3,2,
+London Waterloo,9100EDNT,EBT,58,1.3,2,
 London Waterloo,9100EFNGHMJ,EFF,46,3.0,0,South Western Railway
 London Waterloo,9100FLEET,FLE,57,3.0,0,South Western Railway
 London Waterloo,9100FARNHAM,FNH,61,2.0,0,South Western Railway
@@ -338,7 +342,7 @@ London Waterloo,9100WBYFLET,WBY,28,2.0,0,South Western Railway
 London Waterloo,9100WHTCHRH,WCH,61,1.0,0,South Western Railway
 London Waterloo,9100WEYMTH,WEY,168,2.0,0,South Western Railway
 London Waterloo,9100WNCHSTR,WIN,58,3.0,0,South Western Railway
-London Waterloo,9100WLVR,WOL,126,2.3,2,
+London Waterloo,9100WOOL,WOO,149,1.0,0,South Western Railway
 London Waterloo,9100WITLEY,WTY,57,1.0,0,South Western Railway
 Moorgate,9100ALEXNDP,AAP,22,6.0,0,Great Northern
 Moorgate,9100KNEBWTH,KBW,57,2.0,2,
