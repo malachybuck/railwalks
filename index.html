@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railwalks: country walks you can reach by train</title>
+<meta name="description" content="Find a country walk that starts and finishes at a railway station, by London terminal, length, climb and area.">
+<meta name="theme-color" content="#0b4f3c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#walks">Skip to the walks</a>
+
+<header class="top">
+  <form id="filters" class="wrap" role="search">
+    <h1><label for="hub">Walks by train from</label>
+      <select id="hub" name="from"><option value="">anywhere</option></select></h1>
+
+    <div class="filters">
+      <label>Length
+        <select name="length">
+          <option value="">Any</option>
+          <option value="0-12">Under 12 km</option>
+          <option value="12-16">12 to 16 km</option>
+          <option value="16-20">16 to 20 km</option>
+          <option value="20-999">Over 20 km</option>
+        </select></label>
+      <label>Route
+        <select name="route">
+          <option value="">Any</option>
+          <option value="linear">Station to station</option>
+          <option value="circular">Back to the same station</option>
+        </select></label>
+      <label>Difficulty
+        <select name="difficulty">
+          <option value="">Any</option><option>Easy</option><option>Moderate</option><option>Challenging</option>
+        </select></label>
+      <label>Area
+        <select name="area" id="area"><option value="">Any</option></select></label>
+      <label class="search">Station or walk
+        <input type="search" name="q" placeholder="Lewes, coast, Chilterns" autocomplete="off"></label>
+    </div>
+  </form>
+</header>
+
+<main class="wrap" id="main">
+  <div class="bar">
+    <p id="count" role="status">Loading walks</p>
+    <button type="button" id="clear" hidden>Clear filters</button>
+    <label class="sort">Sort by
+      <select id="sort">
+        <option value="title">Name</option>
+        <option value="short">Shortest</option>
+        <option value="long">Longest</option>
+        <option value="flat">Least climb</option>
+      </select></label>
+    <button type="button" id="map-toggle" aria-expanded="false" aria-controls="map-panel">Show map</button>
+  </div>
+
+  <div class="split">
+    <ol id="walks" class="walks" tabindex="-1"></ol>
+    <section id="map-panel" hidden aria-label="Map of stations">
+      <div id="map"></div>
+      <p class="map-note">Dashed lines join the start and finish stations. They don't show the route itself.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Every walk here is published by the <a href="https://www.walkingclub.org.uk/">Saturday Walkers Club</a>, whose site has the directions, maps and GPS files. Railwalks is a free, non-commercial index and isn't run by the club.</p>
+    <p>Walking times are estimates without stops. Check trains with <a href="https://www.nationalrail.co.uk/">National Rail</a> before you set out, especially on Sundays.</p>
+    <p>Station data: NaPTAN, Department for Transport, under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+  </div>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

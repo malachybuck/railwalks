@@ -1,0 +1,91 @@
+/* Southern Railway green for the header, and the dashed magenta that
+   Ordnance Survey maps use for footpaths for the walks themselves. */
+@font-face { font-family: Cabin; src: url(fonts/cabin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --green: #0b4f3c; --green-deep: #073a2c; --mint: #cfe6da; --path: #c4166f;
+  --ink: #17332a; --soft: #51685f; --rule: #d3dfd9; --page: #fff;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1rem/1.45 Cabin, "Gill Sans", "Trebuchet MS", sans-serif; }
+.wrap { max-width: 80rem; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--path); outline-offset: 2px; }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: #fff; padding: .5rem 1rem; }
+button, select, input { font: inherit; color: inherit; }
+
+.top { background: var(--green); color: #fff; padding-block: clamp(1.75rem, 5vw, 3.25rem) 1.5rem; }
+.top :focus-visible { outline-color: #fff; }
+h1 { margin: 0 0 clamp(1.5rem, 4vw, 2.5rem); font-size: clamp(2rem, 5.6vw, 4rem); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; }
+h1 label { display: block; }
+h1 select {
+  appearance: none; font-weight: 700; letter-spacing: inherit; color: var(--mint); max-width: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%23cfe6da' stroke-width='3'/%3E%3C/svg%3E") no-repeat right .1em center / .45em;
+  border: 0; border-bottom: .07em dashed var(--mint); border-radius: 0; padding: 0 .75em .04em 0; cursor: pointer; text-overflow: ellipsis;
+}
+select option { color: var(--ink); background: #fff; font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); gap: .9rem 1rem; }
+.filters label { display: grid; gap: .25rem; font-size: .95rem; color: var(--mint); }
+.filters select, .filters input { width: 100%; height: 2.75rem; padding: 0 .7rem; background: var(--green-deep); color: #fff; border: 1px solid #5f9483; border-radius: 3px; }
+.filters input::placeholder { color: #a3c5b8; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; padding-block: 1.1rem; border-bottom: 2px solid var(--ink); }
+#count { margin: 0; font-weight: 700; font-size: 1.15rem; }
+.sort { margin-left: auto; color: var(--soft); }
+.sort select { height: 2.75rem; border: 0; background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; }
+.bar button { height: 2.75rem; padding: 0 1rem; border: 1px solid var(--ink); border-radius: 3px; background: #fff; font-weight: 600; cursor: pointer; }
+.bar #clear { border-color: transparent; padding-inline: .25rem; text-decoration: underline; text-underline-offset: .18em; }
+.bar #map-toggle:hover { background: var(--ink); color: #fff; }
+
+.walks { list-style: none; margin: 0; padding: 0; outline: 0; }
+.walk { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 1.1fr); gap: .5rem 2rem; align-items: center; padding-block: 1.15rem; border-bottom: 1px solid var(--rule); content-visibility: auto; contain-intrinsic-size: auto 6rem; }
+.walk.on { background: linear-gradient(#f0f7f3, #f0f7f3); box-shadow: 0 0 0 .6rem #f0f7f3; }
+.walk h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.walk h2 a:hover { color: var(--path); }
+.walk p { margin: .2rem 0 0; color: var(--soft); }
+.path { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+.path svg { display: block; overflow: visible; flex: 0 1 auto; min-width: 0; }
+.path b { font-size: 1.15rem; white-space: nowrap; }
+.path line, .path rect { fill: none; stroke: var(--path); stroke-width: 3; stroke-dasharray: 7 4; }
+.path circle { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+.facts { display: grid; gap: .1rem; }
+.facts span { color: var(--soft); }
+.facts strong { font-weight: 600; }
+.empty { padding-block: 3rem; font-size: 1.15rem; max-width: 36rem; }
+
+.mapped .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.mapped .walk { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.mapped .path { grid-column: 1 / -1; order: 3; }
+#map-panel { position: sticky; top: 0; height: 100vh; height: 100dvh; padding-block: 1rem; display: flex; flex-direction: column; }
+#map { flex: 1; border-radius: 3px; background: #e6efea; z-index: 0; }
+.map-note { margin: .5rem 0 0; color: var(--soft); font-size: .95rem; }
+.leaflet-container { font: inherit; font-size: .95rem; }
+.leaflet-popup-content-wrapper { border-radius: 3px; }
+.leaflet-popup-content a, .leaflet-container a { color: var(--ink); }
+.pop { margin: .3rem 0 0; padding: 0; list-style: none; max-height: 12rem; overflow: auto; }
+.pop li { padding-block: .2rem; }
+
+footer { margin-top: 3rem; padding-block: 2rem; background: #edf4f0; }
+footer p { max-width: 44rem; margin: 0 0 .8rem; }
+
+@media (max-width: 60rem) {
+  .filters { grid-template-columns: 1fr 1fr; }
+  .filters .search { grid-column: 1 / -1; }
+  .walk, .mapped .walk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .walk .path { grid-column: 1 / -1; order: 3; }
+  .mapped .split { display: flex; flex-direction: column-reverse; gap: 0; }
+  #map-panel { position: static; height: 60vh; }
+}
+@media (max-width: 36rem) {
+  .walk, .mapped .walk { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .walk .path { order: 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .bar { gap: .25rem 1rem; }
+  #count { flex: 1; }
+  .bar #clear { order: 1; }
+  .sort { order: 2; flex: 1; margin-left: 0; }
+  #map-toggle { order: 3; }
+  .bar::after { content: ""; order: 1; width: 100%; }
+}

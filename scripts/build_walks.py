@@ -27,6 +27,9 @@ HUBS = {
 }   # CLJ, ECR and SRA (Clapham Junction, East Croydon, Stratford) are calling points, not terminals
 ABROAD = {"Algarve", "Northern France"}
 HERITAGE = re.compile(r"(Railway|Tramway)\)$|^Corfe Castle$")   # not on the national network
+UPLAND = {"Peak District", "Brecon Beacons", "Yorkshire Dales", "Lake District", "Cumbria", "Snowdonia",
+          "Exmoor", "Dartmoor", "Dorset", "Isle of Wight", "Gower"}
+TYPICAL_CLIMB = 16    # metres per km, used for walking time when the climb isn't known
 KINDS = ["rail", "underground", "dlr", "tram"]    # best first; "metro" is mostly heritage lines
 LANDSCAPE = {
     "coast": "coast", "beach": "coast", "white cliffs": "coast", "7 sisters": "coast",
@@ -150,7 +153,7 @@ def settle(walk, centre, stations):
 def difficulty(km, ascent):
     if km > 20 or (ascent or 0) > 700:
         return "Challenging"
-    return "Easy" if km < 6 else "Moderate"
+    return "Easy" if km < 10 else "Moderate"
 
 
 def number(text):
@@ -165,11 +168,13 @@ def load_walks():
     walks = []
     for r in df.to_dict("records"):
         km, ascent, effort = number(r["distance_km"]), number(r["ascent_m"]), number(r["effort"])
+        # 0 means "not given", and some of the list's climb figures are inflated: it has
+        # 970 m for Amberley to Pulborough, where the walk's own page says 514 m.
+        # So drop any figure too steep to believe for the area.
+        limit = 60 if r["region"] in UPLAND else 33
         walks.append({**r, "id": "swc-" + re.sub(r"[^a-z0-9]+", "-", r["code"].lower()).removeprefix("swc-"),
                       "distance_km": km,
-                      # 0 means "not given". A few entries are clearly wrong: even steep Peak
-                      # District walks climb under 60 m per km.
-                      "ascent_m": int(ascent) if ascent and ascent <= km * 60 else None,
+                      "ascent_m": int(ascent) if ascent and ascent <= km * limit else None,
                       "effort": int(effort) if effort else None})
     return walks
 
@@ -213,7 +218,7 @@ def main():
                      for c in w["hub_codes"].split() if c in HUBS],
             "one_ticket": None,
             "route_type": kind, "distance_km": w["distance_km"], "ascent_m": w["ascent_m"],
-            "est_hours": round((w["distance_km"] / 5 + (w["ascent_m"] or 0) / 600) * 2) / 2,
+            "est_hours": round((w["distance_km"] / 5 + (w["ascent_m"] or w["distance_km"] * TYPICAL_CLIMB) / 600) * 2) / 2,
             "difficulty": difficulty(w["distance_km"], w["ascent_m"]),
             "source_difficulty": f"{w['effort']}/10" if w["effort"] else None,
             "shorter_options": None, "terrain_notes": [],

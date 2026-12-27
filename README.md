@@ -4,6 +4,9 @@ A free, non-commercial directory of UK walks you can reach by train. It links
 out to the sites that publish the walks and does not copy their directions,
 maps or GPS files.
 
+The site is plain HTML, CSS and JavaScript (`index.html`, `style.css`, `app.js`)
+reading `data/walks.json`. There is no build step.
+
 ## Fetching data
 
 Open the **Actions** tab, choose **Get data**, press **Run workflow** and pick:
