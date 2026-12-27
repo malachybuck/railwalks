@@ -21,6 +21,14 @@
       <select id="hub" name="from"><option value="">anywhere</option></select></h1>
 
     <div class="filters">
+      <label>Train journey
+        <select name="journey">
+          <option value="">Any</option>
+          <option value="45">Up to 45 minutes</option>
+          <option value="60">Up to 1 hour</option>
+          <option value="90">Up to 1½ hours</option>
+          <option value="120">Up to 2 hours</option>
+        </select></label>
       <label>Length
         <select name="length">
           <option value="">Any</option>
@@ -41,6 +49,11 @@
         </select></label>
       <label>Area
         <select name="area" id="area"><option value="">Any</option></select></label>
+      <label>Ticket
+        <select name="ticket">
+          <option value="">Any</option>
+          <option value="one">One day return covers it</option>
+        </select></label>
       <label class="search">Station or walk
         <input type="search" name="q" placeholder="Lewes, coast, Chilterns" autocomplete="off"></label>
     </div>
@@ -54,8 +67,9 @@
     <label class="sort">Sort by
       <select id="sort">
         <option value="title">Name</option>
-        <option value="short">Shortest</option>
-        <option value="long">Longest</option>
+        <option value="quick">Quickest by train</option>
+        <option value="short">Shortest walk</option>
+        <option value="long">Longest walk</option>
         <option value="flat">Least climb</option>
       </select></label>
     <button type="button" id="map-toggle" aria-expanded="false" aria-controls="map-panel">Show map</button>
@@ -73,8 +87,9 @@
 <footer>
   <div class="wrap">
     <p>Every walk here is published by the <a href="https://www.walkingclub.org.uk/">Saturday Walkers Club</a>, whose site has the directions, maps and GPS files. Railwalks is a free, non-commercial index and isn't run by the club.</p>
-    <p>Walking times are estimates without stops. Check trains with <a href="https://www.nationalrail.co.uk/">National Rail</a> before you set out, especially on Sundays.</p>
-    <p>Station data: NaPTAN, Department for Transport, under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+    <p>Walking times are estimates without stops. Train times are typical for a Saturday morning. Check yours with <a href="https://www.nationalrail.co.uk/">National Rail</a> before you set out, especially on Sundays.</p>
+    <p>Ticket advice is worked out from the rail network, not from the ticket rules. Some tickets don't let you break your journey or use every route, so check before you buy.</p>
+    <p>Stations: NaPTAN, Department for Transport, under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Train times: worked out from the <a href="https://planarnetwork.github.io/gb-transit/">Planar Network timetable</a> through <a href="https://transitous.org/sources/">Transitous</a>. It contains data derived from Rail Delivery Group under RSP Data Licence, DfT under OGL v3.0 and National Rail Enquiries under National Rail Enquiries Knowledgebase Licence.</p>
   </div>
 </footer>
 

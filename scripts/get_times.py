@@ -197,13 +197,20 @@ def main():
             crs[r["stop_id"]] = r["stop_code"]
             place.setdefault(r["stop_code"], (float(r["stop_lat"]), float(r["stop_lon"])))
     codes = {c for w in walks for c in (w["start_code"], w["end_code"])}
-    station = pd.read_csv(DATA / "stations.csv").set_index("code")["all_codes"]
+    station = pd.read_csv(DATA / "stations.csv").set_index("code")
     to_crs = {}
     for c in codes:
-        found = [crs[x] for x in station[c].split() if x in crs]
+        s = station.loc[c]
+        if s["kind"] != "rail":
+            continue
+        found = [crs[x] for x in s["all_codes"].split() if x in crs]
+        if not found:       # a few stations have a different code in the timetable
+            near = sorted((math.hypot(la - s["lat"], (lo - s["lon"]) * 0.63) * 111.2, k) for k, (la, lo) in place.items())
+            found = [k for km, k in near[:1] if km < 0.5]
         if found:
             to_crs[c] = found[0]
-    print(f"{len(to_crs)} of {len(codes)} walk stations are in the timetable")
+    print(f"{len(to_crs)} of {len(codes)} walk stations are in the timetable; not:",
+          ", ".join(sorted(station.loc[c, "name"] for c in codes - set(to_crs))))
 
     trains = {r["route_id"] for r in table(z, "routes") if r["route_type"] == "2"}
     agency = {r["agency_id"]: r["agency_name"] for r in table(z, "agency")}

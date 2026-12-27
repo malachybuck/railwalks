@@ -179,7 +179,37 @@ def load_walks():
     return walks
 
 
+def load_times():
+    """Journey times and tickets from get_times.py, if it has been run."""
+    if not (DATA / "times.csv").exists():
+        return {}, {}
+    times = pd.read_csv(DATA / "times.csv", keep_default_na=False).to_dict("records")
+    tickets = pd.read_csv(DATA / "tickets.csv", keep_default_na=False).to_dict("records")
+    return ({(t["hub"], t["station_code"]): t for t in times},
+            {(t["hub"], t["start_code"], t["end_code"]): t["ticket_to"] for t in tickets})
+
+
+def hub_entries(walk, start, end, times, tickets, stations):
+    entries = []
+    for code in walk["hub_codes"].split():
+        if code not in HUBS:
+            continue
+        t = times.get((HUBS[code], start["code"]), {})
+        # Inside London people tap in and out, so a day return isn't relevant.
+        to = "" if walk["region"] == "London" else (
+            start["code"] if start is end else tickets.get((HUBS[code], start["code"], end["code"]), ""))
+        entries.append({"hub": HUBS[code], "journey_mins": t.get("mins"), "changes": t.get("changes"),
+                        "trains_per_hour": t.get("per_hour"), "operator": t.get("operator") or None,
+                        "ticket_to": stations.by_code[to]["name"] if to else None})
+    # The club's list has a few terminals that make no sense for the walk, such as
+    # Waterloo for Wolverton. Drop any that is far slower than another one listed.
+    timed = [e["journey_mins"] for e in entries if e["journey_mins"]]
+    return [e for e in entries if not (e["journey_mins"] and e["changes"] >= 2
+                                       and e["journey_mins"] > min(timed) + 45)]
+
+
 def main():
+    times, tickets = load_times()
     stations = Stations(pd.read_csv(DATA / "stations.csv"))
     walks = [w for w in load_walks() if w["region"] not in ABROAD]
     centres = region_centres(walks, stations)
@@ -206,6 +236,7 @@ def main():
             continue
         tags = [t.strip() for t in w["tags"].split(",") if t.strip()]
         parks = [t.replace(" NP", " National Park") for t in tags if re.search(r" (NP|National Park)$", t)]
+        hubs = hub_entries(w, start, end, times, tickets, stations)
         out.append({
             "id": w["id"], "title": w["title"], "url": w["url"], "source": "Saturday Walkers Club",
             "date_added": added.get(w["id"], today), "last_checked": today,
@@ -214,9 +245,8 @@ def main():
             "end_station": end["name"], "end_code": end["code"],
             "end_lat": end["lat"], "end_lon": end["lon"],
             "region": w["region"], "protected_area": parks[0] if parks else None,
-            "hubs": [{"hub": HUBS[c], "line": None, "journey_mins": None, "trains_per_hour": None}
-                     for c in w["hub_codes"].split() if c in HUBS],
-            "one_ticket": None,
+            "hubs": hubs,
+            "one_ticket": None if w["region"] == "London" or not hubs else any(h["ticket_to"] for h in hubs),
             "route_type": kind, "distance_km": w["distance_km"], "ascent_m": w["ascent_m"],
             "est_hours": round((w["distance_km"] / 5 + (w["ascent_m"] or w["distance_km"] * TYPICAL_CLIMB) / 600) * 2) / 2,
             "difficulty": difficulty(w["distance_km"], w["ascent_m"]),

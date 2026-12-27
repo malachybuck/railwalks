@@ -26,7 +26,8 @@ h1 select {
   border: 0; border-bottom: .07em dashed var(--mint); border-radius: 0; padding: 0 .75em .04em 0; cursor: pointer; text-overflow: ellipsis;
 }
 select option { color: var(--ink); background: #fff; font-size: 1rem; font-weight: 400; letter-spacing: 0; }
-.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); gap: .9rem 1rem; }
+.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem 1rem; }
+.filters .search { grid-column: span 2; }
 .filters label { display: grid; gap: .25rem; font-size: .95rem; color: var(--mint); }
 .filters select, .filters input { width: 100%; height: 2.75rem; padding: 0 .7rem; background: var(--green-deep); color: #fff; border: 1px solid #5f9483; border-radius: 3px; }
 .filters input::placeholder { color: #a3c5b8; }
@@ -40,11 +41,13 @@ select option { color: var(--ink); background: #fff; font-size: 1rem; font-weigh
 .bar #map-toggle:hover { background: var(--ink); color: #fff; }
 
 .walks { list-style: none; margin: 0; padding: 0; outline: 0; }
-.walk { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 1.1fr); gap: .5rem 2rem; align-items: center; padding-block: 1.15rem; border-bottom: 1px solid var(--rule); content-visibility: auto; contain-intrinsic-size: auto 6rem; }
+.walk { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.2fr) minmax(0, .8fr); gap: .5rem 2rem; align-items: center; padding-block: 1.15rem; border-bottom: 1px solid var(--rule); content-visibility: auto; contain-intrinsic-size: auto 6rem; }
 .walk.on { background: linear-gradient(#f0f7f3, #f0f7f3); box-shadow: 0 0 0 .6rem #f0f7f3; }
 .walk h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; text-wrap: balance; }
 .walk h2 a:hover { color: var(--path); }
 .walk p { margin: .2rem 0 0; color: var(--soft); }
+.walk p strong { color: var(--ink); font-weight: 600; }
+.walk .ticket { color: var(--green); }
 .path { display: flex; align-items: center; gap: .7rem; min-width: 0; }
 .path svg { display: block; overflow: visible; flex: 0 1 auto; min-width: 0; }
 .path b { font-size: 1.15rem; white-space: nowrap; }
@@ -72,7 +75,6 @@ footer p { max-width: 44rem; margin: 0 0 .8rem; }
 
 @media (max-width: 60rem) {
   .filters { grid-template-columns: 1fr 1fr; }
-  .filters .search { grid-column: 1 / -1; }
   .walk, .mapped .walk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .walk .path { grid-column: 1 / -1; order: 3; }
   .mapped .split { display: flex; flex-direction: column-reverse; gap: 0; }

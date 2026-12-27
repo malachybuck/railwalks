@@ -2,7 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const form = $("filters"), list = $("walks"), sortBox = $("sort");
-const FIELDS = ["from", "length", "route", "difficulty", "area", "q"];
+const FIELDS = ["from", "journey", "ticket", "length", "route", "difficulty", "area", "q"];
 const NO_HUB = "none";
 let walks = [], shown = [], map = null, layer = null;
 
@@ -19,8 +19,16 @@ function state() {
   return f;
 }
 
+// The quickest way there: from the chosen terminal, or from any if none is chosen.
+function journey(w, from) {
+  return w.hubs.filter((h) => h.journey_mins && (!from || h.hub === from))
+    .sort((a, b) => a.journey_mins - b.journey_mins)[0];
+}
+
 function matches(w, f) {
   if (f.from === NO_HUB ? w.hubs.length : f.from && !w.hubs.some((h) => h.hub === f.from)) return false;
+  if (f.journey && !w.hubs.some((h) => h.journey_mins && h.journey_mins <= +f.journey && (!f.from || h.hub === f.from))) return false;
+  if (f.ticket && !w.hubs.some((h) => h.ticket_to && (!f.from || h.hub === f.from))) return false;
   if (f.length) {
     const [min, max] = f.length.split("-").map(Number);
     if (w.distance_km < min || w.distance_km >= max) return false;
@@ -33,6 +41,7 @@ function matches(w, f) {
 
 const SORTS = {
   title: (a, b) => a.title.localeCompare(b.title),
+  quick: (a, b) => (a.trip?.journey_mins ?? 1e9) - (b.trip?.journey_mins ?? 1e9),
   short: (a, b) => a.distance_km - b.distance_km,
   long: (a, b) => b.distance_km - a.distance_km,
   flat: (a, b) => (a.ascent_m ?? 1e9) - (b.ascent_m ?? 1e9),
@@ -57,27 +66,48 @@ function hours(h) {
   return `About ${whole || ""}${half} ${h <= 1 ? "hour" : "hours"}`;
 }
 
+function duration(mins) {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(" ");
+}
+
+function tripText(w) {
+  const t = w.trip;
+  if (!t) return w.hubs.length ? `From ${andList(w.hubs.map((h) => shortHub(h.hub)))}` : "";
+  const often = Math.round(t.trains_per_hour);
+  const rate = t.trains_per_hour < 0.75 ? "less than hourly" : often === 1 ? "hourly" : `${often} trains an hour`;
+  const how = t.changes ? `${t.changes} ${t.changes === 1 ? "change" : "changes"}` : "direct";
+  const others = w.hubs.filter((h) => h !== t).map((h) => shortHub(h.hub));
+  return `<strong>${duration(t.journey_mins)} from ${shortHub(t.hub)}</strong>, ${how}, ${rate}`
+    + (others.length ? `<br>Also from ${andList(others)}` : "");
+}
+
 function row(w) {
   const trains = w.route_type === "circular"
     ? `Train to and from ${esc(w.start_station)}`
     : `Train to ${esc(w.start_station)}, home from ${esc(w.end_station)}`;
-  const hubs = w.hubs.length ? `From ${andList(w.hubs.map((h) => shortHub(h.hub)))}` : esc(w.region);
+  const trip = tripText(w);
+  const ticket = w.route_type === "linear" && w.trip?.ticket_to;
   return `<li class="walk" data-id="${w.id}">
-    <div><h2><a href="${esc(w.url)}">${esc(w.title)}</a></h2><p>${trains}</p></div>
+    <div><h2><a href="${esc(w.url)}">${esc(w.title)}</a></h2><p>${trains}</p>
+      ${trip && `<p>${trip}</p>`}${ticket ? `<p class="ticket">One day return to ${esc(ticket)} should cover both</p>` : ""}</div>
     <div class="path">${pathSvg(w)}<b>${w.distance_km} km</b></div>
     <div class="facts"><strong>${w.difficulty}${w.ascent_m === null ? "" : `, about ${Math.round(w.ascent_m / 10) * 10} m climb`}</strong>
-      <span>${hours(w.est_hours)} walking</span><span>${hubs}</span></div>
+      <span>${hours(w.est_hours)} walking</span><span>${esc(w.region)}</span></div>
   </li>`;
 }
 
 function update() {
   const f = state();
-  shown = walks.filter((w) => matches(w, f)).sort(SORTS[sortBox.value]);
+  const from = f.from === NO_HUB ? "" : f.from;
+  shown = walks.filter((w) => matches(w, f));
+  for (const w of shown) w.trip = journey(w, from);
+  shown.sort(SORTS[sortBox.value]);
   $("count").textContent = shown.length === 1 ? "1 walk" : `${shown.length} walks`;
   const active = FIELDS.some((k) => f[k]);
   $("clear").hidden = !active;
   list.innerHTML = shown.length ? shown.map(row).join("")
-    : `<li class="empty">No walks match all of these filters. Try a different length, or clear the filters to start again.</li>`;
+    : `<li class="empty">No walks match all of these filters. Try a longer train journey or a different length, or clear the filters to start again.</li>`;
   drawMap();
 
   const params = new URLSearchParams();
