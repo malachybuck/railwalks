@@ -202,10 +202,13 @@ def hub_entries(walk, start, end, times, tickets, stations):
                         "trains_per_hour": t.get("per_hour"), "operator": t.get("operator") or None,
                         "ticket_to": stations.by_code[to]["name"] if to else None})
     # The club's list has a few terminals that make no sense for the walk, such as
-    # Waterloo for Wolverton. Drop any that is far slower than another one listed.
+    # Waterloo for Wolverton. Drop any with no sensible train, or
+    # that is far slower than another one listed.
     timed = [e["journey_mins"] for e in entries if e["journey_mins"]]
-    return [e for e in entries if not (e["journey_mins"] and e["changes"] >= 2
-                                       and e["journey_mins"] > min(timed) + 45)]
+    if not timed:
+        return entries
+    return [e for e in entries if e["journey_mins"]
+            and not (e["changes"] >= 2 and e["journey_mins"] > min(timed) + 45)]
 
 
 def main():

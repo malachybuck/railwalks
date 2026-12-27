@@ -13,6 +13,9 @@ Open the **Actions** tab, choose **Get data**, press **Run workflow** and pick:
 
 - **Station list**: builds `data/stations.csv` from the government's NaPTAN data
 - **Walk list**: rebuilds `data/walks.json` from the Saturday Walkers Club list page
+- **Train times**: works out Saturday journey times and one-ticket walks from the
+  national timetable. Run it when timetables change (usually May and December),
+  and after **Walk list** if new walks have been added
 
 Walks whose stations can't be worked out go to `data/review.csv`. To settle one,
 add its id and station codes (from `data/stations.csv`) to `data/overrides.csv`.
@@ -20,4 +23,5 @@ add its id and station codes (from `data/stations.csv`) to `data/overrides.csv`.
 ## Sources
 
 - Stations: NaPTAN, Department for Transport
+- Train times: [Planar Network GB timetable](https://planarnetwork.github.io/gb-transit/) through [Transitous](https://transitous.org/sources/). Contains data derived from Rail Delivery Group under RSP Data Licence, DfT under OGL v3.0 and National Rail Enquiries under National Rail Enquiries Knowledgebase Licence
 - Walks: [Saturday Walkers Club](https://www.walkingclub.org.uk/)

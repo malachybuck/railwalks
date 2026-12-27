@@ -11,6 +11,7 @@ on:
         options:
           - Station list
           - Walk list
+          - Train times
 
 permissions:
   contents: write
@@ -65,6 +66,30 @@ jobs:
           git diff --cached --quiet || git commit -m "Update walks"
           git push
       # Commits made by a workflow don't update the live site, so ask for it.
+      - name: Update the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
+
+  times:
+    if: inputs.job == 'Train times'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt numba
+      - run: python -u scripts/get_times.py
+      - run: python scripts/build_walks.py
+      - name: Save the train times
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Update train times"
+          git push
       - name: Update the live site
         env:
           GH_TOKEN: ${{ github.token }}
