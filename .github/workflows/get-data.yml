@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency: get-data
 
@@ -36,6 +37,11 @@ jobs:
           git add data/stations.csv
           git diff --cached --quiet || git commit -m "Update station list"
           git push
+      # Commits made by a workflow don't update the live site, so ask for it.
+      - name: Update the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
 
   walks:
     if: inputs.job == 'Walk list'
@@ -58,3 +64,8 @@ jobs:
           git add data
           git diff --cached --quiet || git commit -m "Update walks"
           git push
+      # Commits made by a workflow don't update the live site, so ask for it.
+      - name: Update the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds

@@ -153,7 +153,7 @@ def settle(walk, centre, stations):
 def difficulty(km, ascent):
     if km > 20 or (ascent or 0) > 700:
         return "Challenging"
-    return "Easy" if km < 10 else "Moderate"
+    return "Easy" if km < 14 else "Moderate"
 
 
 def number(text):
