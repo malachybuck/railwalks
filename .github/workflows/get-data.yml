@@ -50,6 +50,7 @@ jobs:
       # One page only. It is used here and then thrown away, never published.
       - run: python -u scripts/fetch_swc.py --list-only --refresh-list
       - run: python scripts/extract_swc.py
+      - run: python scripts/build_walks.py
       - name: Save the walks
         run: |
           git config user.name "github-actions[bot]"

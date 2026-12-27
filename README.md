@@ -9,8 +9,10 @@ maps or GPS files.
 Open the **Actions** tab, choose **Get data**, press **Run workflow** and pick:
 
 - **Station list**: builds `data/stations.csv` from the government's NaPTAN data
-- **Walks - test with 5 pages**: checks that the Saturday Walkers Club download works
-- **Walks - all pages**: the full download, about 25 minutes
+- **Walk list**: rebuilds `data/walks.json` from the Saturday Walkers Club list page
+
+Walks whose stations can't be worked out go to `data/review.csv`. To settle one,
+add its id and station codes (from `data/stations.csv`) to `data/overrides.csv`.
 
 ## Sources
 
