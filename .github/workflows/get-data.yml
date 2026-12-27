@@ -10,8 +10,7 @@ on:
         default: Station list
         options:
           - Station list
-          - Walks - test with 5 pages
-          - Walks - all pages
+          - Walk list
 
 permissions:
   contents: write
@@ -39,32 +38,15 @@ jobs:
           git push
 
   walks:
-    if: startsWith(inputs.job, 'Walks')
+    if: inputs.job == 'Walk list'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: read
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
-      # Pages are kept in GitHub's build cache so re-runs don't download them
-      # again. They are never committed or offered as a download.
-      - uses: actions/cache/restore@v6
-        with:
-          path: cache/swc
-          key: swc-pages-${{ github.run_id }}
-          restore-keys: swc-pages-
-      - name: Download walk pages
-        env:
-          LIMIT: ${{ inputs.job == 'Walks - test with 5 pages' && '--limit 5' || '' }}
-        run: python -u scripts/fetch_swc.py --refresh-list $LIMIT
-      - uses: actions/cache/save@v6
-        if: always()
-        with:
-          path: cache/swc
-          key: swc-pages-${{ github.run_id }}
-      - name: Outline the page layout
-        run: python scripts/describe_swc.py
+      # One page only. It is used here and then thrown away, never published.
+      - run: python -u scripts/fetch_swc.py --list-only --refresh-list
+      - run: python scripts/describe_swc.py

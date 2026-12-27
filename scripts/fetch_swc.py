@@ -47,6 +47,8 @@ DELAY_SECONDS = (3, 5)   # random wait between requests, in seconds
 # A walk page link looks like /walk/glynde-to-seaford (optionally with trailing slash)
 WALK_LINK = re.compile(r"^/walk/([a-z0-9][a-z0-9-]*)/?$")
 
+NOT_WALKS = {"new-walk"}   # the "Create a New Walk" form
+
 
 def polite_wait():
     time.sleep(random.uniform(*DELAY_SECONDS))
@@ -104,7 +106,7 @@ def walk_slugs(list_html):
         if url.netloc not in ("www.walkingclub.org.uk", "walkingclub.org.uk"):
             continue
         m = WALK_LINK.match(url.path)
-        if m and m.group(1) not in slugs:
+        if m and m.group(1) not in NOT_WALKS and m.group(1) not in slugs:
             slugs.append(m.group(1))
     return slugs
 
@@ -112,6 +114,7 @@ def walk_slugs(list_html):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, help="only download this many new walk pages")
+    ap.add_argument("--list-only", action="store_true", help="download only the list page")
     ap.add_argument("--refresh-list", action="store_true", help="re-download the list page")
     args = ap.parse_args()
 
@@ -135,6 +138,9 @@ def main():
     if not slugs:
         sys.exit("No walk links found - the page layout may have changed. "
                  "Send the saved walk_list.html to Claude to adjust the script.")
+
+    if args.list_only:
+        return
 
     # 2. Each walk page
     todo = [s for s in slugs if not (WALK_DIR / f"{s}.html").exists()]

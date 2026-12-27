@@ -1,43 +1,22 @@
 """
-Prints a short outline of the saved Saturday Walkers Club pages, so the
-extraction script can be written to fit their layout. Text is cut short:
-this output appears in a public log, so it must not reproduce the pages.
+Prints a short outline of the Saturday Walkers Club list page: headings,
+regions, station codes and a few sample rows. Useful if the layout changes.
+Text is cut short, because this output appears in a public log.
 """
 
+from collections import Counter
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-CACHE = Path("cache/swc")
-
-
-def outline(el, depth=0, max_depth=5):
-    if depth > max_depth:
-        return
-    for child in el.find_all(True, recursive=False):
-        own = " ".join(t.strip() for t in child.find_all(string=True, recursive=False)).strip()
-        attrs = " ".join(f"{k}={v}" for k, v in child.attrs.items()
-                         if k in ("class", "id", "href") or k.startswith("data-"))
-        print("  " * depth + f"<{child.name} {attrs[:100]}> {own[:40]!r}")
-        outline(child, depth + 1, max_depth)
-
-
-def main():
-    soup = BeautifulSoup((CACHE / "walk_list.html").read_text(encoding="utf-8"), "html.parser")
-    links = [a for a in soup.find_all("a", href=True) if "/walk/" in a["href"]
-             and not a["href"].rstrip("/").endswith("/walk")]
-    print(f"=== LIST PAGE: {len(links)} walk links; first 3 entries ===")
-    for a in links[:3]:
-        row = a.find_parent(["tr", "li", "article"]) or a.parent
-        print(f"--- <{row.name} class={row.get('class')}>")
-        outline(row)
-
-    for page in sorted((CACHE / "walks").glob("*.html"))[:3]:
-        soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
-        print(f"\n=== WALK PAGE: {page.stem} ===")
-        for row in soup.find_all(["tr", "dt"])[:25]:
-            print(f"<{row.name}>", " | ".join(row.stripped_strings)[:90])
-
-
-if __name__ == "__main__":
-    main()
+soup = BeautifulSoup(Path("cache/swc/walk_list.html").read_text(encoding="utf-8"), "html.parser")
+rows = [tr for tr in soup.find_all("tr") if tr.find("td") and tr.find("a", href=True)]
+print("HEADINGS:", [th.get_text(" ", strip=True) for th in soup.find_all("th")][:30])
+print("ROWS:", len(rows), "CELLS PER ROW:", Counter(len(r.find_all("td")) for r in rows))
+print("REGIONS:", Counter(r.find("td").get_text(strip=True) for r in rows))
+print("LAST CELL:", Counter(w for r in rows for w in r.find_all("td")[-1].get_text(" ", strip=True).split()))
+for sel in soup.find_all("select"):
+    print("SELECT:", [(o.get("value"), o.get_text(strip=True)[:30]) for o in sel.find_all("option")][:60])
+for r in rows[::60]:
+    print("SAMPLE:", [(td.get("data-text", "-")[:60], td.get_text(" ", strip=True)[:45]) for td in r.find_all("td")])
+print("TITLES:", " ; ".join(r.find("a", href=True).get_text(" ", strip=True) for r in rows))

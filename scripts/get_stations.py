@@ -9,7 +9,7 @@ Run:  pip install pandas requests
       python scripts/get_stations.py
 """
 
-import io
+import math
 import re
 import sys
 from pathlib import Path
@@ -65,6 +65,26 @@ def metro_kind(original_name, stop_type):
     return "metro"
 
 
+def merge_repeats(df, max_km=1.0):
+    """Big stations have several records (Clapham Junction has five). Keep one row
+    for each group with the same name and type within max_km of each other,
+    listing every code in all_codes."""
+    keep = []
+    for _, group in df.sort_values("code").groupby(["name", "kind"], sort=False):
+        places = []
+        for row in group.to_dict("records"):
+            for place in places:
+                km = math.hypot((row["lat"] - place["lat"]) * 111,
+                                (row["lon"] - place["lon"]) * 111 * math.cos(math.radians(row["lat"])))
+                if km <= max_km:
+                    place["all_codes"] += " " + row["code"]
+                    break
+            else:
+                places.append({**row, "all_codes": row["code"]})
+        keep += places
+    return pd.DataFrame(keep)
+
+
 def build():
     df = pd.read_csv(RAW_FILE, dtype=str, low_memory=False)
 
@@ -89,6 +109,8 @@ def build():
     # Base name without bracketed area, e.g. "Gillingham (Kent)" -> "Gillingham".
     # Walk websites usually write the base name, so matching uses this.
     out["base_name"] = out["name"].str.replace(r"\s*\(.*?\)", "", regex=True).str.strip()
+
+    out = merge_repeats(out)
 
     # Flag names shared by more than one station (e.g. Gillingham, Kent vs Dorset)
     # so the matching step knows to check location, not just the name.
