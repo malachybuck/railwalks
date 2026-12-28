@@ -4,6 +4,7 @@ Birmingham New Street,ALV,34,2.0,0,West Midlands Trains,9100ALVCHRC
 Birmingham New Street,AML,148,2.3,2,,9100ACTONML
 Birmingham New Street,ASG,80,1.0,0,West Midlands Trains,9100ALSAGER
 Birmingham New Street,ATH,67,2.3,1,,9100ATHRSTN
+Birmingham New Street,AWK,141,1.3,1,,9100ADWICK
 Birmingham New Street,BAM,137,1.3,1,,9100BAMFORD
 Birmingham New Street,BAN,50,2.0,0,CrossCountry,9100BNBR
 Birmingham New Street,BAW,132,2.3,1,,9100BCKWATR
@@ -14,7 +15,6 @@ Birmingham New Street,BEB,130,4.3,2,,9100BEBNGTN
 Birmingham New Street,BEE,63,1.0,0,CrossCountry,9100BESTON
 Birmingham New Street,BEH,52,2.3,1,,9100BEDWRTH
 Birmingham New Street,BGN,140,1.3,1,,9100BRGEND
-Birmingham New Street,BHI,9,9.0,0,West Midlands Trains,9100BHAMINT
 Birmingham New Street,BIN,111,1.3,2,,9100BINGHAM
 Birmingham New Street,BKM,113,2.3,1,,9100BERKHMD
 Birmingham New Street,BKQ,121,4.3,1,,9100HAMTSQ
@@ -42,6 +42,7 @@ Birmingham New Street,CEL,94,2.3,2,,9100CHELFD
 Birmingham New Street,CHO,126,2.3,1,,9100CHOLSEY
 Birmingham New Street,CHU,97,4.3,1,,9100CHDH
 Birmingham New Street,CLN,106,2.3,1,,9100CHPLTWN
+Birmingham New Street,CMD,146,4.3,2,,9100CMDNRD
 Birmingham New Street,CNS,139,1.3,1,,9100CONBRGH
 Birmingham New Street,COO,128,1.3,2,,9100COOKHAM
 Birmingham New Street,COR,123,2.3,2,,9100CORBY
@@ -54,11 +55,14 @@ Birmingham New Street,CSL,40,1.0,0,West Midlands Trains,9100CODSALL
 Birmingham New Street,CTO,90,1.3,1,,9100CRTN
 Birmingham New Street,CTT,99,1.3,1,,9100CSTR
 Birmingham New Street,CWM,148,2.0,1,,9100CWMBRAN
+Birmingham New Street,DAR,147,1.0,0,CrossCountry,9100DLTN
 Birmingham New Street,DID,105,2.7,1,,9100DIDCOTP
 Birmingham New Street,DRO,103,1.3,2,,9100DRONFLD
 Birmingham New Street,DTW,34,1.0,0,West Midlands Trains,9100DRTWCHS
 Birmingham New Street,ECC,129,2.3,2,,9100ECCLES
+Birmingham New Street,EDY,129,3.3,2,,9100EDIDBRY
 Birmingham New Street,ELP,146,2.3,3,,9100ELSMPRT
+Birmingham New Street,ELR,111,2.3,1,,9100ELSC
 Birmingham New Street,ELY,144,1.0,0,CrossCountry,9100ELYY
 Birmingham New Street,EVE,53,1.3,1,,9100EVESHAM
 Birmingham New Street,FBY,148,3.3,3,,9100FORMBY
@@ -73,6 +77,7 @@ Birmingham New Street,GTY,127,3.3,2,,9100GATLEY
 Birmingham New Street,HAG,50,2.3,1,,9100HAGLEY
 Birmingham New Street,HAZ,105,2.3,1,,9100HAZL
 Birmingham New Street,HCH,83,2.3,1,,9100HCHP
+Birmingham New Street,HDH,137,4.3,2,,9100HMPSTDH
 Birmingham New Street,HDM,96,2.0,1,,9100HADMATP
 Birmingham New Street,HFD,87,1.0,0,West Midlands Trains,9100HEREFRD
 Birmingham New Street,HML,113,2.3,1,,9100HEMLHMP
@@ -101,9 +106,11 @@ Birmingham New Street,KIR,139,3.3,2,,9100KKBY
 Birmingham New Street,KKB,123,2.3,1,,9100KRKYCEN
 Birmingham New Street,KKM,120,1.3,1,,9100KIRKHAM
 Birmingham New Street,KNI,120,0.3,1,,9100KNIGHTN
+Birmingham New Street,KNW,69,2.3,1,,9100KENLSTN
 Birmingham New Street,KVP,105,1.3,1,,9100KVTNPK
 Birmingham New Street,KYN,126,2.3,1,,9100KEYNSHM
 Birmingham New Street,LAN,121,1.0,0,Avanti West Coast,9100LANCSTR
+Birmingham New Street,LAW,35,2.0,0,West Midlands Trains,9100LNDYW
 Birmingham New Street,LBO,72,2.0,1,,9100LOGHBRO
 Birmingham New Street,LCN,144,2.3,1,,9100LINCLNC
 Birmingham New Street,LED,68,1.0,0,West Midlands Trains,9100LDBURY
@@ -139,6 +146,7 @@ Birmingham New Street,NUN,29,2.0,0,CrossCountry,9100NNTN
 Birmingham New Street,OKM,77,1.0,0,CrossCountry,9100OAKHAM
 Birmingham New Street,OMS,146,3.3,1,,9100ORMSKRK
 Birmingham New Street,OXF,69,2.0,0,CrossCountry,9100OXFD
+Birmingham New Street,PAD,130,2.3,1,,9100PADTON
 Birmingham New Street,PAN,118,2.3,1,,9100PANGBRN
 Birmingham New Street,PKG,28,2.0,0,West Midlands Trains,9100PNKRDG
 Birmingham New Street,PRE,104,1.0,0,Avanti West Coast,9100PRST
@@ -147,14 +155,17 @@ Birmingham New Street,PSC,135,2.3,1,,9100PRESCOT
 Birmingham New Street,PYT,91,2.3,1,,9100POYNTON
 Birmingham New Street,RCA,140,1.3,2,,9100RISCA
 Birmingham New Street,RDC,39,2.0,0,West Midlands Trains,9100RDIT
+Birmingham New Street,RDF,106,1.0,1,,9100RADNOT
 Birmingham New Street,RDG,97,2.0,0,CrossCountry,9100RDNG4AB
 Birmingham New Street,RGL,54,2.0,0,West Midlands Trains,9100RUGL
 Birmingham New Street,RHL,140,2.3,2,,9100RHYL
 Birmingham New Street,RMD,150,3.3,2,,9100RICHMND
 Birmingham New Street,RML,129,2.3,1,,9100ROMILEY
 Birmingham New Street,ROW,21,3.3,1,,9100ROWLEYR
+Birmingham New Street,SAD,10,4.0,0,West Midlands Trains,9100SNDWDUD
 Birmingham New Street,SDR,138,1.7,2,,9100SUNDRTN
 Birmingham New Street,SEN,34,2.0,0,West Midlands Trains,9100SHNS
+Birmingham New Street,SFL,132,3.3,3,,9100SFRTHAL
 Birmingham New Street,SGB,7,4.0,0,West Midlands Trains,9100GALTILL
 Birmingham New Street,SHF,75,1.7,0,CrossCountry,9100SHEFFLD
 Birmingham New Street,SHI,139,2.3,2,,9100SHPLAKE
@@ -162,6 +173,7 @@ Birmingham New Street,SHR,62,3.0,0,West Midlands Trains,9100SHRWBY
 Birmingham New Street,SHT,125,2.3,2,,9100SHOTTON
 Birmingham New Street,SHU,78,1.3,1,,9100STNHSE
 Birmingham New Street,SIL,91,2.0,1,,9100SILEBY
+Birmingham New Street,SIP,134,0.7,1,,9100SPTN
 Birmingham New Street,SLO,143,2.3,1,,9100SLOUGH
 Birmingham New Street,SMD,91,1.0,0,CrossCountry,9100STAMFD
 Birmingham New Street,SND,129,1.3,1,,9100SNDHRST
@@ -169,6 +181,7 @@ Birmingham New Street,SNE,57,1.0,0,West Midlands Trains,9100STONE
 Birmingham New Street,SNH,124,2.3,1,,9100STHLNSC
 Birmingham New Street,SOL,49,3.0,1,,9100SOLIHUL
 Birmingham New Street,SOT,49,2.3,0,CrossCountry,9100STOKEOT
+Birmingham New Street,SPB,142,2.3,1,,9100SHPDSB
 Birmingham New Street,SPT,79,2.0,0,CrossCountry,9100STKP
 Birmingham New Street,STA,34,5.3,0,West Midlands Trains,9100STAFFRD
 Birmingham New Street,SWR,143,2.3,2,,9100STWRTBY
@@ -181,6 +194,7 @@ Birmingham New Street,TRI,108,2.3,1,,9100TRING
 Birmingham New Street,TRO,133,2.3,1,,9100TRWBRDG
 Birmingham New Street,TWY,126,2.3,1,,9100TWYFORD
 Birmingham New Street,URM,116,2.3,2,,9100URMSTON
+Birmingham New Street,UTT,104,2.3,1,,9100UTOXETR
 Birmingham New Street,WBR,123,1.7,1,,9100WHALYBG
 Birmingham New Street,WEL,124,2.3,2,,9100WLNGBRO
 Birmingham New Street,WFJ,97,2.0,0,West Midlands Trains,9100WATFDJ
@@ -192,6 +206,7 @@ Birmingham New Street,WLG,139,3.3,2,,9100WALAGRD
 Birmingham New Street,WLP,89,1.3,1,,9100WELSHPL
 Birmingham New Street,WML,93,4.3,1,,9100WLMSL
 Birmingham New Street,WMN,150,1.7,1,,9100WRMNSTR
+Birmingham New Street,WNC,143,1.3,2,,9100WINDSEC
 Birmingham New Street,WOB,102,1.3,2,,9100WOBURNS
 Birmingham New Street,WOF,43,1.0,0,West Midlands Trains,9100WORCSFS
 Birmingham New Street,WOL,83,2.0,0,West Midlands Trains,9100WLVR
@@ -206,6 +221,7 @@ Bristol Temple Meads,ABA,141,2.0,1,,9100ABDARE
 Bristol Temple Meads,ABW,139,4.7,2,,9100ABWD
 Bristol Temple Meads,ACT,119,2.3,2,,9100ASCOT
 Bristol Temple Meads,ACY,103,2.0,1,,9100ABRCYNS
+Bristol Temple Meads,AFS,148,2.3,3,,9100ASFDMSX
 Bristol Temple Meads,AGV,66,1.7,1,,9100ABRGVNY
 Bristol Temple Meads,ALV,138,2.3,1,,9100ALVCHRC
 Bristol Temple Meads,AML,121,3.3,2,,9100ACTONML
@@ -218,7 +234,7 @@ Bristol Temple Meads,BCU,141,2.3,1,,9100BKNHRST
 Bristol Temple Meads,BDW,130,1.3,2,,9100BEDYN
 Bristol Temple Meads,BET,136,4.3,2,,9100BTHNLGR
 Bristol Temple Meads,BGN,87,2.0,1,,9100BRGEND
-Bristol Temple Meads,BHI,105,2.3,1,,9100BHAMINT
+Bristol Temple Meads,BHM,81,2.0,0,CrossCountry,9100BHAMNWS
 Bristol Temple Meads,BLP,148,1.3,1,,9100BELPER
 Bristol Temple Meads,BLX,133,2.3,1,,9100BLOXWCH
 Bristol Temple Meads,BMY,108,2.3,2,,9100BMLY
@@ -246,9 +262,11 @@ Bristol Temple Meads,DBG,113,1.3,1,,9100MOTFONT
 Bristol Temple Meads,DEN,107,1.3,1,,9100DEAN
 Bristol Temple Meads,DID,56,2.0,0,GWR,9100DIDCOTP
 Bristol Temple Meads,DLJ,136,5.0,2,,9100DALS
+Bristol Temple Meads,DNS,83,2.7,1,,9100DINASP
 Bristol Temple Meads,DTW,110,2.0,2,,9100DRTWCHS
 Bristol Temple Meads,DWL,90,1.7,1,,9100DAWLISH
 Bristol Temple Meads,EAL,117,4.7,2,,9100EALINGB
+Bristol Temple Meads,ECR,149,4.3,2,,9100ECROYDN
 Bristol Temple Meads,EGH,134,2.3,2,,9100EGHAM
 Bristol Temple Meads,ESL,132,2.3,1,,9100ELGH
 Bristol Temple Meads,EVE,94,1.3,2,,9100EVESHAM
@@ -280,10 +298,12 @@ Bristol Temple Meads,KID,126,2.3,2,,9100KDRMNST
 Bristol Temple Meads,KIT,115,1.3,2,,9100KNTBRY
 Bristol Temple Meads,KYN,6,2.0,0,GWR,9100KEYNSHM
 Bristol Temple Meads,LAP,110,0.7,1,,9100LAPFORD
+Bristol Temple Meads,LAW,140,2.3,1,,9100LNDYW
 Bristol Temple Meads,LBG,135,4.3,2,,9100LNDNBDC
 Bristol Temple Meads,LED,118,2.3,2,,9100LDBURY
 Bristol Temple Meads,LEO,110,1.3,1,,9100LEOMNST
 Bristol Temple Meads,LOB,125,2.3,1,,9100LONB
+Bristol Temple Meads,LST,119,5.0,1,,9100LIVST
 Bristol Temple Meads,LWM,118,2.0,2,,9100LLNWTMR
 Bristol Temple Meads,MAI,98,2.7,2,,9100MDNHEAD
 Bristol Temple Meads,MDN,114,0.7,0,GWR,9100MDNNWTN
@@ -303,7 +323,9 @@ Bristol Temple Meads,NTH,103,1.7,1,,9100NEATH
 Bristol Temple Meads,NUN,141,2.3,1,,9100NNTN
 Bristol Temple Meads,OVR,128,2.3,1,,9100OVTN
 Bristol Temple Meads,OXF,73,0.7,0,GWR,9100OXFD
+Bristol Temple Meads,PAD,97,2.3,0,GWR,9100PADTON
 Bristol Temple Meads,PAN,83,3.3,1,,9100PANGBRN
+Bristol Temple Meads,PBY,150,1.0,1,,9100PMBRYBP
 Bristol Temple Meads,PEW,81,1.0,1,,9100PEWSEY
 Bristol Temple Meads,PGM,111,3.0,1,,9100PENGAM
 Bristol Temple Meads,PGN,128,1.7,1,,9100PAIGNTN
@@ -325,6 +347,7 @@ Bristol Temple Meads,RHY,133,2.0,1,,9100RHYMNEY
 Bristol Temple Meads,RMF,148,5.0,2,,9100ROMFORD
 Bristol Temple Meads,ROM,90,1.0,0,GWR,9100ROMSEY
 Bristol Temple Meads,ROW,122,2.3,2,,9100ROWLEYR
+Bristol Temple Meads,SAD,112,2.3,1,,9100SNDWDUD
 Bristol Temple Meads,SAL,71,1.7,0,GWR,9100SLSBRY
 Bristol Temple Meads,SEN,130,2.3,1,,9100SHNS
 Bristol Temple Meads,SFR,123,1.3,2,,9100SHALFD
@@ -335,8 +358,9 @@ Bristol Temple Meads,SHU,83,2.7,1,,9100STNHSE
 Bristol Temple Meads,SLO,108,2.7,2,,9100SLOUGH
 Bristol Temple Meads,SND,98,1.3,2,,9100SNDHRST
 Bristol Temple Meads,SNG,123,2.3,2,,9100SUNNGDL
-Bristol Temple Meads,SOA,125,3.0,1,,9100SOTPKWY
+Bristol Temple Meads,SNS,140,2.3,2,,9100STAINES
 Bristol Temple Meads,SOT,139,1.0,0,CrossCountry,9100STOKEOT
+Bristol Temple Meads,SOU,102,1.0,0,GWR,9100SOTON
 Bristol Temple Meads,SRA,130,5.0,1,,9100STFD
 Bristol Temple Meads,SRR,106,1.0,1,,9100SARN
 Bristol Temple Meads,STA,122,1.0,0,CrossCountry,9100STAFFRD
@@ -361,6 +385,7 @@ Bristol Temple Meads,WEY,146,0.7,0,GWR,9100WEYMTH
 Bristol Temple Meads,WIN,145,2.7,2,,9100WNCHSTR
 Bristol Temple Meads,WKM,89,3.3,2,,9100WOKNGHM
 Bristol Temple Meads,WMN,54,2.0,0,GWR,9100WRMNSTR
+Bristol Temple Meads,WNC,137,2.3,3,,9100WINDSEC
 Bristol Temple Meads,WOF,81,2.3,1,,9100WORCSFS
 Bristol Temple Meads,WOK,139,4.3,2,,9100WOKING
 Bristol Temple Meads,WRW,150,2.3,2,,9100WARWICK
@@ -378,7 +403,7 @@ Cardiff Central,AML,146,2.0,1,,9100ACTONML
 Cardiff Central,BAW,115,1.7,1,,9100BCKWATR
 Cardiff Central,BCE,130,2.0,1,,9100BRACKNL
 Cardiff Central,BGN,20,4.3,0,Transport for Wales,9100BRGEND
-Cardiff Central,BHI,147,2.7,2,,9100BHAMINT
+Cardiff Central,BHM,120,1.0,0,CrossCountry,9100BHAMNWS
 Cardiff Central,BMY,126,2.0,1,,9100BMLY
 Cardiff Central,BOA,77,1.0,0,GWR,9100BRDFDOA
 Cardiff Central,BRU,134,1.0,1,,9100BRUTON
@@ -395,6 +420,7 @@ Cardiff Central,CRV,94,0.7,0,Transport for Wales,9100CRAVENA
 Cardiff Central,CTT,103,0.7,0,Transport for Wales,9100CSTR
 Cardiff Central,CWM,25,1.3,0,Transport for Wales,9100CWMBRAN
 Cardiff Central,DID,95,2.3,1,,9100DIDCOTP
+Cardiff Central,DNS,15,4.0,0,Transport for Wales,9100DINASP
 Cardiff Central,EAL,142,2.3,1,,9100EALINGB
 Cardiff Central,EVE,110,1.3,1,,9100EVESHAM
 Cardiff Central,EXD,146,0.7,0,GWR,9100EXETRSD
@@ -415,6 +441,7 @@ Cardiff Central,LEO,78,1.0,0,Transport for Wales,9100LEOMNST
 Cardiff Central,LLG,140,0.3,1,,9100LLGADOG
 Cardiff Central,LLL,130,0.3,1,,9100LLDEILO
 Cardiff Central,LOB,140,1.7,1,,9100LONB
+Cardiff Central,LST,137,2.3,1,,9100LIVST
 Cardiff Central,LWM,41,1.0,0,Transport for Wales,9100LLNWTMR
 Cardiff Central,MAI,117,2.0,1,,9100MDNHEAD
 Cardiff Central,MER,65,2.0,0,Transport for Wales,9100MERTHYR
@@ -428,7 +455,9 @@ Cardiff Central,NBE,38,1.0,0,Transport for Wales,9100NBRWGE
 Cardiff Central,NBY,137,2.0,1,,9100NEWBURY
 Cardiff Central,NTH,40,3.3,0,Transport for Wales,9100NEATH
 Cardiff Central,OXF,119,2.3,2,,9100OXFD
+Cardiff Central,PAD,114,1.3,0,GWR,9100PADTON
 Cardiff Central,PAN,127,2.3,2,,9100PANGBRN
+Cardiff Central,PBY,83,2.7,0,Transport for Wales,9100PMBRYBP
 Cardiff Central,PGM,39,3.7,0,Transport for Wales,9100PENGAM
 Cardiff Central,POR,40,2.0,0,Transport for Wales,9100PORH
 Cardiff Central,PPD,32,6.0,0,Transport for Wales,9100PTYPRID
@@ -439,6 +468,7 @@ Cardiff Central,RCA,25,1.0,0,Transport for Wales,9100RISCA
 Cardiff Central,RDG,87,1.3,0,GWR,9100RDNG4AB
 Cardiff Central,RHY,58,2.0,0,Transport for Wales,9100RHYMNEY
 Cardiff Central,ROM,143,1.0,0,GWR,9100ROMSEY
+Cardiff Central,SAD,150,2.3,2,,9100SNDWDUD
 Cardiff Central,SAL,123,1.0,0,GWR,9100SLSBRY
 Cardiff Central,SFR,142,1.3,1,,9100SHALFD
 Cardiff Central,SGB,148,2.3,2,,9100GALTILL
@@ -474,6 +504,7 @@ Edinburgh Waverley,BBG,70,2.3,1,,9100BSHB
 Edinburgh Waverley,BLA,124,0.7,0,ScotRail,9100BLARATH
 Edinburgh Waverley,BLH,60,2.0,0,ScotRail,9100BLSHL
 Edinburgh Waverley,BLO,129,1.3,1,,9100BLAYDON
+Edinburgh Waverley,BPT,111,2.3,1,,9100BISHPTN
 Edinburgh Waverley,BRN,98,2.0,1,,9100BSDN
 Edinburgh Waverley,BRR,115,2.0,1,,9100BRHD
 Edinburgh Waverley,BUS,109,1.7,1,,9100BUSBY
@@ -483,7 +514,10 @@ Edinburgh Waverley,CBL,69,1.7,1,,9100CMBSLNG
 Edinburgh Waverley,CBS,58,2.0,0,ScotRail,9100COATBDS
 Edinburgh Waverley,CLU,95,1.7,1,,9100CRLK
 Edinburgh Waverley,COW,43,2.0,0,ScotRail,9100CWDNBTH
+Edinburgh Waverley,CUH,17,1.0,0,ScotRail,9100CURRIEH
 Edinburgh Waverley,DAG,26,2.0,0,ScotRail,9100DALGETY
+Edinburgh Waverley,DAR,119,2.0,0,LNER,9100DLTN
+Edinburgh Waverley,DBC,110,2.0,0,ScotRail,9100DMBRTNC
 Edinburgh Waverley,DBL,61,2.0,0,ScotRail,9100DUNANE
 Edinburgh Waverley,DFL,37,2.0,0,ScotRail,9100DNFRMQM
 Edinburgh Waverley,DHM,106,1.0,0,CrossCountry,9100DRHM
@@ -508,6 +542,8 @@ Edinburgh Waverley,INK,23,5.3,0,ScotRail,9100IVRKTHG
 Edinburgh Waverley,IRV,125,1.3,1,,9100IRVN
 Edinburgh Waverley,JHN,107,2.0,1,,9100JOHNSTN
 Edinburgh Waverley,KGH,40,2.0,0,ScotRail,9100KGHN
+Edinburgh Waverley,KKN,23,1.0,0,ScotRail,9100KRKNWTN
+Edinburgh Waverley,KPT,117,2.0,1,,9100KLPTRCK
 Edinburgh Waverley,KVD,95,2.0,1,,9100DAWSHLM
 Edinburgh Waverley,KWN,121,2.0,1,,9100KILWNNG
 Edinburgh Waverley,LAN,129,1.3,0,Avanti West Coast,9100LANCSTR
@@ -534,6 +570,7 @@ Edinburgh Waverley,WMS,145,1.7,1,,9100WEMYSSB
 Edinburgh Waverley,WTH,148,0.7,1,,9100WHITHVN
 Exeter St Davids,ACT,141,1.0,1,,9100ASCOT
 Exeter St Davids,BCE,133,1.0,1,,9100BRACKNL
+Exeter St Davids,BHM,148,1.3,0,CrossCountry,9100BHAMNWS
 Exeter St Davids,BNP,67,1.0,0,GWR,9100BRNSTPL
 Exeter St Davids,BOA,109,1.7,1,,9100BRDFDOA
 Exeter St Davids,BRU,83,0.7,1,,9100BRUTON
@@ -559,6 +596,7 @@ Exeter St Davids,LAP,50,1.0,0,GWR,9100LAPFORD
 Exeter St Davids,LOS,120,1.0,0,GWR,9100LSTWTHL
 Exeter St Davids,LSK,100,1.7,0,GWR,9100LISKARD
 Exeter St Davids,NTA,24,4.3,0,GWR,9100NABT
+Exeter St Davids,PAD,134,1.0,0,GWR,9100PADTON
 Exeter St Davids,PAN,147,2.0,1,,9100PANGBRN
 Exeter St Davids,PEW,106,0.7,0,GWR,9100PEWSEY
 Exeter St Davids,PGN,53,2.3,0,GWR,9100PAIGNTN
@@ -589,6 +627,7 @@ Glasgow Central,AYR,54,2.3,0,ScotRail,9100AYRR
 Glasgow Central,BBG,38,2.3,2,,9100BSHB
 Glasgow Central,BLA,148,0.7,3,,9100BLARATH
 Glasgow Central,BLH,17,4.0,0,ScotRail,9100BLSHL
+Glasgow Central,BPT,20,4.0,0,ScotRail,9100BISHPTN
 Glasgow Central,BRN,30,2.3,1,,9100BSDN
 Glasgow Central,BRR,21,3.0,0,ScotRail,9100BRHD
 Glasgow Central,BUS,23,2.0,0,ScotRail,9100BUSBY
@@ -597,8 +636,11 @@ Glasgow Central,CAR,71,2.3,0,Avanti West Coast,9100CARLILE
 Glasgow Central,CBL,13,4.7,0,ScotRail,9100CMBSLNG
 Glasgow Central,CBS,44,4.3,1,,9100COATBDS
 Glasgow Central,CLU,43,2.3,0,ScotRail,9100CRLK
+Glasgow Central,CNF,144,1.7,1,,9100CRNF
 Glasgow Central,COW,121,2.3,1,,9100CWDNBTH
+Glasgow Central,CUH,75,1.0,0,ScotRail,9100CURRIEH
 Glasgow Central,DAG,94,2.3,1,,9100DALGETY
+Glasgow Central,DBC,45,4.3,1,,9100DMBRTNC
 Glasgow Central,DBL,79,3.3,3,,9100DUNANE
 Glasgow Central,DFL,115,2.3,1,,9100DNFRMQM
 Glasgow Central,DLY,32,2.7,0,ScotRail,9100DALRY
@@ -621,6 +663,8 @@ Glasgow Central,INK,93,3.3,1,,9100IVRKTHG
 Glasgow Central,IRV,32,2.0,0,ScotRail,9100IRVN
 Glasgow Central,JHN,14,4.3,0,ScotRail,9100JOHNSTN
 Glasgow Central,KGH,107,2.3,1,,9100KGHN
+Glasgow Central,KKN,69,1.0,0,ScotRail,9100KRKNWTN
+Glasgow Central,KPT,36,2.0,1,,9100KLPTRCK
 Glasgow Central,KVD,34,2.3,2,,9100DAWSHLM
 Glasgow Central,KWN,32,4.3,0,ScotRail,9100KILWNNG
 Glasgow Central,LAN,122,2.3,0,Avanti West Coast,9100LANCSTR
@@ -653,6 +697,7 @@ Glasgow Queen Street,AYR,102,2.3,2,,9100AYRR
 Glasgow Queen Street,BBG,5,2.0,0,ScotRail,9100BSHB
 Glasgow Queen Street,BLA,114,0.7,1,,9100BLARATH
 Glasgow Queen Street,BLH,52,2.7,2,,9100BLSHL
+Glasgow Queen Street,BPT,54,4.3,2,,9100BISHPTN
 Glasgow Queen Street,BRN,19,2.0,0,ScotRail,9100BSDN
 Glasgow Queen Street,BRR,66,3.0,2,,9100BRHD
 Glasgow Queen Street,BUS,57,2.3,2,,9100BUSBY
@@ -662,7 +707,9 @@ Glasgow Queen Street,CBL,43,4.3,1,,9100CMBSLNG
 Glasgow Queen Street,CBS,23,4.0,0,ScotRail,9100COATBDS
 Glasgow Queen Street,CLU,79,2.7,2,,9100CRLK
 Glasgow Queen Street,COW,106,2.0,1,,9100CWDNBTH
+Glasgow Queen Street,CUH,101,2.3,2,,9100CURRIEH
 Glasgow Queen Street,DAG,77,2.0,1,,9100DALGETY
+Glasgow Queen Street,DBC,35,4.7,0,ScotRail,9100DMBRTNC
 Glasgow Queen Street,DBL,37,1.0,0,ScotRail,9100DUNANE
 Glasgow Queen Street,DFL,100,2.0,1,,9100DNFRMQM
 Glasgow Queen Street,DLW,142,0.3,1,,9100DALWHIN
@@ -685,6 +732,8 @@ Glasgow Queen Street,INK,73,2.7,1,,9100IVRKTHG
 Glasgow Queen Street,IRV,81,2.3,2,,9100IRVN
 Glasgow Queen Street,JHN,47,2.7,2,,9100JOHNSTN
 Glasgow Queen Street,KGH,92,2.3,1,,9100KGHN
+Glasgow Queen Street,KKN,95,2.3,2,,9100KRKNWTN
+Glasgow Queen Street,KPT,29,2.0,0,ScotRail,9100KLPTRCK
 Glasgow Queen Street,KVD,16,1.3,0,ScotRail,9100DAWSHLM
 Glasgow Queen Street,KWN,68,2.7,2,,9100KILWNNG
 Glasgow Queen Street,LAR,97,1.3,2,,9100LARGS
@@ -715,6 +764,7 @@ Leeds,ALP,76,0.7,1,,9100ALTPE
 Leeds,ARL,145,2.3,1,,9100ARLSEY
 Leeds,ARN,141,1.3,1,,9100ARNSIDE
 Leeds,ATH,145,1.3,2,,9100ATHRSTN
+Leeds,AWK,34,1.0,0,Northern,9100ADWICK
 Leeds,BAM,80,1.3,1,,9100BAMFORD
 Leeds,BBN,82,1.0,0,Northern,9100BLKB
 Leeds,BCB,139,1.8,1,,9100BRSCGHB
@@ -722,7 +772,7 @@ Leeds,BDK,144,1.7,1,,9100BALDOCK
 Leeds,BEB,119,2.3,1,,9100BEBNGTN
 Leeds,BEE,97,1.3,1,,9100BESTON
 Leeds,BEV,100,2.3,1,,9100BEVERLY
-Leeds,BHI,131,1.3,1,,9100BHAMINT
+Leeds,BHM,111,1.0,0,CrossCountry,9100BHAMNWS
 Leeds,BIA,97,1.3,1,,9100BSAUKLD
 Leeds,BIL,123,1.3,1,,9100BLNGHM
 Leeds,BIN,87,1.3,1,,9100BINGHAM
@@ -749,15 +799,19 @@ Leeds,CFD,18,2.0,0,Northern,9100CASTLFD
 Leeds,CGM,94,2.3,1,,9100CTTGHM
 Leeds,CHU,118,2.2,2,,9100CHDH
 Leeds,CLN,65,1.0,0,Northern,9100CHPLTWN
+Leeds,CNF,99,0.7,0,Northern,9100CRNF
 Leeds,CNS,81,2.3,1,,9100CONBRGH
 Leeds,CRE,140,3.3,2,,9100CREWE
 Leeds,CRL,106,3.0,1,,9100CHORLEY
 Leeds,CTO,138,1.3,1,,9100CRTN
+Leeds,DAR,56,2.0,0,TransPennine Express,9100DLTN
 Leeds,DHM,74,2.0,0,TransPennine Express,9100DRHM
 Leeds,DRO,67,1.0,0,Northern,9100DRONFLD
 Leeds,ECC,115,2.3,2,,9100ECCLES
 Leeds,EDL,100,1.8,1,,9100EDALE
+Leeds,EDY,89,2.0,2,,9100EDIDBRY
 Leeds,ELP,150,2.3,1,,9100ELSMPRT
+Leeds,ELR,59,1.0,0,Northern,9100ELSC
 Leeds,ELY,134,2.0,1,,9100ELYY
 Leeds,FEA,30,1.0,0,Northern,9100FTHRSTN
 Leeds,FIL,93,1.3,1,,9100FILEY
@@ -792,6 +846,7 @@ Leeds,HUT,141,2.3,2,,9100HTNCRNS
 Leeds,HYC,126,2.7,2,,9100HYDEC
 Leeds,HYK,143,2.3,1,,9100HOYLAKE
 Leeds,ILK,28,1.7,0,Northern,9100ILKLEY
+Leeds,INC,118,2.8,1,,9100INCE
 Leeds,IRL,122,2.3,2,,9100IRLAM
 Leeds,KBW,123,1.3,1,,9100KNEBWTH
 Leeds,KDG,150,2.3,2,,9100KIDSGRV
@@ -823,6 +878,7 @@ Leeds,MLY,9,2.0,0,Northern,9100MRLY
 Leeds,MMO,133,1.3,2,,9100MLTNSDG
 Leeds,MPL,111,3.0,1,,9100MARPLE
 Leeds,MPT,132,1.7,1,,9100MRPTHRP
+Leeds,MSK,118,2.3,1,,9100MRSK
 Leeds,MSN,31,0.7,0,TransPennine Express,9100MRSN
 Leeds,NBR,134,1.3,2,,9100NARBRO
 Leeds,NLW,88,2.0,0,Northern,9100NWTNLW
@@ -835,15 +891,19 @@ Leeds,PFM,34,2.0,0,Northern,9100PTFTMHL
 Leeds,PRE,100,1.0,0,Northern,9100PRST
 Leeds,PSC,124,2.2,1,,9100PRESCOT
 Leeds,PYT,141,1.5,2,,9100POYNTON
+Leeds,RCC,97,1.0,0,TransPennine Express,9100REDCARC
 Leeds,RCD,65,3.0,0,Northern,9100RCHDALE
+Leeds,RDF,93,1.3,1,,9100RADNOT
 Leeds,RGL,126,1.3,2,,9100RUGL
 Leeds,RHD,78,0.7,0,Northern,9100RIBLHED
 Leeds,RML,118,2.7,2,,9100ROMILEY
+Leeds,SAD,135,1.3,1,,9100SNDWDUD
+Leeds,SAS,137,1.0,1,,9100STAS
 Leeds,SBY,28,2.0,0,Northern,9100SELBY
 Leeds,SCA,79,1.0,0,TransPennine Express,9100SCARBRO
-Leeds,SCU,87,1.7,1,,9100SCNTHRP
 Leeds,SDY,135,2.3,1,,9100SNDY
 Leeds,SET,62,0.7,0,Northern,9100SETTLE
+Leeds,SFL,136,2.3,2,,9100SFRTHAL
 Leeds,SGB,145,1.3,1,,9100GALTILL
 Leeds,SHB,141,1.3,2,,9100SHRBROK
 Leeds,SHF,46,2.3,0,Northern,9100SHEFFLD
@@ -857,6 +917,7 @@ Leeds,SOT,128,2.2,2,,9100STOKEOT
 Leeds,SOW,39,2.0,0,Northern,9100SWRBBDG
 Leeds,SPT,97,3.7,1,,9100STKP
 Leeds,STA,145,3.3,1,,9100STAFFRD
+Leeds,STK,99,1.3,1,,9100STOCTON
 Leeds,SUN,134,3.3,1,,9100SNDRLND
 Leeds,SVG,107,1.0,0,LNER,9100STEVNGE
 Leeds,SXY,94,2.0,2,,9100SAXILBY
@@ -887,7 +948,7 @@ Liverpool Lime Street,ATH,126,2.3,1,,9100ATHRSTN
 Liverpool Lime Street,BBN,99,2.7,1,,9100BLKB
 Liverpool Lime Street,BCB,83,3.3,2,,9100BRSCGHB
 Liverpool Lime Street,BEB,17,5.7,0,Merseyrail,9100BEBNGTN
-Liverpool Lime Street,BHI,132,3.3,1,,9100BHAMINT
+Liverpool Lime Street,BHM,102,2.0,0,West Midlands Trains,9100BHAMNWS
 Liverpool Lime Street,BIY,141,2.3,1,,9100BNGY
 Liverpool Lime Street,BKQ,7,13.7,0,Merseyrail,9100HAMTSQ
 Liverpool Lime Street,BLD,137,1.3,2,,9100BAILDON
@@ -912,13 +973,16 @@ Liverpool Lime Street,CEL,84,2.7,2,,9100CHELFD
 Liverpool Lime Street,CFD,121,2.3,1,,9100CASTLFD
 Liverpool Lime Street,CHU,93,4.3,1,,9100CHDH
 Liverpool Lime Street,CLN,146,2.8,1,,9100CHPLTWN
+Liverpool Lime Street,CNF,114,2.0,2,,9100CRNF
 Liverpool Lime Street,CRE,38,3.7,0,West Midlands Trains,9100CREWE
 Liverpool Lime Street,CRL,88,3.3,1,,9100CHORLEY
 Liverpool Lime Street,CRV,130,1.7,1,,9100CRAVENA
 Liverpool Lime Street,CSL,128,2.3,1,,9100CODSALL
 Liverpool Lime Street,CTT,122,1.0,1,,9100CSTR
+Liverpool Lime Street,DAR,145,1.0,0,TransPennine Express,9100DLTN
 Liverpool Lime Street,ECC,49,1.3,0,Northern,9100ECCLES
 Liverpool Lime Street,EDL,134,1.3,1,,9100EDALE
+Liverpool Lime Street,EDY,74,1.3,0,Northern,9100EDIDBRY
 Liverpool Lime Street,ELP,40,2.0,0,Merseyrail,9100ELSMPRT
 Liverpool Lime Street,FBY,39,4.3,1,,9100FORMBY
 Liverpool Lime Street,FEA,149,1.3,2,,9100FTHRSTN
@@ -938,6 +1002,7 @@ Liverpool Lime Street,HUD,65,2.0,0,TransPennine Express,9100HDRSFLD
 Liverpool Lime Street,HYC,81,2.0,1,,9100HYDEC
 Liverpool Lime Street,HYK,30,4.0,0,Merseyrail,9100HOYLAKE
 Liverpool Lime Street,ILK,129,1.8,1,,9100ILKLEY
+Liverpool Lime Street,INC,83,2.3,3,,9100INCE
 Liverpool Lime Street,IRL,51,1.7,0,Northern,9100IRLAM
 Liverpool Lime Street,KDG,58,2.0,1,,9100KIDSGRV
 Liverpool Lime Street,KEI,147,2.3,1,,9100KEIGHLY
@@ -948,6 +1013,7 @@ Liverpool Lime Street,KNF,102,1.0,1,,9100KNUTSFD
 Liverpool Lime Street,KNO,137,1.3,1,,9100KNTNGLY
 Liverpool Lime Street,KSL,59,1.3,1,,9100KEARSLY
 Liverpool Lime Street,LAN,82,3.0,1,,9100LANCSTR
+Liverpool Lime Street,LAW,116,1.3,2,,9100LNDYW
 Liverpool Lime Street,LEI,147,3.3,2,,9100LESTER
 Liverpool Lime Street,LEO,134,1.3,1,,9100LEOMNST
 Liverpool Lime Street,LEY,47,1.0,0,Northern,9100LEYLAND
@@ -982,8 +1048,11 @@ Liverpool Lime Street,RGL,90,1.3,1,,9100RUGL
 Liverpool Lime Street,RHL,80,1.0,0,Transport for Wales,9100RHYL
 Liverpool Lime Street,RML,99,3.0,1,,9100ROMILEY
 Liverpool Lime Street,ROW,124,2.7,2,,9100ROWLEYR
+Liverpool Lime Street,SAD,107,2.7,1,,9100SNDWDUD
+Liverpool Lime Street,SAS,96,1.3,1,,9100STAS
 Liverpool Lime Street,SBY,117,1.0,0,TransPennine Express,9100SELBY
 Liverpool Lime Street,SEN,109,2.3,1,,9100SHNS
+Liverpool Lime Street,SFL,23,4.3,1,,9100SFRTHAL
 Liverpool Lime Street,SGB,96,1.0,0,West Midlands Trains,9100GALTILL
 Liverpool Lime Street,SHF,105,2.0,0,EMR,9100SHEFFLD
 Liverpool Lime Street,SHR,107,2.3,1,,9100SHRWBY
@@ -1004,6 +1073,7 @@ Liverpool Lime Street,TFC,119,2.3,1,,9100TELFRDC
 Liverpool Lime Street,TOD,79,2.3,1,,9100TODMRDN
 Liverpool Lime Street,ULV,145,1.3,2,,9100ULVRSTN
 Liverpool Lime Street,URM,58,1.7,0,Northern,9100URMSTON
+Liverpool Lime Street,UTT,91,1.3,1,,9100UTOXETR
 Liverpool Lime Street,WBR,102,1.7,1,,9100WHALYBG
 Liverpool Lime Street,WDM,128,1.7,2,,9100WMER
 Liverpool Lime Street,WHE,120,1.3,1,,9100WHALLEY
@@ -1021,6 +1091,7 @@ London Blackfriars,AAP,30,4.3,1,,9100ALEXNDP
 London Blackfriars,ABW,36,2.0,0,Thameslink,9100ABWD
 London Blackfriars,ACT,93,4.5,2,,9100ASCOT
 London Blackfriars,AFK,62,2.3,1,,9100ASHFKY
+London Blackfriars,AFS,77,3.2,2,,9100ASFDMSX
 London Blackfriars,AHS,63,1.3,1,,9100ASHURST
 London Blackfriars,AHT,106,4.3,2,,9100ALDRSHT
 London Blackfriars,AHV,88,2.3,2,,9100ASHVALE
@@ -1103,6 +1174,7 @@ London Blackfriars,CIL,89,1.3,2,,9100CLMN
 London Blackfriars,CLC,132,1.7,2,,9100CCARY
 London Blackfriars,CLJ,36,4.0,1,,9100CLPHMJ1
 London Blackfriars,CLT,107,1.3,2,,9100CLACTON
+London Blackfriars,CMD,47,7.3,2,,9100CMDNRD
 London Blackfriars,COL,77,5.3,2,,9100CLCHSTR
 London Blackfriars,COO,74,1.3,2,,9100COOKHAM
 London Blackfriars,COR,88,2.3,1,,9100CORBY
@@ -1130,11 +1202,14 @@ London Blackfriars,EAL,29,6.3,1,,9100EALINGB
 London Blackfriars,EBN,96,2.3,1,,9100EBOURNE
 London Blackfriars,EBR,62,1.3,1,,9100EDNB
 London Blackfriars,EBT,51,1.3,1,,9100EDNT
+London Blackfriars,ECR,20,8.0,0,Thameslink,9100ECROYDN
+London Blackfriars,EDW,30,8.0,1,,9100EDULWCH
 London Blackfriars,EFF,82,3.0,2,,9100EFNGHMJ
 London Blackfriars,EGH,75,3.2,2,,9100EGHAM
 London Blackfriars,EGR,71,2.3,1,,9100EGRNSTD
 London Blackfriars,ELD,41,2.0,0,Thameslink,9100EARLSWD
 London Blackfriars,ELE,42,4.0,1,,9100ELMERSE
+London Blackfriars,ELS,38,4.0,0,Thameslink,9100ELTR
 London Blackfriars,ELW,41,6.0,1,,9100ELTHAM
 London Blackfriars,ELY,109,2.3,1,,9100ELYY
 London Blackfriars,EML,96,3.3,1,,9100EMALING
@@ -1174,6 +1249,7 @@ London Blackfriars,HAT,39,2.3,1,,9100HATFILD
 London Blackfriars,HAY,38,6.3,1,,9100HAYESAH
 London Blackfriars,HBN,93,3.3,2,,9100HBRN
 London Blackfriars,HCN,76,2.3,1,,9100HEADCRN
+London Blackfriars,HDH,55,7.3,2,,9100HMPSTDH
 London Blackfriars,HDM,139,2.3,4,,9100HADMATP
 London Blackfriars,HEV,55,1.3,1,,9100HEVER
 London Blackfriars,HFN,60,4.3,1,,9100HFDN
@@ -1236,6 +1312,7 @@ London Blackfriars,LID,100,1.3,2,,9100LDLNGTN
 London Blackfriars,LIH,72,2.3,2,,9100LEIGHK
 London Blackfriars,LIP,124,2.0,2,,9100LIPHOOK
 London Blackfriars,LIT,113,3.0,1,,9100LTLHMPT
+London Blackfriars,LST,14,12.3,1,,9100LIVST
 London Blackfriars,LTP,111,1.3,1,,9100LTLPORT
 London Blackfriars,LUT,44,4.0,0,Thameslink,9100LUTON
 London Blackfriars,LWS,72,2.3,1,,9100LEWES
@@ -1279,6 +1356,7 @@ London Blackfriars,OVR,91,1.3,2,,9100OVTN
 London Blackfriars,OXF,91,3.8,3,,9100OXFD
 London Blackfriars,OXS,71,2.0,2,,9100OXSHOTT
 London Blackfriars,OXT,52,3.3,1,,9100OXTED
+London Blackfriars,PAD,20,10.3,1,,9100PADTON
 London Blackfriars,PAN,79,2.7,3,,9100PANGBRN
 London Blackfriars,PBR,33,2.3,1,,9100POTRSBR
 London Blackfriars,PDW,60,2.3,1,,9100PKWD
@@ -1286,6 +1364,7 @@ London Blackfriars,PET,44,6.3,1,,9100PETSWD
 London Blackfriars,PEW,128,1.3,2,,9100PEWSEY
 London Blackfriars,PHR,75,2.3,2,,9100PNSHRST
 London Blackfriars,PLC,83,2.3,2,,9100PLUCKLY
+London Blackfriars,PLD,88,4.2,1,,9100PSLDAWH
 London Blackfriars,PLG,85,2.3,1,,9100POLGATE
 London Blackfriars,PMH,138,4.0,2,,9100PHBR
 London Blackfriars,PMR,14,2.0,0,Thameslink,9100PCKHMRY
@@ -1297,6 +1376,7 @@ London Blackfriars,QBR,99,2.3,2,,9100QUENBRO
 London Blackfriars,RAM,118,2.3,1,,9100RAMSGTE
 London Blackfriars,RBR,85,1.3,1,,9100RBRTSBD
 London Blackfriars,RDD,39,2.3,1,,9100RDLSDWN
+London Blackfriars,RDF,133,2.3,2,,9100RADNOT
 London Blackfriars,RDG,57,5.7,2,,9100RDNG4AB
 London Blackfriars,RDH,39,4.0,0,Thameslink,9100REDHILL
 London Blackfriars,RDT,42,4.0,0,Thameslink,9100RADLETT
@@ -1341,18 +1421,21 @@ London Blackfriars,SMK,101,2.3,2,,9100STWMRKT
 London Blackfriars,SMT,66,2.3,2,,9100SMARGRT
 London Blackfriars,SND,97,2.0,3,,9100SNDHRST
 London Blackfriars,SNG,82,2.3,2,,9100SUNNGDL
-London Blackfriars,SOA,110,2.3,2,,9100SOTPKWY
+London Blackfriars,SNS,69,3.2,2,,9100STAINES
 London Blackfriars,SOB,110,2.0,1,,9100SBOURNE
 London Blackfriars,SOF,76,1.7,3,,9100WDHAMFR
 London Blackfriars,SOG,76,1.3,1,,9100SNGT
 London Blackfriars,SOJ,137,1.0,2,,9100SOHAM
 London Blackfriars,SOR,76,1.3,1,,9100SOLEST
+London Blackfriars,SOU,118,2.3,2,,9100SOTON
+London Blackfriars,SPB,61,4.0,2,,9100SHPDSB
 London Blackfriars,SPU,71,2.3,1,,9100SPHS
 London Blackfriars,SRA,22,8.3,1,,9100STFD
 London Blackfriars,SSE,93,4.2,1,,9100SHRHMBS
 London Blackfriars,STE,23,4.0,0,Thameslink,9100STRETHM
 London Blackfriars,STL,35,6.3,1,,9100STHALL
 London Blackfriars,SUO,47,4.0,0,Thameslink,9100SUTTON
+London Blackfriars,SUU,89,2.2,2,,9100SUNBURY
 London Blackfriars,SUY,129,1.3,3,,9100SUDBURY
 London Blackfriars,SVG,36,4.0,0,Thameslink,9100STEVNGE
 London Blackfriars,SWR,93,1.3,2,,9100STWRTBY
@@ -1377,6 +1460,7 @@ London Blackfriars,WAD,70,2.3,1,,9100WADHRST
 London Blackfriars,WAN,95,2.3,2,,9100WANBRO
 London Blackfriars,WAR,70,2.3,2,,9100WARE
 London Blackfriars,WAS,62,2.3,1,,9100WATONAS
+London Blackfriars,WAT,52,6.0,2,,9100WATRLMN
 London Blackfriars,WBC,94,1.8,1,,9100WATBECH
 London Blackfriars,WBY,72,4.3,2,,9100WBYFLET
 London Blackfriars,WCH,99,1.3,2,,9100WHTCHRH
@@ -1397,6 +1481,7 @@ London Blackfriars,WIV,98,2.3,3,,9100WIVENHO
 London Blackfriars,WKM,81,4.7,3,,9100WOKNGHM
 London Blackfriars,WLT,37,2.3,1,,9100WALNGTN
 London Blackfriars,WMA,91,4.3,1,,9100WMALING
+London Blackfriars,WNC,66,3.3,2,,9100WINDSEC
 London Blackfriars,WOB,111,1.3,2,,9100WOBURNS
 London Blackfriars,WOH,47,2.3,1,,9100WLDNGHM
 London Blackfriars,WOK,73,5.0,2,,9100WOKING
@@ -1413,6 +1498,7 @@ London Bridge,AAP,36,4.3,1,,9100ALEXNDP
 London Bridge,ABW,29,7.7,0,Southeastern,9100ABWD
 London Bridge,ACT,82,3.3,2,,9100ASCOT
 London Bridge,AFK,72,2.0,0,Southeastern,9100ASHFKY
+London Bridge,AFS,69,4.3,2,,9100ASFDMSX
 London Bridge,AHS,50,1.0,0,Southern,9100ASHURST
 London Bridge,AHT,99,3.3,2,,9100ALDRSHT
 London Bridge,AHV,86,2.3,2,,9100ASHVALE
@@ -1492,6 +1578,7 @@ London Bridge,CHY,88,3.3,3,,9100CHTSEY
 London Bridge,CIL,88,1.0,0,Southeastern,9100CLMN
 London Bridge,CLJ,48,2.0,0,Southern,9100CLPHMJ1
 London Bridge,CLT,113,1.3,2,,9100CLACTON
+London Bridge,CMD,53,6.3,2,,9100CMDNRD
 London Bridge,COL,82,5.3,2,,9100CLCHSTR
 London Bridge,COO,80,1.3,2,,9100COOKHAM
 London Bridge,COR,94,2.3,1,,9100CORBY
@@ -1521,11 +1608,14 @@ London Bridge,EAL,35,6.3,1,,9100EALINGB
 London Bridge,EBN,89,2.3,1,,9100EBOURNE
 London Bridge,EBR,55,1.3,1,,9100EDNB
 London Bridge,EBT,38,1.0,0,Southern,9100EDNT
+London Bridge,ECR,14,9.0,0,Thameslink,9100ECROYDN
+London Bridge,EDW,14,4.0,0,Southern,9100EDULWCH
 London Bridge,EFF,77,3.3,2,,9100EFNGHMJ
 London Bridge,EGH,74,4.3,3,,9100EGHAM
 London Bridge,EGR,65,2.3,1,,9100EGRNSTD
 London Bridge,ELD,34,2.0,0,Thameslink,9100EARLSWD
 London Bridge,ELE,24,4.0,0,Southeastern,9100ELMERSE
+London Bridge,ELS,53,6.2,1,,9100ELTR
 London Bridge,ELW,22,4.3,0,Southeastern,9100ELTHAM
 London Bridge,ELY,115,2.3,1,,9100ELYY
 London Bridge,EML,74,2.0,1,,9100EMALING
@@ -1566,6 +1656,7 @@ London Bridge,HAT,45,2.3,1,,9100HATFILD
 London Bridge,HAY,44,6.3,1,,9100HAYESAH
 London Bridge,HBN,93,3.0,1,,9100HBRN
 London Bridge,HCN,57,2.0,0,Southeastern,9100HEADCRN
+London Bridge,HDH,60,6.3,2,,9100HMPSTDH
 London Bridge,HDM,147,2.0,4,,9100HADMATP
 London Bridge,HEV,42,1.0,0,Southern,9100HEVER
 London Bridge,HFN,66,4.3,1,,9100HFDN
@@ -1627,6 +1718,7 @@ London Bridge,LID,106,1.3,2,,9100LDLNGTN
 London Bridge,LIH,65,2.3,1,,9100LEIGHK
 London Bridge,LIP,119,1.3,2,,9100LIPHOOK
 London Bridge,LIT,107,3.3,1,,9100LTLHMPT
+London Bridge,LST,20,8.5,1,,9100LIVST
 London Bridge,LTP,117,1.3,1,,9100LTLPORT
 London Bridge,LUT,50,4.0,0,Thameslink,9100LUTON
 London Bridge,LWS,65,2.3,1,,9100LEWES
@@ -1669,12 +1761,14 @@ London Bridge,OVR,92,1.3,2,,9100OVTN
 London Bridge,OXF,97,3.5,3,,9100OXFD
 London Bridge,OXS,65,2.3,2,,9100OXSHOTT
 London Bridge,OXT,28,1.0,0,Southern,9100OXTED
+London Bridge,PAD,26,9.8,1,,9100PADTON
 London Bridge,PAN,85,2.7,3,,9100PANGBRN
 London Bridge,PBR,39,2.3,1,,9100POTRSBR
 London Bridge,PDW,41,2.0,0,Southeastern,9100PKWD
 London Bridge,PET,28,4.0,0,Southeastern,9100PETSWD
 London Bridge,PHR,61,2.3,1,,9100PNSHRST
 London Bridge,PLC,64,1.0,0,Southeastern,9100PLUCKLY
+London Bridge,PLD,88,4.3,1,,9100PSLDAWH
 London Bridge,PLG,78,2.3,1,,9100POLGATE
 London Bridge,PMH,133,4.3,1,,9100PHBR
 London Bridge,PMR,11,4.0,0,Southern,9100PCKHMRY
@@ -1686,6 +1780,7 @@ London Bridge,QBR,105,2.3,2,,9100QUENBRO
 London Bridge,RAM,123,1.0,0,Southeastern,9100RAMSGTE
 London Bridge,RBR,70,1.0,0,Southeastern,9100RBRTSBD
 London Bridge,RDD,33,2.3,1,,9100RDLSDWN
+London Bridge,RDF,133,2.3,2,,9100RADNOT
 London Bridge,RDG,63,5.3,2,,9100RDNG4AB
 London Bridge,RDH,33,4.0,0,Thameslink,9100REDHILL
 London Bridge,RDT,49,6.2,1,,9100RADLETT
@@ -1729,18 +1824,21 @@ London Bridge,SMK,107,2.3,2,,9100STWMRKT
 London Bridge,SMT,72,2.3,2,,9100SMARGRT
 London Bridge,SND,97,2.3,3,,9100SNDHRST
 London Bridge,SNG,78,2.3,2,,9100SUNNGDL
-London Bridge,SOA,109,2.5,2,,9100SOTPKWY
+London Bridge,SNS,65,4.3,2,,9100STAINES
 London Bridge,SOB,107,2.3,1,,9100SBOURNE
 London Bridge,SOF,82,1.7,3,,9100WDHAMFR
 London Bridge,SOG,61,1.0,0,Southeastern,9100SNGT
 London Bridge,SOJ,143,1.0,2,,9100SOHAM
 London Bridge,SOR,54,1.3,1,,9100SOLEST
+London Bridge,SOU,117,2.5,2,,9100SOTON
+London Bridge,SPB,55,5.0,2,,9100SHPDSB
 London Bridge,SPU,52,2.0,0,Southeastern,9100SPHS
 London Bridge,SRA,28,8.3,1,,9100STFD
 London Bridge,SSE,92,4.3,1,,9100SHRHMBS
 London Bridge,STE,25,2.0,0,Southern,9100STRETHM
 London Bridge,STL,41,6.3,1,,9100STHALL
 London Bridge,SUO,33,2.0,0,Southern,9100SUTTON
+London Bridge,SUU,83,2.3,2,,9100SUNBURY
 London Bridge,SUY,135,1.3,3,,9100SUDBURY
 London Bridge,SVG,42,4.0,0,Thameslink,9100STEVNGE
 London Bridge,SWR,99,1.3,2,,9100STWRTBY
@@ -1763,6 +1861,7 @@ London Bridge,WAD,54,2.0,0,Southeastern,9100WADHRST
 London Bridge,WAN,89,2.3,2,,9100WANBRO
 London Bridge,WAR,76,2.3,2,,9100WARE
 London Bridge,WAS,68,2.3,1,,9100WATONAS
+London Bridge,WAT,50,6.3,2,,9100WATRLMN
 London Bridge,WBC,100,1.8,1,,9100WATBECH
 London Bridge,WBY,64,2.3,2,,9100WBYFLET
 London Bridge,WCH,97,1.3,2,,9100WHTCHRH
@@ -1783,6 +1882,7 @@ London Bridge,WIV,104,2.3,3,,9100WIVENHO
 London Bridge,WKM,87,4.3,3,,9100WOKNGHM
 London Bridge,WLT,26,2.0,0,Southern,9100WALNGTN
 London Bridge,WMA,45,1.3,0,Southeastern,9100WMALING
+London Bridge,WNC,73,3.3,2,,9100WINDSEC
 London Bridge,WOB,117,1.3,2,,9100WOBURNS
 London Bridge,WOH,41,2.3,1,,9100WLDNGHM
 London Bridge,WOK,60,3.3,2,,9100WOKING
@@ -1799,6 +1899,7 @@ London Cannon Street,AAP,52,4.0,2,,9100ALEXNDP
 London Cannon Street,ABW,34,5.7,0,Southeastern,9100ABWD
 London Cannon Street,ACT,98,3.3,3,,9100ASCOT
 London Cannon Street,AFK,82,3.0,2,,9100ASHFKY
+London Cannon Street,AFS,89,4.0,4,,9100ASFDMSX
 London Cannon Street,AHS,65,1.3,1,,9100ASHURST
 London Cannon Street,AHT,113,4.3,3,,9100ALDRSHT
 London Cannon Street,AHV,99,2.3,3,,9100ASHVALE
@@ -1873,6 +1974,7 @@ London Cannon Street,CHY,99,3.3,4,,9100CHTSEY
 London Cannon Street,CIL,105,1.3,1,,9100CLMN
 London Cannon Street,CLJ,49,8.0,2,,9100CLPHMJ1
 London Cannon Street,CLT,129,1.3,3,,9100CLACTON
+London Cannon Street,CMD,65,7.7,3,,9100CMDNRD
 London Cannon Street,COL,98,5.0,3,,9100CLCHSTR
 London Cannon Street,COO,96,1.3,3,,9100COOKHAM
 London Cannon Street,COR,110,2.3,2,,9100CORBY
@@ -1898,11 +2000,14 @@ London Cannon Street,EAL,49,6.3,2,,9100EALINGB
 London Cannon Street,EBN,105,2.3,2,,9100EBOURNE
 London Cannon Street,EBR,71,1.3,2,,9100EDNB
 London Cannon Street,EBT,53,1.3,1,,9100EDNT
+London Cannon Street,ECR,29,9.0,1,,9100ECROYDN
+London Cannon Street,EDW,31,4.0,1,,9100EDULWCH
 London Cannon Street,EFF,89,3.3,3,,9100EFNGHMJ
 London Cannon Street,EGH,89,4.0,3,,9100EGHAM
 London Cannon Street,EGR,78,2.0,2,,9100EGRNSTD
 London Cannon Street,ELD,50,2.3,1,,9100EARLSWD
 London Cannon Street,ELE,42,4.3,1,,9100ELMERSE
+London Cannon Street,ELS,67,6.3,2,,9100ELTR
 London Cannon Street,ELW,27,2.3,0,Southeastern,9100ELTHAM
 London Cannon Street,ELY,126,2.0,2,,9100ELYY
 London Cannon Street,EML,90,2.3,2,,9100EMALING
@@ -1941,6 +2046,7 @@ London Cannon Street,HAT,59,2.0,2,,9100HATFILD
 London Cannon Street,HAY,60,6.3,2,,9100HAYESAH
 London Cannon Street,HBN,108,3.0,2,,9100HBRN
 London Cannon Street,HCN,74,2.0,1,,9100HEADCRN
+London Cannon Street,HDH,73,7.7,3,,9100HMPSTDH
 London Cannon Street,HEV,57,1.3,1,,9100HEVER
 London Cannon Street,HFN,82,4.0,2,,9100HFDN
 London Cannon Street,HGD,127,1.3,4,,9100HUNGRFD
@@ -2000,6 +2106,7 @@ London Cannon Street,LID,122,1.3,3,,9100LDLNGTN
 London Cannon Street,LIH,75,2.0,2,,9100LEIGHK
 London Cannon Street,LIP,135,1.3,3,,9100LIPHOOK
 London Cannon Street,LIT,120,3.0,2,,9100LTLHMPT
+London Cannon Street,LST,34,8.0,2,,9100LIVST
 London Cannon Street,LTP,131,1.0,2,,9100LTLPORT
 London Cannon Street,LUT,65,4.3,1,,9100LUTON
 London Cannon Street,LWS,81,2.3,2,,9100LEWES
@@ -2040,12 +2147,14 @@ London Cannon Street,OVR,105,1.3,3,,9100OVTN
 London Cannon Street,OXF,111,3.7,4,,9100OXFD
 London Cannon Street,OXS,80,2.3,3,,9100OXSHOTT
 London Cannon Street,OXT,59,3.0,2,,9100OXTED
+London Cannon Street,PAD,41,8.0,2,,9100PADTON
 London Cannon Street,PAN,99,2.7,4,,9100PANGBRN
 London Cannon Street,PBR,53,2.0,2,,9100POTRSBR
 London Cannon Street,PDW,58,2.0,1,,9100PKWD
 London Cannon Street,PET,32,2.0,0,Southeastern,9100PETSWD
 London Cannon Street,PHR,75,2.0,2,,9100PNSHRST
 London Cannon Street,PLC,88,2.0,2,,9100PLUCKLY
+London Cannon Street,PLD,98,4.0,3,,9100PSLDAWH
 London Cannon Street,PLG,94,2.3,2,,9100POLGATE
 London Cannon Street,PMH,149,4.3,4,,9100PHBR
 London Cannon Street,PMR,29,5.7,1,,9100PCKHMRY
@@ -2097,17 +2206,20 @@ London Cannon Street,SMK,122,2.3,3,,9100STWMRKT
 London Cannon Street,SMT,86,2.3,3,,9100SMARGRT
 London Cannon Street,SND,113,2.3,2,,9100SNDHRST
 London Cannon Street,SNG,94,2.3,3,,9100SUNNGDL
-London Cannon Street,SOA,123,2.7,4,,9100SOTPKWY
+London Cannon Street,SNS,80,4.0,3,,9100STAINES
 London Cannon Street,SOB,121,2.3,2,,9100SBOURNE
 London Cannon Street,SOF,98,2.0,4,,9100WDHAMFR
 London Cannon Street,SOG,80,1.3,1,,9100SNGT
 London Cannon Street,SOR,70,1.3,2,,9100SOLEST
+London Cannon Street,SOU,131,2.7,4,,9100SOTON
+London Cannon Street,SPB,71,5.3,3,,9100SHPDSB
 London Cannon Street,SPU,69,2.0,1,,9100SPHS
 London Cannon Street,SRA,42,8.0,2,,9100STFD
 London Cannon Street,SSE,104,4.0,3,,9100SHRHMBS
 London Cannon Street,STE,44,4.0,2,,9100STRETHM
 London Cannon Street,STL,56,6.3,2,,9100STHALL
 London Cannon Street,SUO,62,4.3,1,,9100SUTTON
+London Cannon Street,SUU,98,2.3,3,,9100SUNBURY
 London Cannon Street,SUY,149,1.0,4,,9100SUDBURY
 London Cannon Street,SVG,58,4.0,1,,9100STEVNGE
 London Cannon Street,SWR,115,1.3,3,,9100STWRTBY
@@ -2129,6 +2241,7 @@ London Cannon Street,WAD,74,2.3,1,,9100WADHRST
 London Cannon Street,WAN,104,2.3,3,,9100WANBRO
 London Cannon Street,WAR,90,2.3,3,,9100WARE
 London Cannon Street,WAS,84,2.3,2,,9100WATONAS
+London Cannon Street,WAT,62,6.3,3,,9100WATRLMN
 London Cannon Street,WBC,114,2.0,2,,9100WATBECH
 London Cannon Street,WBY,77,2.3,3,,9100WBYFLET
 London Cannon Street,WCH,111,1.3,3,,9100WHTCHRH
@@ -2149,6 +2262,7 @@ London Cannon Street,WIV,120,2.3,4,,9100WIVENHO
 London Cannon Street,WKM,101,4.3,4,,9100WOKNGHM
 London Cannon Street,WLT,46,2.3,1,,9100WALNGTN
 London Cannon Street,WMA,62,2.3,1,,9100WMALING
+London Cannon Street,WNC,84,3.3,3,,9100WINDSEC
 London Cannon Street,WOB,133,1.3,3,,9100WOBURNS
 London Cannon Street,WOH,54,2.0,2,,9100WLDNGHM
 London Cannon Street,WOK,74,3.3,3,,9100WOKING
@@ -2164,6 +2278,7 @@ London Charing Cross,AAP,55,4.0,2,,9100ALEXNDP
 London Charing Cross,ABW,48,6.3,1,,9100ABWD
 London Charing Cross,ACT,99,3.3,3,,9100ASCOT
 London Charing Cross,AFK,81,2.0,0,Southeastern,9100ASHFKY
+London Charing Cross,AFS,92,4.3,4,,9100ASFDMSX
 London Charing Cross,AHS,67,1.3,1,,9100ASHURST
 London Charing Cross,AHT,110,4.3,3,,9100ALDRSHT
 London Charing Cross,AHV,100,2.3,3,,9100ASHVALE
@@ -2236,6 +2351,7 @@ London Charing Cross,CHY,104,3.3,4,,9100CHTSEY
 London Charing Cross,CIL,97,1.0,0,Southeastern,9100CLMN
 London Charing Cross,CLJ,52,8.3,2,,9100CLPHMJ1
 London Charing Cross,CLT,130,1.3,3,,9100CLACTON
+London Charing Cross,CMD,71,4.3,3,,9100CMDNRD
 London Charing Cross,COL,99,5.0,3,,9100CLCHSTR
 London Charing Cross,COO,97,1.3,3,,9100COOKHAM
 London Charing Cross,COR,111,2.3,2,,9100CORBY
@@ -2261,11 +2377,14 @@ London Charing Cross,EAL,56,6.3,2,,9100EALINGB
 London Charing Cross,EBN,106,2.3,2,,9100EBOURNE
 London Charing Cross,EBR,72,1.3,1,,9100EDNB
 London Charing Cross,EBT,55,1.3,1,,9100EDNT
+London Charing Cross,ECR,32,9.3,1,,9100ECROYDN
+London Charing Cross,EDW,36,4.3,1,,9100EDULWCH
 London Charing Cross,EFF,94,3.3,3,,9100EFNGHMJ
 London Charing Cross,EGH,88,4.3,3,,9100EGHAM
 London Charing Cross,EGR,84,2.3,2,,9100EGRNSTD
 London Charing Cross,ELD,51,2.3,1,,9100EARLSWD
 London Charing Cross,ELE,34,4.0,0,Southeastern,9100ELMERSE
+London Charing Cross,ELS,70,6.3,2,,9100ELTR
 London Charing Cross,ELW,28,2.0,0,Southeastern,9100ELTHAM
 London Charing Cross,ELY,128,2.0,2,,9100ELYY
 London Charing Cross,EML,83,2.0,1,,9100EMALING
@@ -2304,6 +2423,7 @@ London Charing Cross,HAT,62,2.0,2,,9100HATFILD
 London Charing Cross,HAY,65,6.3,2,,9100HAYESAH
 London Charing Cross,HBN,101,2.7,1,,9100HBRN
 London Charing Cross,HCN,66,2.0,0,Southeastern,9100HEADCRN
+London Charing Cross,HDH,79,4.3,3,,9100HMPSTDH
 London Charing Cross,HEV,59,1.3,1,,9100HEVER
 London Charing Cross,HFN,86,4.0,2,,9100HFDN
 London Charing Cross,HGD,131,1.3,4,,9100HUNGRFD
@@ -2362,6 +2482,7 @@ London Charing Cross,LID,123,1.3,3,,9100LDLNGTN
 London Charing Cross,LIH,61,1.3,1,,9100LEIGHK
 London Charing Cross,LIP,136,1.3,3,,9100LIPHOOK
 London Charing Cross,LIT,126,3.3,2,,9100LTLHMPT
+London Charing Cross,LST,38,8.0,2,,9100LIVST
 London Charing Cross,LTP,132,1.0,2,,9100LTLPORT
 London Charing Cross,LUT,71,4.3,1,,9100LUTON
 London Charing Cross,LWS,82,2.3,2,,9100LEWES
@@ -2400,12 +2521,14 @@ London Charing Cross,OVR,110,1.3,3,,9100OVTN
 London Charing Cross,OXF,118,3.7,4,,9100OXFD
 London Charing Cross,OXS,85,2.3,3,,9100OXSHOTT
 London Charing Cross,OXT,65,3.3,2,,9100OXTED
+London Charing Cross,PAD,46,8.0,2,,9100PADTON
 London Charing Cross,PAN,106,2.7,4,,9100PANGBRN
 London Charing Cross,PBR,56,2.0,2,,9100POTRSBR
 London Charing Cross,PDW,50,2.0,0,Southeastern,9100PKWD
 London Charing Cross,PET,37,2.0,0,Southeastern,9100PETSWD
 London Charing Cross,PHR,65,1.3,1,,9100PNSHRST
 London Charing Cross,PLC,73,1.0,0,Southeastern,9100PLUCKLY
+London Charing Cross,PLD,106,4.3,4,,9100PSLDAWH
 London Charing Cross,PLG,95,2.3,2,,9100POLGATE
 London Charing Cross,PMH,150,4.3,4,,9100PHBR
 London Charing Cross,PMR,33,6.3,1,,9100PCKHMRY
@@ -2457,17 +2580,20 @@ London Charing Cross,SMK,129,2.3,3,,9100STWMRKT
 London Charing Cross,SMT,93,2.3,3,,9100SMARGRT
 London Charing Cross,SND,120,2.3,2,,9100SNDHRST
 London Charing Cross,SNG,95,2.3,3,,9100SUNNGDL
-London Charing Cross,SOA,126,2.7,4,,9100SOTPKWY
+London Charing Cross,SNS,82,4.3,3,,9100STAINES
 London Charing Cross,SOB,126,2.3,2,,9100SBOURNE
 London Charing Cross,SOF,99,2.0,4,,9100WDHAMFR
 London Charing Cross,SOG,70,1.0,0,Southeastern,9100SNGT
 London Charing Cross,SOR,63,1.3,1,,9100SOLEST
+London Charing Cross,SOU,134,2.7,4,,9100SOTON
+London Charing Cross,SPB,72,5.3,3,,9100SHPDSB
 London Charing Cross,SPU,61,2.0,0,Southeastern,9100SPHS
 London Charing Cross,SRA,47,8.0,2,,9100STFD
 London Charing Cross,SSE,113,4.3,4,,9100SHRHMBS
 London Charing Cross,STE,48,4.3,1,,9100STRETHM
 London Charing Cross,STL,62,6.3,2,,9100STHALL
 London Charing Cross,SUO,59,4.3,1,,9100SUTTON
+London Charing Cross,SUU,103,2.3,3,,9100SUNBURY
 London Charing Cross,SVG,64,4.0,1,,9100STEVNGE
 London Charing Cross,SWR,116,1.3,3,,9100STWRTBY
 London Charing Cross,SYS,149,2.3,3,,9100SYSTON
@@ -2487,6 +2613,7 @@ London Charing Cross,WAD,63,2.0,0,Southeastern,9100WADHRST
 London Charing Cross,WAN,111,2.3,3,,9100WANBRO
 London Charing Cross,WAR,97,2.3,3,,9100WARE
 London Charing Cross,WAS,91,2.3,2,,9100WATONAS
+London Charing Cross,WAT,66,6.7,3,,9100WATRLMN
 London Charing Cross,WBC,117,2.0,2,,9100WATBECH
 London Charing Cross,WBY,78,2.3,3,,9100WBYFLET
 London Charing Cross,WCH,115,1.3,3,,9100WHTCHRH
@@ -2506,6 +2633,7 @@ London Charing Cross,WIV,127,2.3,4,,9100WIVENHO
 London Charing Cross,WKM,108,4.3,4,,9100WOKNGHM
 London Charing Cross,WLT,45,2.3,1,,9100WALNGTN
 London Charing Cross,WMA,54,1.7,0,Southeastern,9100WMALING
+London Charing Cross,WNC,91,3.3,3,,9100WINDSEC
 London Charing Cross,WOB,134,1.3,3,,9100WOBURNS
 London Charing Cross,WOH,60,2.3,2,,9100WLDNGHM
 London Charing Cross,WOK,78,3.3,3,,9100WOKING
@@ -2521,6 +2649,7 @@ London Euston,AAP,68,4.3,2,,9100ALEXNDP
 London Euston,ABW,94,4.3,3,,9100ABWD
 London Euston,ACT,87,2.3,2,,9100ASCOT
 London Euston,AFK,134,2.3,4,,9100ASHFKY
+London Euston,AFS,72,4.3,2,,9100ASFDMSX
 London Euston,AHS,117,1.3,3,,9100ASHURST
 London Euston,AHT,109,2.3,2,,9100ALDRSHT
 London Euston,AHV,104,2.3,2,,9100ASHVALE
@@ -2544,7 +2673,7 @@ London Euston,BEE,143,2.3,2,,9100BESTON
 London Euston,BEF,120,2.7,2,,9100BENFLET
 London Euston,BEH,91,2.3,1,,9100BEDWRTH
 London Euston,BET,91,4.3,4,,9100BTHNLGR
-London Euston,BHI,69,3.3,0,Avanti West Coast,9100BHAMINT
+London Euston,BHM,80,3.3,0,Avanti West Coast,9100BHAMNWS
 London Euston,BIC,97,3.3,2,,9100BILERCY
 London Euston,BIG,136,2.3,3,,9100BILSHST
 London Euston,BIS,125,4.3,3,,9100BSHPSFD
@@ -2590,6 +2719,7 @@ London Euston,CHU,131,3.3,1,,9100CHDH
 London Euston,CHY,91,2.7,3,,9100CHTSEY
 London Euston,CLJ,54,4.7,1,,9100CLPHMJ1
 London Euston,CLT,149,1.3,2,,9100CLACTON
+London Euston,CMD,42,4.3,1,,9100CMDNRD
 London Euston,COL,124,4.0,2,,9100CLCHSTR
 London Euston,COO,146,1.3,4,,9100COOKHAM
 London Euston,CRE,101,3.3,0,Avanti West Coast,9100CREWE
@@ -2612,11 +2742,14 @@ London Euston,EAL,101,4.3,3,,9100EALINGB
 London Euston,EBN,138,2.3,2,,9100EBOURNE
 London Euston,EBR,121,1.3,3,,9100EDNB
 London Euston,EBT,105,1.3,3,,9100EDNT
+London Euston,ECR,71,4.7,2,,9100ECROYDN
+London Euston,EDW,89,4.0,3,,9100EDULWCH
 London Euston,EFF,105,2.3,2,,9100EFNGHMJ
 London Euston,EGH,81,4.3,3,,9100EGHAM
 London Euston,EGR,125,2.3,2,,9100EGRNSTD
 London Euston,ELD,101,4.0,3,,9100EARLSWD
 London Euston,ELE,131,4.0,4,,9100ELMERSE
+London Euston,ELS,122,4.3,4,,9100ELTR
 London Euston,ELW,110,2.3,3,,9100ELTHAM
 London Euston,EML,140,2.3,3,,9100EMALING
 London Euston,ENF,129,2.7,3,,9100ENFLDTN
@@ -2648,6 +2781,7 @@ London Euston,HAG,143,2.3,2,,9100HAGLEY
 London Euston,HAT,95,4.3,3,,9100HATFILD
 London Euston,HAY,110,4.3,3,,9100HAYESAH
 London Euston,HCH,136,2.3,1,,9100HCHP
+London Euston,HDH,34,4.3,1,,9100HMPSTDH
 London Euston,HDM,148,1.7,2,,9100HADMATP
 London Euston,HEV,109,1.3,3,,9100HEVER
 London Euston,HFN,97,4.3,2,,9100HFDN
@@ -2688,8 +2822,10 @@ London Euston,KID,137,2.3,2,,9100KDRMNST
 London Euston,KKM,149,1.7,1,,9100KIRKHAM
 London Euston,KLY,89,2.3,3,,9100KNLY
 London Euston,KNG,76,4.3,2,,9100KGSTON
+London Euston,KNW,88,1.3,1,,9100KENLSTN
 London Euston,LAI,111,2.7,2,,9100LAINDON
 London Euston,LAN,147,1.3,0,Avanti West Coast,9100LANCSTR
+London Euston,LAW,130,3.3,1,,9100LNDYW
 London Euston,LBG,89,4.3,3,,9100LNDNBDC
 London Euston,LBO,134,1.3,2,,9100LOGHBRO
 London Euston,LEA,135,4.5,3,,9100LEAGRVE
@@ -2702,6 +2838,7 @@ London Euston,LIH,143,2.3,4,,9100LEIGHK
 London Euston,LIP,137,1.3,2,,9100LIPHOOK
 London Euston,LIV,140,2.0,0,Avanti West Coast,9100LVRPLSH
 London Euston,LOB,118,2.3,1,,9100LONB
+London Euston,LST,77,4.3,3,,9100LIVST
 London Euston,LUT,115,3.0,4,,9100LUTON
 London Euston,LVM,140,3.3,1,,9100LVHM
 London Euston,LWS,116,2.3,2,,9100LEWES
@@ -2738,6 +2875,7 @@ London Euston,OVR,122,1.3,2,,9100OVTN
 London Euston,OXF,148,3.0,3,,9100OXFD
 London Euston,OXS,100,2.3,2,,9100OXSHOTT
 London Euston,OXT,106,3.3,2,,9100OXTED
+London Euston,PAD,88,4.3,3,,9100PADTON
 London Euston,PAN,135,2.3,3,,9100PANGBRN
 London Euston,PBR,89,4.3,3,,9100POTRSBR
 London Euston,PDW,144,2.3,4,,9100PKWD
@@ -2745,6 +2883,7 @@ London Euston,PET,124,3.7,3,,9100PETSWD
 London Euston,PHR,145,2.3,4,,9100PNSHRST
 London Euston,PKG,103,2.3,1,,9100PNKRDG
 London Euston,PLC,142,1.3,5,,9100PLUCKLY
+London Euston,PLD,137,3.7,4,,9100PSLDAWH
 London Euston,PLG,129,2.3,2,,9100POLGATE
 London Euston,PMR,75,4.0,2,,9100PCKHMRY
 London Euston,PRE,130,1.3,0,Avanti West Coast,9100PRST
@@ -2768,6 +2907,7 @@ London Euston,RTR,128,3.0,3,,9100RCHT
 London Euston,RYN,111,2.3,2,,9100ROYDON
 London Euston,RYS,112,3.3,3,,9100ROYSTON
 London Euston,SAC,116,4.2,4,,9100STALBCY
+London Euston,SAD,97,1.0,0,Avanti West Coast,9100SNDWDUD
 London Euston,SAW,122,3.3,2,,9100SBDGWTH
 London Euston,SAY,105,3.0,3,,9100SWLY
 London Euston,SDA,149,2.3,5,,9100SNODLND
@@ -2788,11 +2928,13 @@ London Euston,SMT,123,2.3,3,,9100SMARGRT
 London Euston,SND,117,1.3,3,,9100SNDHRST
 London Euston,SNE,116,2.3,1,,9100STONE
 London Euston,SNG,83,2.3,2,,9100SUNNGDL
-London Euston,SOA,138,2.3,2,,9100SOTPKWY
+London Euston,SNS,72,4.3,2,,9100STAINES
 London Euston,SOF,128,2.0,3,,9100WDHAMFR
 London Euston,SOL,137,2.3,2,,9100SOLIHUL
 London Euston,SOR,121,1.3,3,,9100SOLEST
 London Euston,SOT,91,2.0,0,Avanti West Coast,9100STOKEOT
+London Euston,SOU,146,2.3,2,,9100SOTON
+London Euston,SPB,40,4.7,1,,9100SHPDSB
 London Euston,SPT,122,3.0,0,Avanti West Coast,9100STKP
 London Euston,SRA,65,4.3,1,,9100STFD
 London Euston,SSE,142,3.7,4,,9100SHRHMBS
@@ -2800,6 +2942,7 @@ London Euston,STA,80,2.3,0,Avanti West Coast,9100STAFFRD
 London Euston,STE,93,4.0,3,,9100STRETHM
 London Euston,STL,107,4.3,3,,9100STHALL
 London Euston,SUO,88,3.3,2,,9100SUTTON
+London Euston,SUU,88,2.3,3,,9100SUNBURY
 London Euston,SVG,88,4.3,3,,9100STEVNGE
 London Euston,SWR,84,1.0,1,,9100STWRTBY
 London Euston,SYS,145,1.3,2,,9100SYSTON
@@ -2815,10 +2958,12 @@ London Euston,TRI,40,4.0,0,West Midlands Trains,9100TRING
 London Euston,TWI,56,4.3,2,,9100TWCKNHM
 London Euston,TWY,138,3.7,3,,9100TWYFORD
 London Euston,UCK,143,1.3,3,,9100UCKFILD
+London Euston,UTT,121,1.3,1,,9100UTOXETR
 London Euston,VIR,86,4.3,3,,9100VRGNWTR
 London Euston,WAN,138,4.0,3,,9100WANBRO
 London Euston,WAR,127,2.3,3,,9100WARE
 London Euston,WAS,107,4.3,2,,9100WATONAS
+London Euston,WAT,70,4.7,2,,9100WATRLMN
 London Euston,WBC,146,2.3,4,,9100WATBECH
 London Euston,WBY,82,2.3,2,,9100WBYFLET
 London Euston,WCH,127,1.3,2,,9100WHTCHRH
@@ -2838,6 +2983,7 @@ London Euston,WKM,101,2.3,2,,9100WOKNGHM
 London Euston,WLT,101,4.0,2,,9100WALNGTN
 London Euston,WMA,137,2.3,3,,9100WMALING
 London Euston,WML,112,1.0,0,Avanti West Coast,9100WLMSL
+London Euston,WNC,136,2.7,4,,9100WINDSEC
 London Euston,WOB,67,1.0,1,,9100WOBURNS
 London Euston,WOF,143,1.3,1,,9100WORCSFS
 London Euston,WOH,101,2.3,2,,9100WLDNGHM
@@ -2851,6 +2997,7 @@ London Euston,WWA,113,4.3,4,,9100WOLWCHA
 London Fenchurch Street,AAP,87,4.0,4,,9100ALEXNDP
 London Fenchurch Street,ABW,71,2.0,2,,9100ABWD
 London Fenchurch Street,AFK,115,1.3,4,,9100ASHFKY
+London Fenchurch Street,AFS,132,4.0,3,,9100ASFDMSX
 London Fenchurch Street,AML,83,2.0,2,,9100ACTONML
 London Fenchurch Street,ARL,123,2.0,3,,9100ARLSEY
 London Fenchurch Street,AUD,118,2.0,2,,9100AUDLEYE
@@ -2891,6 +3038,7 @@ London Fenchurch Street,CHO,135,2.0,3,,9100CHOLSEY
 London Fenchurch Street,CHP,122,2.0,5,,9100CHSD
 London Fenchurch Street,CLJ,105,4.0,2,,9100CLPHMJ1
 London Fenchurch Street,CLT,141,1.3,2,,9100CLACTON
+London Fenchurch Street,CMD,64,4.0,2,,9100CMDNRD
 London Fenchurch Street,COL,93,2.0,2,,9100CLCHSTR
 London Fenchurch Street,COO,138,1.3,4,,9100COOKHAM
 London Fenchurch Street,CRN,135,1.3,4,,9100CRWTHRN
@@ -2908,11 +3056,14 @@ London Fenchurch Street,EAD,114,4.0,4,,9100ERLFLD
 London Fenchurch Street,EAL,78,2.0,2,,9100EALINGB
 London Fenchurch Street,EBR,143,1.0,5,,9100EDNB
 London Fenchurch Street,EBT,142,1.3,4,,9100EDNT
+London Fenchurch Street,ECR,85,2.0,3,,9100ECROYDN
+London Fenchurch Street,EDW,95,2.0,4,,9100EDULWCH
 London Fenchurch Street,EFF,146,3.0,4,,9100EFNGHMJ
 London Fenchurch Street,EGH,141,4.0,4,,9100EGHAM
 London Fenchurch Street,EGR,147,2.0,4,,9100EGRNSTD
 London Fenchurch Street,ELD,122,2.0,3,,9100EARLSWD
 London Fenchurch Street,ELE,107,2.0,4,,9100ELMERSE
+London Fenchurch Street,ELS,99,2.0,3,,9100ELTR
 London Fenchurch Street,ELW,109,2.0,4,,9100ELTHAM
 London Fenchurch Street,ENF,98,2.0,2,,9100ENFLDTN
 London Fenchurch Street,EPS,138,4.0,4,,9100EPSM
@@ -2935,6 +3086,7 @@ London Fenchurch Street,GSN,147,1.3,5,,9100GRSTH
 London Fenchurch Street,HAT,98,2.0,4,,9100HATFILD
 London Fenchurch Street,HAY,87,2.0,2,,9100HAYESAH
 London Fenchurch Street,HBN,146,1.3,5,,9100HBRN
+London Fenchurch Street,HDH,74,5.7,2,,9100HMPSTDH
 London Fenchurch Street,HEV,146,1.3,4,,9100HEVER
 London Fenchurch Street,HFN,120,4.0,3,,9100HFDN
 London Fenchurch Street,HGM,120,2.0,3,,9100HIGM
@@ -2975,6 +3127,7 @@ London Fenchurch Street,LEN,138,1.3,5,,9100LENHAM
 London Fenchurch Street,LES,47,2.3,0,c2c,9100LHONSEA
 London Fenchurch Street,LET,106,2.0,3,,9100LTCE
 London Fenchurch Street,LGF,142,2.0,5,,9100LGFD
+London Fenchurch Street,LST,41,2.0,1,,9100LIVST
 London Fenchurch Street,LUT,107,2.0,3,,9100LUTON
 London Fenchurch Street,MAI,97,2.0,3,,9100MDNHEAD
 London Fenchurch Street,MEP,142,2.0,5,,9100MEOPHAM
@@ -2995,6 +3148,7 @@ London Fenchurch Street,OTF,134,2.0,4,,9100OTFORD
 London Fenchurch Street,OXF,139,2.0,4,,9100OXFD
 London Fenchurch Street,OXS,137,2.0,4,,9100OXSHOTT
 London Fenchurch Street,OXT,128,2.0,4,,9100OXTED
+London Fenchurch Street,PAD,65,2.0,2,,9100PADTON
 London Fenchurch Street,PAN,126,2.0,3,,9100PANGBRN
 London Fenchurch Street,PBR,92,2.0,4,,9100POTRSBR
 London Fenchurch Street,PET,119,2.0,4,,9100PETSWD
@@ -3034,11 +3188,14 @@ London Fenchurch Street,SLO,90,2.0,3,,9100SLOUGH
 London Fenchurch Street,SMK,115,1.0,2,,9100STWMRKT
 London Fenchurch Street,SMT,115,2.0,2,,9100SMARGRT
 London Fenchurch Street,SND,139,1.3,4,,9100SNDHRST
+London Fenchurch Street,SNS,134,4.0,3,,9100STAINES
 London Fenchurch Street,SOF,90,1.0,3,,9100WDHAMFR
+London Fenchurch Street,SPB,93,4.0,2,,9100SHPDSB
 London Fenchurch Street,SRA,33,2.0,1,,9100STFD
 London Fenchurch Street,STE,96,2.0,3,,9100STRETHM
 London Fenchurch Street,STL,84,2.0,2,,9100STHALL
 London Fenchurch Street,SUO,114,2.0,3,,9100SUTTON
+London Fenchurch Street,SUU,148,2.3,4,,9100SUNBURY
 London Fenchurch Street,SUY,148,1.0,3,,9100SUDBURY
 London Fenchurch Street,SVG,95,2.0,3,,9100STEVNGE
 London Fenchurch Street,TAD,131,2.0,5,,9100TADWTH
@@ -3054,6 +3211,7 @@ London Fenchurch Street,VIR,145,4.0,4,,9100VRGNWTR
 London Fenchurch Street,WAD,145,2.0,4,,9100WADHRST
 London Fenchurch Street,WAR,119,2.0,2,,9100WARE
 London Fenchurch Street,WAS,135,4.0,4,,9100WATONAS
+London Fenchurch Street,WAT,121,4.0,4,,9100WATRLMN
 London Fenchurch Street,WBY,142,2.3,3,,9100WBYFLET
 London Fenchurch Street,WDT,91,2.0,2,,9100WDRYTON
 London Fenchurch Street,WDU,106,2.0,4,,9100WDULWCH
@@ -3068,6 +3226,7 @@ London Fenchurch Street,WIM,118,4.0,4,,9100WDON
 London Fenchurch Street,WIV,131,2.0,2,,9100WIVENHO
 London Fenchurch Street,WKM,130,2.0,4,,9100WOKNGHM
 London Fenchurch Street,WLT,118,2.0,4,,9100WALNGTN
+London Fenchurch Street,WNC,108,2.0,4,,9100WINDSEC
 London Fenchurch Street,WOH,123,2.0,4,,9100WLDNGHM
 London Fenchurch Street,WOK,143,4.0,4,,9100WOKING
 London Fenchurch Street,WON,150,1.3,3,,9100WONNAZE
@@ -3078,6 +3237,7 @@ London Kings Cross,AAP,10,2.0,0,Great Northern,9100ALEXNDP
 London Kings Cross,ABW,58,2.3,2,,9100ABWD
 London Kings Cross,ACT,121,2.3,4,,9100ASCOT
 London Kings Cross,AFK,72,1.3,2,,9100ASHFKY
+London Kings Cross,AFS,120,2.3,4,,9100ASFDMSX
 London Kings Cross,AHS,111,1.3,2,,9100ASHURST
 London Kings Cross,AHT,133,2.3,3,,9100ALDRSHT
 London Kings Cross,AHV,128,2.3,3,,9100ASHVALE
@@ -3090,6 +3250,7 @@ London Kings Cross,ASH,147,2.3,5,,9100ASHH
 London Kings Cross,ASN,133,2.3,4,,9100ADLESTN
 London Kings Cross,ATL,117,1.3,1,,9100ATTLBON
 London Kings Cross,AUD,73,2.0,1,,9100AUDLEYE
+London Kings Cross,AWK,113,2.3,1,,9100ADWICK
 London Kings Cross,AYL,104,2.0,3,,9100AYLESFD
 London Kings Cross,BAB,100,2.3,2,,9100BALCOMB
 London Kings Cross,BAN,141,2.0,4,,9100BNBR
@@ -3120,6 +3281,7 @@ London Kings Cross,BRG,100,2.3,2,,9100BORWGAW
 London Kings Cross,BRX,79,2.3,3,,9100BRIXTON
 London Kings Cross,BSE,91,1.0,1,,9100BSTEDMS
 London Kings Cross,BSK,118,2.3,4,,9100BSNGSTK
+London Kings Cross,BSN,136,1.3,1,,9100BOSTON
 London Kings Cross,BSO,108,2.3,3,,9100BASILDN
 London Kings Cross,BTF,143,1.7,1,,9100BOTESFD
 London Kings Cross,BTH,133,2.3,3,,9100BATHSPA
@@ -3146,6 +3308,7 @@ London Kings Cross,CHP,109,2.3,3,,9100CHSD
 London Kings Cross,CHY,136,2.3,4,,9100CHTSEY
 London Kings Cross,CIL,125,1.3,3,,9100CLMN
 London Kings Cross,CLJ,75,2.3,2,,9100CLPHMJ1
+London Kings Cross,CMD,35,2.3,2,,9100CMDNRD
 London Kings Cross,CNS,123,1.3,1,,9100CONBRGH
 London Kings Cross,COL,100,2.3,3,,9100CLCHSTR
 London Kings Cross,COO,125,1.0,4,,9100COOKHAM
@@ -3159,6 +3322,7 @@ London Kings Cross,CUX,91,2.0,3,,9100CXTN
 London Kings Cross,CWN,107,1.3,2,,9100COWDEN
 London Kings Cross,CWU,142,2.3,2,,9100CRWHRST
 London Kings Cross,CYP,74,2.3,2,,9100CRYSTLP
+London Kings Cross,DAR,149,2.0,0,LNER,9100DLTN
 London Kings Cross,DFD,83,2.3,3,,9100DARTFD
 London Kings Cross,DID,94,2.3,3,,9100DIDCOTP
 London Kings Cross,DKG,124,2.3,3,,9100DORKING
@@ -3171,11 +3335,14 @@ London Kings Cross,EAL,58,2.3,2,,9100EALINGB
 London Kings Cross,EBN,134,2.3,2,,9100EBOURNE
 London Kings Cross,EBR,100,1.3,3,,9100EDNB
 London Kings Cross,EBT,99,1.3,2,,9100EDNT
+London Kings Cross,ECR,52,2.3,1,,9100ECROYDN
+London Kings Cross,EDW,68,2.3,2,,9100EDULWCH
 London Kings Cross,EFF,133,2.3,3,,9100EFNGHMJ
 London Kings Cross,EGH,111,2.3,3,,9100EGHAM
 London Kings Cross,EGR,104,2.3,2,,9100EGRNSTD
 London Kings Cross,ELD,79,2.3,2,,9100EARLSWD
 London Kings Cross,ELE,81,2.3,2,,9100ELMERSE
+London Kings Cross,ELS,71,2.3,2,,9100ELTR
 London Kings Cross,ELW,77,2.3,2,,9100ELTHAM
 London Kings Cross,ELY,69,2.0,0,Great Northern,9100ELYY
 London Kings Cross,EML,133,2.3,3,,9100EMALING
@@ -3212,6 +3379,7 @@ London Kings Cross,HAT,25,2.0,0,Great Northern,9100HATFILD
 London Kings Cross,HAY,69,2.3,2,,9100HAYESAH
 London Kings Cross,HBN,103,1.3,3,,9100HBRN
 London Kings Cross,HCN,109,2.3,3,,9100HEADCRN
+London Kings Cross,HDH,43,2.3,2,,9100HMPSTDH
 London Kings Cross,HEC,120,1.3,1,,9100HCKNGTN
 London Kings Cross,HEV,103,1.3,2,,9100HEVER
 London Kings Cross,HFN,43,2.3,1,,9100HFDN
@@ -3270,6 +3438,7 @@ London Kings Cross,LGF,104,1.3,3,,9100LGFD
 London Kings Cross,LID,121,1.3,3,,9100LDLNGTN
 London Kings Cross,LIH,119,2.3,3,,9100LEIGHK
 London Kings Cross,LIT,146,2.3,2,,9100LTLHMPT
+London Kings Cross,LST,39,2.3,2,,9100LIVST
 London Kings Cross,LTP,78,1.3,0,Great Northern,9100LTLPORT
 London Kings Cross,LUT,64,2.3,2,,9100LUTON
 London Kings Cross,LWS,110,2.3,2,,9100LEWES
@@ -3309,6 +3478,7 @@ London Kings Cross,OVR,131,1.3,3,,9100OVTN
 London Kings Cross,OXF,122,2.3,4,,9100OXFD
 London Kings Cross,OXS,124,2.3,3,,9100OXSHOTT
 London Kings Cross,OXT,85,2.3,2,,9100OXTED
+London Kings Cross,PAD,44,2.3,2,,9100PADTON
 London Kings Cross,PAN,115,2.3,3,,9100PANGBRN
 London Kings Cross,PBR,19,2.0,0,Great Northern,9100POTRSBR
 London Kings Cross,PDW,108,2.3,2,,9100PKWD
@@ -3316,6 +3486,7 @@ London Kings Cross,PET,76,2.3,2,,9100PETSWD
 London Kings Cross,PFM,146,1.3,1,,9100PTFTMHL
 London Kings Cross,PHR,123,2.3,3,,9100PNSHRST
 London Kings Cross,PLC,91,1.3,3,,9100PLUCKLY
+London Kings Cross,PLD,111,2.3,2,,9100PSLDAWH
 London Kings Cross,PLG,123,2.3,2,,9100POLGATE
 London Kings Cross,PMR,65,2.3,2,,9100PCKHMRY
 London Kings Cross,PTR,148,2.3,4,,9100PTRSFLD
@@ -3325,6 +3496,7 @@ London Kings Cross,QBR,120,2.0,3,,9100QUENBRO
 London Kings Cross,RAM,111,1.3,2,,9100RAMSGTE
 London Kings Cross,RBR,118,1.3,2,,9100RBRTSBD
 London Kings Cross,RDD,72,2.3,2,,9100RDLSDWN
+London Kings Cross,RDF,114,2.0,1,,9100RADNOT
 London Kings Cross,RDG,79,2.3,3,,9100RDNG4AB
 London Kings Cross,RDH,76,2.3,2,,9100REDHILL
 London Kings Cross,RDT,75,2.3,2,,9100RADLETT
@@ -3341,7 +3513,6 @@ London Kings Cross,RYS,66,1.0,0,Great Northern,9100ROYSTON
 London Kings Cross,SAC,65,2.3,2,,9100STALBCY
 London Kings Cross,SAW,113,3.0,2,,9100SBDGWTH
 London Kings Cross,SAY,83,2.3,2,,9100SWLY
-London Kings Cross,SCU,147,1.7,1,,9100SCNTHRP
 London Kings Cross,SDA,98,2.0,3,,9100SNODLND
 London Kings Cross,SDG,90,1.3,3,,9100SDLG
 London Kings Cross,SDW,135,1.3,3,,9100SWCH
@@ -3364,16 +3535,19 @@ London Kings Cross,SMK,120,2.0,2,,9100STWMRKT
 London Kings Cross,SMT,102,2.3,3,,9100SMARGRT
 London Kings Cross,SND,126,1.3,4,,9100SNDHRST
 London Kings Cross,SNG,122,2.3,3,,9100SUNNGDL
+London Kings Cross,SNS,106,2.3,3,,9100STAINES
 London Kings Cross,SOF,107,2.0,4,,9100WDHAMFR
 London Kings Cross,SOG,109,1.3,2,,9100SNGT
 London Kings Cross,SOJ,105,0.7,1,,9100SOHAM
 London Kings Cross,SOR,115,1.3,3,,9100SOLEST
+London Kings Cross,SPB,64,2.3,2,,9100SHPDSB
 London Kings Cross,SPU,114,2.3,3,,9100SPHS
 London Kings Cross,SRA,47,2.3,2,,9100STFD
 London Kings Cross,SSE,115,2.3,2,,9100SHRHMBS
 London Kings Cross,STE,68,2.3,2,,9100STRETHM
 London Kings Cross,STL,65,2.3,2,,9100STHALL
 London Kings Cross,SUO,82,2.3,2,,9100SUTTON
+London Kings Cross,SUU,142,2.3,3,,9100SUNBURY
 London Kings Cross,SVG,44,2.0,0,Great Northern,9100STEVNGE
 London Kings Cross,SWR,114,1.3,3,,9100STWRTBY
 London Kings Cross,TAD,118,2.3,3,,9100TADWTH
@@ -3392,6 +3566,7 @@ London Kings Cross,WAD,103,2.3,2,,9100WADHRST
 London Kings Cross,WAN,143,2.3,5,,9100WANBRO
 London Kings Cross,WAR,106,2.3,3,,9100WARE
 London Kings Cross,WAS,63,2.3,2,,9100WATONAS
+London Kings Cross,WAT,91,2.3,3,,9100WATRLMN
 London Kings Cross,WBC,60,2.0,0,Great Northern,9100WATBECH
 London Kings Cross,WBY,106,2.3,3,,9100WBYFLET
 London Kings Cross,WCH,136,1.3,3,,9100WHTCHRH
@@ -3413,6 +3588,7 @@ London Kings Cross,WKM,107,2.3,4,,9100WOKNGHM
 London Kings Cross,WLT,75,2.3,2,,9100WALNGTN
 London Kings Cross,WMA,108,2.3,2,,9100WMALING
 London Kings Cross,WMD,124,1.3,1,,9100WYMNDHM
+London Kings Cross,WNC,100,2.3,4,,9100WINDSEC
 London Kings Cross,WOB,132,1.3,3,,9100WOBURNS
 London Kings Cross,WOH,80,2.3,2,,9100WLDNGHM
 London Kings Cross,WOK,99,2.3,3,,9100WOKING
@@ -3426,6 +3602,7 @@ London Liverpool Street,AAP,35,4.3,2,,9100ALEXNDP
 London Liverpool Street,ABW,19,8.0,0,Elizabeth line,9100ABWD
 London Liverpool Street,ACT,84,2.3,2,,9100ASCOT
 London Liverpool Street,AFK,65,2.3,2,,9100ASHFKY
+London Liverpool Street,AFS,92,4.3,3,,9100ASFDMSX
 London Liverpool Street,AHS,78,1.3,2,,9100ASHURST
 London Liverpool Street,AHT,111,4.3,2,,9100ALDRSHT
 London Liverpool Street,AHV,101,2.3,2,,9100ASHVALE
@@ -3510,6 +3687,7 @@ London Liverpool Street,CIL,92,1.3,3,,9100CLMN
 London Liverpool Street,CLC,123,1.7,1,,9100CCARY
 London Liverpool Street,CLJ,46,4.3,1,,9100CLPHMJ1
 London Liverpool Street,CLT,86,1.0,0,Greater Anglia,9100CLACTON
+London Liverpool Street,CMD,33,8.3,2,,9100CMDNRD
 London Liverpool Street,COL,55,5.0,0,Greater Anglia,9100CLCHSTR
 London Liverpool Street,COO,66,1.3,1,,9100COOKHAM
 London Liverpool Street,COR,91,2.3,2,,9100CORBY
@@ -3537,11 +3715,14 @@ London Liverpool Street,EAL,21,9.7,0,Elizabeth line,9100EALINGB
 London Liverpool Street,EBN,108,2.3,2,,9100EBOURNE
 London Liverpool Street,EBR,74,1.3,2,,9100EDNB
 London Liverpool Street,EBT,66,1.3,2,,9100EDNT
+London Liverpool Street,ECR,34,8.3,1,,9100ECROYDN
+London Liverpool Street,EDW,43,8.3,2,,9100EDULWCH
 London Liverpool Street,EFF,90,3.3,2,,9100EFNGHMJ
 London Liverpool Street,EGH,89,4.3,2,,9100EGHAM
 London Liverpool Street,EGR,86,2.3,2,,9100EGRNSTD
 London Liverpool Street,ELD,53,2.3,1,,9100EARLSWD
 London Liverpool Street,ELE,55,4.3,2,,9100ELMERSE
+London Liverpool Street,ELS,49,8.3,1,,9100ELTR
 London Liverpool Street,ELW,51,6.3,2,,9100ELTHAM
 London Liverpool Street,ELY,109,2.8,1,,9100ELYY
 London Liverpool Street,EML,110,4.3,3,,9100EMALING
@@ -3584,6 +3765,7 @@ London Liverpool Street,HAT,44,2.3,2,,9100HATFILD
 London Liverpool Street,HAY,30,9.7,0,Elizabeth line,9100HAYESAH
 London Liverpool Street,HBN,96,2.3,3,,9100HBRN
 London Liverpool Street,HCN,91,3.3,2,,9100HEADCRN
+London Liverpool Street,HDH,42,8.3,2,,9100HMPSTDH
 London Liverpool Street,HDM,131,2.0,3,,9100HADMATP
 London Liverpool Street,HEV,70,1.3,2,,9100HEVER
 London Liverpool Street,HFN,65,4.3,2,,9100HFDN
@@ -3691,6 +3873,7 @@ London Liverpool Street,OVR,101,1.3,2,,9100OVTN
 London Liverpool Street,OXF,79,4.0,2,,9100OXFD
 London Liverpool Street,OXS,81,2.3,2,,9100OXSHOTT
 London Liverpool Street,OXT,67,3.3,2,,9100OXTED
+London Liverpool Street,PAD,11,16.0,0,Elizabeth line,9100PADTON
 London Liverpool Street,PAN,63,2.3,2,,9100PANGBRN
 London Liverpool Street,PBR,38,2.3,2,,9100POTRSBR
 London Liverpool Street,PDW,75,2.3,2,,9100PKWD
@@ -3698,6 +3881,7 @@ London Liverpool Street,PET,56,4.3,2,,9100PETSWD
 London Liverpool Street,PEW,117,1.3,1,,9100PEWSEY
 London Liverpool Street,PHR,84,2.3,2,,9100PNSHRST
 London Liverpool Street,PLC,80,1.3,3,,9100PLUCKLY
+London Liverpool Street,PLD,108,4.3,4,,9100PSLDAWH
 London Liverpool Street,PLG,97,2.3,2,,9100POLGATE
 London Liverpool Street,PMH,150,4.3,3,,9100PHBR
 London Liverpool Street,PMR,27,6.3,1,,9100PCKHMRY
@@ -3710,6 +3894,7 @@ London Liverpool Street,QBR,102,2.0,3,,9100QUENBRO
 London Liverpool Street,RAM,119,2.3,2,,9100RAMSGTE
 London Liverpool Street,RBR,100,1.3,2,,9100RBRTSBD
 London Liverpool Street,RDD,54,2.3,2,,9100RDLSDWN
+London Liverpool Street,RDF,134,2.3,3,,9100RADNOT
 London Liverpool Street,RDG,47,7.0,1,,9100RDNG4AB
 London Liverpool Street,RDH,56,6.3,1,,9100REDHILL
 London Liverpool Street,RDT,46,8.3,1,,9100RADLETT
@@ -3753,18 +3938,21 @@ London Liverpool Street,SMK,77,2.0,0,Greater Anglia,9100STWMRKT
 London Liverpool Street,SMT,40,2.0,0,Greater Anglia,9100SMARGRT
 London Liverpool Street,SND,74,1.3,2,,9100SNDHRST
 London Liverpool Street,SNG,94,4.3,2,,9100SUNNGDL
-London Liverpool Street,SOA,106,2.0,2,,9100SOTPKWY
+London Liverpool Street,SNS,83,4.3,2,,9100STAINES
 London Liverpool Street,SOB,125,2.3,2,,9100SBOURNE
 London Liverpool Street,SOF,53,1.7,1,,9100WDHAMFR
 London Liverpool Street,SOG,91,1.3,2,,9100SNGT
 London Liverpool Street,SOJ,139,1.7,2,,9100SOHAM
 London Liverpool Street,SOR,88,1.3,2,,9100SOLEST
+London Liverpool Street,SOU,114,2.0,2,,9100SOTON
+London Liverpool Street,SPB,62,4.7,2,,9100SHPDSB
 London Liverpool Street,SPU,86,3.3,2,,9100SPHS
 London Liverpool Street,SRA,8,16.7,0,Elizabeth line,9100STFD
 London Liverpool Street,SSE,115,4.3,4,,9100SHRHMBS
 London Liverpool Street,STE,35,4.3,1,,9100STRETHM
 London Liverpool Street,STL,28,7.7,0,Elizabeth line,9100STHALL
 London Liverpool Street,SUO,56,6.2,1,,9100SUTTON
+London Liverpool Street,SUU,99,2.3,2,,9100SUNBURY
 London Liverpool Street,SUY,105,1.3,1,,9100SUDBURY
 London Liverpool Street,SVG,41,4.3,1,,9100STEVNGE
 London Liverpool Street,SWR,96,1.3,3,,9100STWRTBY
@@ -3787,6 +3975,7 @@ London Liverpool Street,WAD,85,2.3,2,,9100WADHRST
 London Liverpool Street,WAN,110,3.3,3,,9100WANBRO
 London Liverpool Street,WAR,44,2.0,0,Greater Anglia,9100WARE
 London Liverpool Street,WAS,67,2.3,2,,9100WATONAS
+London Liverpool Street,WAT,63,6.0,2,,9100WATRLMN
 London Liverpool Street,WBC,95,1.8,2,,9100WATBECH
 London Liverpool Street,WBY,84,4.3,2,,9100WBYFLET
 London Liverpool Street,WCH,106,1.3,2,,9100WHTCHRH
@@ -3807,6 +3996,7 @@ London Liverpool Street,WIV,65,1.0,0,Greater Anglia,9100WIVENHO
 London Liverpool Street,WKM,68,4.0,2,,9100WOKNGHM
 London Liverpool Street,WLT,53,4.3,2,,9100WALNGTN
 London Liverpool Street,WMA,86,3.7,2,,9100WMALING
+London Liverpool Street,WNC,58,3.3,1,,9100WINDSEC
 London Liverpool Street,WOB,114,1.3,3,,9100WOBURNS
 London Liverpool Street,WOH,62,2.3,2,,9100WLDNGHM
 London Liverpool Street,WOK,83,5.3,2,,9100WOKING
@@ -3827,7 +4017,7 @@ London Marylebone,AYS,71,2.0,0,Chiltern Railways,9100AYLSBRY
 London Marylebone,BAN,66,2.0,0,Chiltern Railways,9100BNBR
 London Marylebone,BCF,36,3.0,0,Chiltern Railways,9100BCNSFLD
 London Marylebone,BEH,127,1.3,1,,9100BEDWRTH
-London Marylebone,BHI,133,2.3,2,,9100BHAMINT
+London Marylebone,BHM,139,2.3,1,,9100BHAMNWS
 London Marylebone,CLW,27,1.0,0,Chiltern Railways,9100CHRW
 London Marylebone,DID,128,2.7,1,,9100DIDCOTP
 London Marylebone,EVE,150,1.3,1,,9100EVESHAM
@@ -3840,6 +4030,7 @@ London Marylebone,HWY,33,3.3,0,Chiltern Railways,9100HWYCOMB
 London Marylebone,ISP,78,0.7,0,Chiltern Railways,9100ISLIP
 London Marylebone,KGM,123,1.3,1,,9100KINGHAM
 London Marylebone,KGS,61,0.7,0,Chiltern Railways,9100KINSSTN
+London Marylebone,KNW,105,1.3,1,,9100KENLSTN
 London Marylebone,LTK,73,1.0,0,Chiltern Railways,9100LTLKMBL
 London Marylebone,MIM,131,1.3,1,,9100MINMARS
 London Marylebone,NUN,136,1.3,1,,9100NNTN
@@ -3859,6 +4050,7 @@ London Paddington,AAP,38,4.0,2,,9100ALEXNDP
 London Paddington,ABW,30,8.0,0,Elizabeth line,9100ABWD
 London Paddington,ACT,62,2.3,1,,9100ASCOT
 London Paddington,AFK,74,2.3,2,,9100ASHFKY
+London Paddington,AFS,90,4.3,2,,9100ASFDMSX
 London Paddington,AHS,83,1.3,2,,9100ASHURST
 London Paddington,AHT,110,6.0,2,,9100ALDRSHT
 London Paddington,AHV,111,4.3,2,,9100ASHVALE
@@ -3889,7 +4081,7 @@ London Paddington,BEF,67,2.3,1,,9100BENFLET
 London Paddington,BET,27,8.3,1,,9100BTHNLGR
 London Paddington,BEX,140,4.2,3,,9100BEXHILL
 London Paddington,BGN,133,1.0,0,GWR,9100BRGEND
-London Paddington,BHI,145,2.0,1,,9100BHAMINT
+London Paddington,BHM,126,2.3,1,,9100BHAMNWS
 London Paddington,BIC,52,3.3,1,,9100BILERCY
 London Paddington,BIG,98,2.3,3,,9100BILSHST
 London Paddington,BIP,143,2.3,3,,9100BSSN
@@ -3943,6 +4135,7 @@ London Paddington,CIL,101,1.3,3,,9100CLMN
 London Paddington,CLC,96,1.0,0,GWR,9100CCARY
 London Paddington,CLJ,57,4.3,1,,9100CLPHMJ1
 London Paddington,CLT,104,1.3,1,,9100CLACTON
+London Paddington,CMD,45,8.0,2,,9100CMDNRD
 London Paddington,COL,74,5.3,1,,9100CLCHSTR
 London Paddington,COO,54,1.3,1,,9100COOKHAM
 London Paddington,COR,100,2.3,2,,9100CORBY
@@ -3965,6 +4158,7 @@ London Paddington,DID,41,4.3,0,GWR,9100DIDCOTP
 London Paddington,DKG,107,4.3,3,,9100DORKING
 London Paddington,DLJ,28,16.0,1,,9100DALS
 London Paddington,DMS,85,2.3,2,,9100DORMANS
+London Paddington,DNS,145,1.3,1,,9100DINASP
 London Paddington,DOW,132,1.3,2,,9100DOWNHAM
 London Paddington,DVP,103,2.3,3,,9100DOVERP
 London Paddington,EAD,66,6.3,2,,9100ERLFLD
@@ -3972,11 +4166,14 @@ London Paddington,EAL,10,9.3,0,Elizabeth line,9100EALINGB
 London Paddington,EBN,117,2.3,2,,9100EBOURNE
 London Paddington,EBR,83,1.3,2,,9100EDNB
 London Paddington,EBT,71,1.3,2,,9100EDNT
+London Paddington,ECR,41,8.3,1,,9100ECROYDN
+London Paddington,EDW,50,8.3,2,,9100EDULWCH
 London Paddington,EFF,101,4.3,2,,9100EFNGHMJ
 London Paddington,EGH,85,4.3,1,,9100EGHAM
 London Paddington,EGR,91,2.3,2,,9100EGRNSTD
 London Paddington,ELD,62,2.3,1,,9100EARLSWD
 London Paddington,ELE,64,4.3,2,,9100ELMERSE
+London Paddington,ELS,47,4.3,1,,9100ELTR
 London Paddington,ELW,60,6.3,2,,9100ELTHAM
 London Paddington,ELY,119,2.3,2,,9100ELYY
 London Paddington,EML,119,4.3,3,,9100EMALING
@@ -4021,6 +4218,7 @@ London Paddington,HAT,49,2.3,2,,9100HATFILD
 London Paddington,HAY,18,9.3,0,Elizabeth line,9100HAYESAH
 London Paddington,HBN,105,2.3,3,,9100HBRN
 London Paddington,HCN,96,3.3,2,,9100HEADCRN
+London Paddington,HDH,53,8.0,2,,9100HMPSTDH
 London Paddington,HDM,108,2.0,2,,9100HADMATP
 London Paddington,HEV,75,1.3,2,,9100HEVER
 London Paddington,HFN,70,4.0,2,,9100HFDN
@@ -4069,6 +4267,7 @@ London Paddington,KGS,87,1.7,2,,9100KINSSTN
 London Paddington,KIT,70,1.7,1,,9100KNTBRY
 London Paddington,KLY,66,2.3,2,,9100KNLY
 London Paddington,KNG,88,4.3,2,,9100KGSTON
+London Paddington,KNW,133,1.3,2,,9100KENLSTN
 London Paddington,KYN,103,2.7,1,,9100KEYNSHM
 London Paddington,LAI,58,2.3,1,,9100LAINDON
 London Paddington,LBG,25,8.3,1,,9100LNDNBDC
@@ -4083,6 +4282,7 @@ London Paddington,LID,112,1.3,3,,9100LDLNGTN
 London Paddington,LIH,93,2.3,3,,9100LEIGHK
 London Paddington,LIP,140,1.7,2,,9100LIPHOOK
 London Paddington,LIT,133,3.3,2,,9100LTLHMPT
+London Paddington,LST,11,16.0,0,Elizabeth line,9100LIVST
 London Paddington,LTP,123,1.3,2,,9100LTLPORT
 London Paddington,LUT,57,4.3,1,,9100LUTON
 London Paddington,LWS,93,2.3,2,,9100LEWES
@@ -4137,6 +4337,7 @@ London Paddington,PET,64,4.3,2,,9100PETSWD
 London Paddington,PEW,62,0.7,0,GWR,9100PEWSEY
 London Paddington,PHR,95,2.3,3,,9100PNSHRST
 London Paddington,PLC,85,1.3,3,,9100PLUCKLY
+London Paddington,PLD,117,4.3,2,,9100PSLDAWH
 London Paddington,PLG,106,2.3,2,,9100POLGATE
 London Paddington,PMR,38,6.3,1,,9100PCKHMRY
 London Paddington,PRR,127,2.3,3,,9100PRINRIS
@@ -4191,19 +4392,22 @@ London Paddington,SMK,100,2.3,1,,9100STWMRKT
 London Paddington,SMT,63,2.3,1,,9100SMARGRT
 London Paddington,SND,51,1.3,1,,9100SNDHRST
 London Paddington,SNG,66,2.3,1,,9100SUNNGDL
-London Paddington,SOA,97,2.3,1,,9100SOTPKWY
+London Paddington,SNS,89,6.3,2,,9100STAINES
 London Paddington,SOB,133,3.3,2,,9100SBOURNE
 London Paddington,SOF,73,1.7,2,,9100WDHAMFR
 London Paddington,SOG,96,1.3,2,,9100SNGT
 London Paddington,SOJ,147,1.0,3,,9100SOHAM
 London Paddington,SOL,139,2.3,2,,9100SOLIHUL
 London Paddington,SOR,98,1.3,2,,9100SOLEST
+London Paddington,SOU,105,2.3,1,,9100SOTON
+London Paddington,SPB,73,4.5,2,,9100SHPDSB
 London Paddington,SPU,91,3.3,2,,9100SPHS
 London Paddington,SRA,19,8.0,0,Elizabeth line,9100STFD
 London Paddington,SSE,124,4.3,2,,9100SHRHMBS
 London Paddington,STE,40,4.3,1,,9100STRETHM
 London Paddington,STL,17,7.3,0,Elizabeth line,9100STHALL
 London Paddington,SUO,65,6.0,1,,9100SUTTON
+London Paddington,SUU,110,2.3,2,,9100SUNBURY
 London Paddington,SUY,126,1.3,2,,9100SUDBURY
 London Paddington,SVG,46,4.0,1,,9100STEVNGE
 London Paddington,SWR,105,1.3,3,,9100STWRTBY
@@ -4226,6 +4430,7 @@ London Paddington,WAD,90,2.3,2,,9100WADHRST
 London Paddington,WAN,97,2.3,2,,9100WANBRO
 London Paddington,WAR,67,2.3,1,,9100WARE
 London Paddington,WAS,72,2.0,2,,9100WATONAS
+London Paddington,WAT,72,6.0,2,,9100WATRLMN
 London Paddington,WBC,104,1.8,2,,9100WATBECH
 London Paddington,WBY,89,4.3,2,,9100WBYFLET
 London Paddington,WCH,86,1.3,2,,9100WHTCHRH
@@ -4247,6 +4452,7 @@ London Paddington,WKM,47,4.3,1,,9100WOKNGHM
 London Paddington,WLT,66,4.0,2,,9100WALNGTN
 London Paddington,WMA,91,2.7,2,,9100WMALING
 London Paddington,WMN,130,2.0,1,,9100WRMNSTR
+London Paddington,WNC,38,2.3,1,,9100WINDSEC
 London Paddington,WOB,123,1.3,3,,9100WOBURNS
 London Paddington,WOF,139,1.0,0,GWR,9100WORCSFS
 London Paddington,WOH,67,2.3,2,,9100WLDNGHM
@@ -4266,6 +4472,7 @@ London St Pancras,AAP,19,4.3,1,,9100ALEXNDP
 London St Pancras,ABW,45,2.0,0,Thameslink,9100ABWD
 London St Pancras,ACT,95,3.0,3,,9100ASCOT
 London St Pancras,AFK,38,2.0,0,Southeastern,9100ASHFKY
+London St Pancras,AFS,91,4.3,3,,9100ASFDMSX
 London St Pancras,AHS,72,1.3,1,,9100ASHURST
 London St Pancras,AHT,112,3.3,2,,9100ALDRSHT
 London St Pancras,AHV,102,2.3,2,,9100ASHVALE
@@ -4280,6 +4487,7 @@ London St Pancras,ASN,112,2.8,3,,9100ADLESTN
 London St Pancras,ATH,117,1.3,2,,9100ATHRSTN
 London St Pancras,ATL,144,2.3,1,,9100ATTLBON
 London St Pancras,AUD,91,4.0,2,,9100AUDLEYE
+London St Pancras,AWK,150,2.3,2,,9100ADWICK
 London St Pancras,AYL,60,2.0,1,,9100AYLESFD
 London St Pancras,BAB,56,2.0,0,Thameslink,9100BALCOMB
 London St Pancras,BAN,112,2.3,3,,9100BNBR
@@ -4297,6 +4505,7 @@ London St Pancras,BEF,70,2.3,2,,9100BENFLET
 London St Pancras,BEH,131,1.3,2,,9100BEDWRTH
 London St Pancras,BET,29,8.3,2,,9100BTHNLGR
 London St Pancras,BEX,126,3.2,2,,9100BEXHILL
+London St Pancras,BHM,131,2.3,1,,9100BHAMNWS
 London St Pancras,BIC,55,3.3,2,,9100BILERCY
 London St Pancras,BIG,86,2.3,2,,9100BILSHST
 London St Pancras,BIN,129,2.3,2,,9100BINGHAM
@@ -4350,6 +4559,7 @@ London St Pancras,CIL,64,1.3,1,,9100CLMN
 London St Pancras,CLC,131,1.7,2,,9100CCARY
 London St Pancras,CLJ,47,6.0,1,,9100CLPHMJ1
 London St Pancras,CLT,107,1.0,2,,9100CLACTON
+London St Pancras,CMD,40,5.8,2,,9100CMDNRD
 London St Pancras,COL,76,5.0,2,,9100CLCHSTR
 London St Pancras,COO,74,1.3,2,,9100COOKHAM
 London St Pancras,COR,70,2.0,0,EMR,9100CORBY
@@ -4377,11 +4587,14 @@ London St Pancras,EAL,29,9.7,1,,9100EALINGB
 London St Pancras,EBN,105,3.3,1,,9100EBOURNE
 London St Pancras,EBR,71,1.3,1,,9100EDNB
 London St Pancras,EBT,60,1.3,1,,9100EDNT
+London St Pancras,ECR,29,8.0,0,Thameslink,9100ECROYDN
+London St Pancras,EDW,40,8.0,1,,9100EDULWCH
 London St Pancras,EFF,91,3.3,2,,9100EFNGHMJ
 London St Pancras,EGH,90,4.3,2,,9100EGHAM
 London St Pancras,EGR,80,2.3,1,,9100EGRNSTD
 London St Pancras,ELD,50,2.0,0,Thameslink,9100EARLSWD
 London St Pancras,ELE,52,4.3,1,,9100ELMERSE
+London St Pancras,ELS,29,4.0,0,Thameslink,9100ELTR
 London St Pancras,ELW,51,6.3,1,,9100ELTHAM
 London St Pancras,ELY,97,2.3,1,,9100ELYY
 London St Pancras,EML,88,2.3,1,,9100EMALING
@@ -4423,6 +4636,7 @@ London St Pancras,HAT,30,2.3,1,,9100HATFILD
 London St Pancras,HAY,38,9.7,1,,9100HAYESAH
 London St Pancras,HBN,69,2.3,1,,9100HBRN
 London St Pancras,HCN,76,4.3,1,,9100HEADCRN
+London St Pancras,HDH,48,5.8,2,,9100HMPSTDH
 London St Pancras,HDM,137,2.0,4,,9100HADMATP
 London St Pancras,HEV,64,1.3,1,,9100HEVER
 London St Pancras,HFN,51,4.3,1,,9100HFDN
@@ -4486,6 +4700,7 @@ London St Pancras,LID,82,1.3,1,,9100LDLNGTN
 London St Pancras,LIH,81,2.3,1,,9100LEIGHK
 London St Pancras,LIP,135,1.3,2,,9100LIPHOOK
 London St Pancras,LIT,122,3.3,1,,9100LTLHMPT
+London St Pancras,LST,14,12.0,1,,9100LIVST
 London St Pancras,LTP,102,1.7,1,,9100LTLPORT
 London St Pancras,LUT,31,4.0,0,Thameslink,9100LUTON
 London St Pancras,LWS,81,2.3,1,,9100LEWES
@@ -4530,6 +4745,7 @@ London St Pancras,OVR,104,1.3,2,,9100OVTN
 London St Pancras,OXF,88,4.3,3,,9100OXFD
 London St Pancras,OXS,80,2.3,2,,9100OXSHOTT
 London St Pancras,OXT,61,3.3,1,,9100OXTED
+London St Pancras,PAD,19,11.2,1,,9100PADTON
 London St Pancras,PAN,72,2.7,3,,9100PANGBRN
 London St Pancras,PBR,24,2.3,1,,9100POTRSBR
 London St Pancras,PDW,78,4.0,1,,9100PKWD
@@ -4537,6 +4753,7 @@ London St Pancras,PET,53,4.3,1,,9100PETSWD
 London St Pancras,PEW,125,1.3,2,,9100PEWSEY
 London St Pancras,PHR,84,2.3,1,,9100PNSHRST
 London St Pancras,PLC,57,1.3,1,,9100PLUCKLY
+London St Pancras,PLD,91,4.3,1,,9100PSLDAWH
 London St Pancras,PLG,94,2.3,1,,9100POLGATE
 London St Pancras,PMH,149,4.3,3,,9100PHBR
 London St Pancras,PMR,35,6.0,1,,9100PCKHMRY
@@ -4549,6 +4766,7 @@ London St Pancras,QBR,76,2.0,1,,9100QUENBRO
 London St Pancras,RAM,91,2.0,0,Southeastern,9100RAMSGTE
 London St Pancras,RBR,94,1.3,1,,9100RBRTSBD
 London St Pancras,RDD,48,2.3,1,,9100RDLSDWN
+London St Pancras,RDF,135,2.3,2,,9100RADNOT
 London St Pancras,RDG,55,7.2,2,,9100RDNG4AB
 London St Pancras,RDH,48,4.0,0,Thameslink,9100REDHILL
 London St Pancras,RDT,33,4.0,0,Thameslink,9100RADLETT
@@ -4593,18 +4811,21 @@ London St Pancras,SMK,103,2.3,2,,9100STWMRKT
 London St Pancras,SMT,66,2.3,2,,9100SMARGRT
 London St Pancras,SND,82,1.3,3,,9100SNDHRST
 London St Pancras,SNG,94,2.3,2,,9100SUNNGDL
-London St Pancras,SOA,113,2.3,3,,9100SOTPKWY
+London St Pancras,SNS,82,4.3,2,,9100STAINES
 London St Pancras,SOB,122,2.3,1,,9100SBOURNE
 London St Pancras,SOF,76,1.7,3,,9100WDHAMFR
 London St Pancras,SOG,85,1.3,1,,9100SNGT
 London St Pancras,SOJ,128,1.0,2,,9100SOHAM
 London St Pancras,SOR,72,1.3,2,,9100SOLEST
+London St Pancras,SOU,121,2.3,3,,9100SOTON
+London St Pancras,SPB,70,6.8,2,,9100SHPDSB
 London St Pancras,SPU,80,4.3,1,,9100SPHS
 London St Pancras,SRA,22,8.0,1,,9100STFD
 London St Pancras,SSE,95,4.3,1,,9100SHRHMBS
 London St Pancras,STE,32,4.0,0,Thameslink,9100STRETHM
 London St Pancras,STL,36,7.7,1,,9100STHALL
 London St Pancras,SUO,56,4.0,0,Thameslink,9100SUTTON
+London St Pancras,SUU,98,2.3,2,,9100SUNBURY
 London St Pancras,SUY,129,1.3,3,,9100SUDBURY
 London St Pancras,SVG,27,4.0,0,Thameslink,9100STEVNGE
 London St Pancras,SWR,75,1.3,1,,9100STWRTBY
@@ -4623,11 +4844,13 @@ London St Pancras,TTN,131,1.3,4,,9100TOTTON
 London St Pancras,TWI,66,4.3,2,,9100TWCKNHM
 London St Pancras,TWY,65,4.7,2,,9100TWYFORD
 London St Pancras,UCK,98,1.3,1,,9100UCKFILD
+London St Pancras,UTT,137,1.3,1,,9100UTOXETR
 London St Pancras,VIR,93,4.8,2,,9100VRGNWTR
 London St Pancras,WAD,79,2.3,1,,9100WADHRST
 London St Pancras,WAN,104,3.3,2,,9100WANBRO
 London St Pancras,WAR,70,2.3,2,,9100WARE
 London St Pancras,WAS,53,2.3,1,,9100WATONAS
+London St Pancras,WAT,65,7.0,2,,9100WATRLMN
 London St Pancras,WBC,84,1.8,1,,9100WATBECH
 London St Pancras,WBY,82,4.3,2,,9100WBYFLET
 London St Pancras,WCH,109,1.3,2,,9100WHTCHRH
@@ -4648,6 +4871,7 @@ London St Pancras,WIV,93,2.0,2,,9100WIVENHO
 London St Pancras,WKM,78,4.3,3,,9100WOKNGHM
 London St Pancras,WLT,46,2.3,1,,9100WALNGTN
 London St Pancras,WMA,89,4.0,1,,9100WMALING
+London St Pancras,WNC,68,3.3,2,,9100WINDSEC
 London St Pancras,WOB,93,1.3,1,,9100WOBURNS
 London St Pancras,WOH,56,2.3,1,,9100WLDNGHM
 London St Pancras,WOK,82,5.3,2,,9100WOKING
@@ -4665,6 +4889,7 @@ London Victoria,AAP,70,4.0,3,,9100ALEXNDP
 London Victoria,ABW,60,6.2,2,,9100ABWD
 London Victoria,ACT,57,2.3,1,,9100ASCOT
 London Victoria,AFK,96,2.0,0,Southeastern,9100ASHFKY
+London Victoria,AFS,41,4.3,1,,9100ASFDMSX
 London Victoria,AHS,63,1.3,1,,9100ASHURST
 London Victoria,AHT,59,2.3,1,,9100ALDRSHT
 London Victoria,AHV,54,2.3,1,,9100ASHVALE
@@ -4692,7 +4917,6 @@ London Victoria,BDW,143,1.0,4,,9100BEDYN
 London Victoria,BEF,108,2.2,3,,9100BENFLET
 London Victoria,BET,64,4.3,3,,9100BTHNLGR
 London Victoria,BEX,113,1.0,0,Southern,9100BEXHILL
-London Victoria,BHI,145,2.3,2,,9100BHAMINT
 London Victoria,BIC,85,3.0,3,,9100BILERCY
 London Victoria,BIG,71,2.3,1,,9100BILSHST
 London Victoria,BIP,106,2.3,1,,9100BSSN
@@ -4739,6 +4963,7 @@ London Victoria,CHY,61,3.3,2,,9100CHTSEY
 London Victoria,CIL,120,1.3,3,,9100CLMN
 London Victoria,CLJ,6,14.0,0,Southern,9100CLPHMJ1
 London Victoria,CLT,137,1.3,3,,9100CLACTON
+London Victoria,CMD,57,4.3,1,,9100CMDNRD
 London Victoria,COL,109,4.0,3,,9100CLCHSTR
 London Victoria,COO,104,1.0,3,,9100COOKHAM
 London Victoria,COR,118,2.0,2,,9100CORBY
@@ -4765,11 +4990,14 @@ London Victoria,EAL,59,4.3,2,,9100EALINGB
 London Victoria,EBN,85,2.0,0,Southern,9100EBOURNE
 London Victoria,EBR,68,1.3,1,,9100EDNB
 London Victoria,EBT,51,1.3,1,,9100EDNT
+London Victoria,ECR,17,10.0,0,Southern,9100ECROYDN
+London Victoria,EDW,31,4.3,1,,9100EDULWCH
 London Victoria,EFF,55,3.3,1,,9100EFNGHMJ
 London Victoria,EGH,51,4.3,2,,9100EGHAM
 London Victoria,EGR,60,2.0,0,Southern,9100EGRNSTD
 London Victoria,ELD,48,4.3,1,,9100EARLSWD
 London Victoria,ELE,54,2.3,1,,9100ELMERSE
+London Victoria,ELS,65,4.0,1,,9100ELTR
 London Victoria,ELW,32,2.0,0,Southeastern,9100ELTHAM
 London Victoria,ELY,149,2.3,3,,9100ELYY
 London Victoria,EML,56,2.0,0,Southeastern,9100EMALING
@@ -4808,6 +5036,7 @@ London Victoria,HAT,79,2.3,3,,9100HATFILD
 London Victoria,HAY,68,4.3,2,,9100HAYESAH
 London Victoria,HBN,74,2.0,0,Southeastern,9100HBRN
 London Victoria,HCN,103,2.0,2,,9100HEADCRN
+London Victoria,HDH,48,4.3,1,,9100HMPSTDH
 London Victoria,HEV,55,1.3,1,,9100HEVER
 London Victoria,HFN,100,4.0,3,,9100HFDN
 London Victoria,HGD,135,1.0,4,,9100HUNGRFD
@@ -4866,6 +5095,7 @@ London Victoria,LID,130,1.2,3,,9100LDLNGTN
 London Victoria,LIH,89,2.3,1,,9100LEIGHK
 London Victoria,LIP,99,2.3,1,,9100LIPHOOK
 London Victoria,LIT,106,2.0,0,Southern,9100LTLHMPT
+London Victoria,LST,41,4.7,2,,9100LIVST
 London Victoria,LTP,150,1.3,3,,9100LTLPORT
 London Victoria,LUT,79,4.0,2,,9100LUTON
 London Victoria,LWS,62,2.0,0,Southern,9100LEWES
@@ -4904,12 +5134,14 @@ London Victoria,OVR,66,1.3,1,,9100OVTN
 London Victoria,OXF,119,3.3,3,,9100OXFD
 London Victoria,OXS,46,2.3,1,,9100OXSHOTT
 London Victoria,OXT,41,2.0,0,Southern,9100OXTED
+London Victoria,PAD,46,4.3,2,,9100PADTON
 London Victoria,PAN,104,2.7,3,,9100PANGBRN
 London Victoria,PBR,73,2.3,3,,9100POTRSBR
 London Victoria,PDW,87,2.0,2,,9100PKWD
 London Victoria,PET,37,3.7,0,Southeastern,9100PETSWD
 London Victoria,PHR,85,2.3,1,,9100PNSHRST
 London Victoria,PLC,113,2.0,2,,9100PLUCKLY
+London Victoria,PLD,71,2.0,0,Southern,9100PSLDAWH
 London Victoria,PLG,75,2.0,0,Southern,9100POLGATE
 London Victoria,PMH,108,2.3,2,,9100PHBR
 London Victoria,PMR,12,2.0,0,Southeastern,9100PCKHMRY
@@ -4959,17 +5191,20 @@ London Victoria,SMK,140,2.0,3,,9100STWMRKT
 London Victoria,SMT,96,2.3,3,,9100SMARGRT
 London Victoria,SND,87,2.3,2,,9100SNDHRST
 London Victoria,SNG,53,2.3,1,,9100SUNNGDL
-London Victoria,SOA,79,2.3,2,,9100SOTPKWY
+London Victoria,SNS,42,4.3,1,,9100STAINES
 London Victoria,SOB,103,2.0,0,Southern,9100SBOURNE
 London Victoria,SOF,106,1.7,4,,9100WDHAMFR
 London Victoria,SOG,108,1.3,1,,9100SNGT
 London Victoria,SOR,49,1.0,0,Southeastern,9100SOLEST
+London Victoria,SOU,87,2.3,2,,9100SOTON
+London Victoria,SPB,26,5.3,1,,9100SHPDSB
 London Victoria,SPU,98,2.0,2,,9100SPHS
 London Victoria,SRA,52,4.3,2,,9100STFD
 London Victoria,SSE,75,2.0,0,Southern,9100SHRHMBS
 London Victoria,STE,36,6.3,1,,9100STRETHM
 London Victoria,STL,65,4.3,2,,9100STHALL
 London Victoria,SUO,32,2.0,0,Southern,9100SUTTON
+London Victoria,SUU,51,2.3,1,,9100SUNBURY
 London Victoria,SVG,76,4.0,2,,9100STEVNGE
 London Victoria,SWR,123,1.2,3,,9100STWRTBY
 London Victoria,TAD,56,2.3,1,,9100TADWTH
@@ -4991,6 +5226,7 @@ London Victoria,WAD,97,2.3,1,,9100WADHRST
 London Victoria,WAN,91,4.3,3,,9100WANBRO
 London Victoria,WAR,100,2.3,3,,9100WARE
 London Victoria,WAS,102,2.0,3,,9100WATONAS
+London Victoria,WAT,21,11.2,1,,9100WATRLMN
 London Victoria,WBC,136,1.8,3,,9100WATBECH
 London Victoria,WBY,32,2.3,1,,9100WBYFLET
 London Victoria,WCH,71,1.3,1,,9100WHTCHRH
@@ -5011,6 +5247,7 @@ London Victoria,WKM,71,2.3,1,,9100WOKNGHM
 London Victoria,WLT,40,2.0,0,Southern,9100WALNGTN
 London Victoria,WMA,53,2.0,0,Southeastern,9100WMALING
 London Victoria,WMN,141,2.0,2,,9100WRMNSTR
+London Victoria,WNC,94,2.3,4,,9100WINDSEC
 London Victoria,WOB,141,2.0,4,,9100WOBURNS
 London Victoria,WOH,36,2.0,0,Southern,9100WLDNGHM
 London Victoria,WOK,35,5.3,1,,9100WOKING
@@ -5028,6 +5265,7 @@ London Waterloo,AAP,82,6.3,3,,9100ALEXNDP
 London Waterloo,ABW,70,4.2,2,,9100ABWD
 London Waterloo,ACT,54,2.0,0,South Western Railway,9100ASCOT
 London Waterloo,AFK,117,3.3,3,,9100ASHFKY
+London Waterloo,AFS,35,2.3,0,South Western Railway,9100ASFDMSX
 London Waterloo,AHS,70,1.3,2,,9100ASHURST
 London Waterloo,AHT,55,2.0,0,South Western Railway,9100ALDRSHT
 London Waterloo,AHV,50,2.0,0,South Western Railway,9100ASHVALE
@@ -5055,7 +5293,6 @@ London Waterloo,BDW,139,1.3,3,,9100BEDYN
 London Waterloo,BEF,120,2.3,3,,9100BENFLET
 London Waterloo,BET,76,4.2,3,,9100BTHNLGR
 London Waterloo,BEX,135,2.3,2,,9100BEXHILL
-London Waterloo,BHI,145,2.3,2,,9100BHAMINT
 London Waterloo,BIC,95,3.3,3,,9100BILERCY
 London Waterloo,BIG,79,2.0,2,,9100BILSHST
 London Waterloo,BIP,132,2.3,2,,9100BSSN
@@ -5101,6 +5338,7 @@ London Waterloo,CHY,69,2.0,0,South Western Railway,9100CHTSEY
 London Waterloo,CIL,144,1.3,3,,9100CLMN
 London Waterloo,CLJ,8,18.0,0,South Western Railway,9100CLPHMJ1
 London Waterloo,CLT,147,1.3,3,,9100CLACTON
+London Waterloo,CMD,57,4.3,1,,9100CMDNRD
 London Waterloo,COL,119,4.0,3,,9100CLCHSTR
 London Waterloo,COO,111,1.3,3,,9100COOKHAM
 London Waterloo,COR,146,2.2,3,,9100CORBY
@@ -5124,11 +5362,14 @@ London Waterloo,EAL,79,4.2,2,,9100EALINGB
 London Waterloo,EBN,109,2.3,1,,9100EBOURNE
 London Waterloo,EBR,77,1.3,2,,9100EDNB
 London Waterloo,EBT,58,1.3,2,,9100EDNT
+London Waterloo,ECR,26,8.0,1,,9100ECROYDN
+London Waterloo,EDW,43,4.0,2,,9100EDULWCH
 London Waterloo,EFF,46,3.0,0,South Western Railway,9100EFNGHMJ
 London Waterloo,EGH,49,4.0,0,South Western Railway,9100EGHAM
 London Waterloo,EGR,68,2.3,1,,9100EGRNSTD
 London Waterloo,ELD,55,4.3,2,,9100EARLSWD
 London Waterloo,ELE,87,4.3,3,,9100ELMERSE
+London Waterloo,ELS,102,6.2,3,,9100ELTR
 London Waterloo,ELW,65,3.0,2,,9100ELTHAM
 London Waterloo,EML,89,2.3,2,,9100EMALING
 London Waterloo,EMS,90,2.3,1,,9100EMSWTH
@@ -5165,6 +5406,7 @@ London Waterloo,HAT,94,4.3,3,,9100HATFILD
 London Waterloo,HAY,90,4.2,2,,9100HAYESAH
 London Waterloo,HBN,107,2.3,2,,9100HBRN
 London Waterloo,HCN,116,2.3,3,,9100HEADCRN
+London Waterloo,HDH,48,4.3,1,,9100HMPSTDH
 London Waterloo,HEV,62,1.3,2,,9100HEVER
 London Waterloo,HFN,111,4.3,3,,9100HFDN
 London Waterloo,HGD,132,1.3,3,,9100HUNGRFD
@@ -5221,6 +5463,7 @@ London Waterloo,LGF,67,2.3,2,,9100LGFD
 London Waterloo,LIH,91,2.2,2,,9100LEIGHK
 London Waterloo,LIP,77,1.0,0,South Western Railway,9100LIPHOOK
 London Waterloo,LIT,116,3.0,1,,9100LTLHMPT
+London Waterloo,LST,58,4.2,2,,9100LIVST
 London Waterloo,LUT,101,4.3,2,,9100LUTON
 London Waterloo,LWS,85,2.3,1,,9100LEWES
 London Waterloo,MAI,104,4.3,2,,9100MDNHEAD
@@ -5256,12 +5499,14 @@ London Waterloo,OVR,56,1.0,0,South Western Railway,9100OVTN
 London Waterloo,OXF,120,3.3,1,,9100OXFD
 London Waterloo,OXS,37,2.0,0,South Western Railway,9100OXSHOTT
 London Waterloo,OXT,49,3.3,1,,9100OXTED
+London Waterloo,PAD,69,4.2,2,,9100PADTON
 London Waterloo,PAN,100,2.3,2,,9100PANGBRN
 London Waterloo,PBR,88,4.3,3,,9100POTRSBR
 London Waterloo,PDW,100,2.3,3,,9100PKWD
 London Waterloo,PET,71,4.3,2,,9100PETSWD
 London Waterloo,PHR,89,2.2,2,,9100PNSHRST
 London Waterloo,PLC,127,2.3,4,,9100PLUCKLY
+London Waterloo,PLD,90,3.3,1,,9100PSLDAWH
 London Waterloo,PLG,98,2.3,1,,9100POLGATE
 London Waterloo,PMH,93,2.0,0,South Western Railway,9100PHBR
 London Waterloo,PMR,29,4.0,1,,9100PCKHMRY
@@ -5310,17 +5555,20 @@ London Waterloo,SMK,150,2.3,3,,9100STWMRKT
 London Waterloo,SMT,108,2.0,3,,9100SMARGRT
 London Waterloo,SND,71,2.3,1,,9100SNDHRST
 London Waterloo,SNG,50,2.0,0,South Western Railway,9100SUNNGDL
-London Waterloo,SOA,67,2.0,0,South Western Railway,9100SOTPKWY
+London Waterloo,SNS,39,4.3,0,South Western Railway,9100STAINES
 London Waterloo,SOB,93,2.3,1,,9100SBOURNE
 London Waterloo,SOF,126,2.0,4,,9100WDHAMFR
 London Waterloo,SOG,128,1.3,3,,9100SNGT
 London Waterloo,SOR,75,1.3,2,,9100SOLEST
+London Waterloo,SOU,76,2.0,0,South Western Railway,9100SOTON
+London Waterloo,SPB,26,5.3,1,,9100SHPDSB
 London Waterloo,SPU,111,2.3,3,,9100SPHS
 London Waterloo,SRA,66,4.2,2,,9100STFD
 London Waterloo,SSE,94,3.3,1,,9100SHRHMBS
 London Waterloo,STE,49,4.3,1,,9100STRETHM
 London Waterloo,STL,86,4.2,2,,9100STHALL
 London Waterloo,SUO,40,3.3,1,,9100SUTTON
+London Waterloo,SUU,46,2.0,0,South Western Railway,9100SUNBURY
 London Waterloo,SVG,88,4.3,2,,9100STEVNGE
 London Waterloo,SWR,150,2.3,4,,9100STWRTBY
 London Waterloo,TAD,65,2.3,2,,9100TADWTH
@@ -5362,6 +5610,7 @@ London Waterloo,WKM,68,2.0,0,South Western Railway,9100WOKNGHM
 London Waterloo,WLT,53,4.3,2,,9100WALNGTN
 London Waterloo,WMA,86,2.3,2,,9100WMALING
 London Waterloo,WMN,132,2.0,1,,9100WRMNSTR
+London Waterloo,WNC,119,3.3,4,,9100WINDSEC
 London Waterloo,WOB,147,1.3,4,,9100WOBURNS
 London Waterloo,WOH,44,2.3,1,,9100WLDNGHM
 London Waterloo,WOK,24,7.3,0,South Western Railway,9100WOKING
@@ -5381,6 +5630,7 @@ Manchester Piccadilly,ALV,140,2.3,1,,9100ALVCHRC
 Manchester Piccadilly,ARN,86,0.7,0,Northern,9100ARNSIDE
 Manchester Piccadilly,ASG,61,3.3,1,,9100ALSAGER
 Manchester Piccadilly,ATH,85,1.3,1,,9100ATHRSTN
+Manchester Piccadilly,AWK,119,2.3,1,,9100ADWICK
 Manchester Piccadilly,BAM,53,1.0,0,Northern,9100BAMFORD
 Manchester Piccadilly,BAN,150,1.0,0,CrossCountry,9100BNBR
 Manchester Piccadilly,BBN,62,3.3,1,,9100BLKB
@@ -5388,7 +5638,8 @@ Manchester Piccadilly,BCB,74,2.3,1,,9100BRSCGHB
 Manchester Piccadilly,BEB,83,3.3,1,,9100BEBNGTN
 Manchester Piccadilly,BEE,129,4.3,2,,9100BESTON
 Manchester Piccadilly,BEH,130,1.3,1,,9100BEDWRTH
-Manchester Piccadilly,BHI,107,1.0,0,CrossCountry,9100BHAMINT
+Manchester Piccadilly,BHM,91,2.0,0,CrossCountry,9100BHAMNWS
+Manchester Piccadilly,BIF,128,0.7,0,Northern,9100BAROW
 Manchester Piccadilly,BIN,137,1.3,1,,9100BINGHAM
 Manchester Piccadilly,BIY,122,3.0,2,,9100BNGY
 Manchester Piccadilly,BKQ,73,3.3,1,,9100HAMTSQ
@@ -5417,6 +5668,7 @@ Manchester Piccadilly,CEL,32,1.0,0,Northern,9100CHELFD
 Manchester Piccadilly,CFD,72,1.0,0,TransPennine Express,9100CASTLFD
 Manchester Piccadilly,CHU,17,3.0,0,Northern,9100CHDH
 Manchester Piccadilly,CLN,94,2.3,1,,9100CHPLTWN
+Manchester Piccadilly,CNF,77,0.7,0,Northern,9100CRNF
 Manchester Piccadilly,CNS,114,1.3,1,,9100CONBRGH
 Manchester Piccadilly,CRE,39,3.0,0,Northern,9100CREWE
 Manchester Piccadilly,CRL,36,3.0,0,Northern,9100CHORLEY
@@ -5424,11 +5676,15 @@ Manchester Piccadilly,CRV,139,1.3,0,Transport for Wales,9100CRAVENA
 Manchester Piccadilly,CSL,92,1.3,2,,9100CODSALL
 Manchester Piccadilly,CTO,150,1.3,1,,9100CRTN
 Manchester Piccadilly,CTT,107,0.7,0,Transport for Wales,9100CSTR
+Manchester Piccadilly,DAR,139,1.5,1,,9100DLTN
+Manchester Piccadilly,DLT,115,0.7,0,Northern,9100DALTON
 Manchester Piccadilly,DRO,107,2.3,2,,9100DRONFLD
 Manchester Piccadilly,DTW,147,3.0,2,,9100DRTWCHS
 Manchester Piccadilly,ECC,11,1.0,0,Northern,9100ECCLES
 Manchester Piccadilly,EDL,44,1.0,0,Northern,9100EDALE
+Manchester Piccadilly,EDY,8,3.0,0,Northern,9100EDIDBRY
 Manchester Piccadilly,ELP,113,2.3,1,,9100ELSMPRT
+Manchester Piccadilly,ELR,99,2.3,1,,9100ELSC
 Manchester Piccadilly,FBY,100,2.3,2,,9100FORMBY
 Manchester Piccadilly,FEA,135,1.8,2,,9100FTHRSTN
 Manchester Piccadilly,FLN,84,1.0,0,Transport for Wales,9100FLINT
@@ -5455,6 +5711,7 @@ Manchester Piccadilly,HUD,41,1.7,0,TransPennine Express,9100HDRSFLD
 Manchester Piccadilly,HYC,20,1.3,0,Northern,9100HYDEC
 Manchester Piccadilly,HYK,106,3.3,1,,9100HOYLAKE
 Manchester Piccadilly,ILK,137,2.3,2,,9100ILKLEY
+Manchester Piccadilly,INC,57,3.3,1,,9100INCE
 Manchester Piccadilly,IRL,25,2.3,1,,9100IRLAM
 Manchester Piccadilly,KDG,44,1.0,0,Northern,9100KIDSGRV
 Manchester Piccadilly,KEI,130,3.2,2,,9100KEIGHLY
@@ -5466,6 +5723,7 @@ Manchester Piccadilly,KNO,121,1.8,2,,9100KNTNGLY
 Manchester Piccadilly,KSL,47,2.7,1,,9100KEARSLY
 Manchester Piccadilly,KVP,107,1.3,1,,9100KVTNPK
 Manchester Piccadilly,LAN,60,2.0,0,Northern,9100LANCSTR
+Manchester Piccadilly,LAW,129,2.3,2,,9100LNDYW
 Manchester Piccadilly,LBO,129,2.3,2,,9100LOGHBRO
 Manchester Piccadilly,LEI,132,2.3,1,,9100LESTER
 Manchester Piccadilly,LEO,114,1.0,0,Transport for Wales,9100LEOMNST
@@ -5502,14 +5760,17 @@ Manchester Piccadilly,PSC,87,2.3,1,,9100PRESCOT
 Manchester Piccadilly,PYT,20,1.0,0,Northern,9100POYNTON
 Manchester Piccadilly,RCD,45,4.0,1,,9100RCHDALE
 Manchester Piccadilly,RDC,145,2.3,1,,9100RDIT
+Manchester Piccadilly,RDF,132,1.3,1,,9100RADNOT
 Manchester Piccadilly,RGL,103,2.3,1,,9100RUGL
 Manchester Piccadilly,RHL,103,1.0,0,Transport for Wales,9100RHYL
 Manchester Piccadilly,RML,24,3.3,0,Northern,9100ROMILEY
 Manchester Piccadilly,ROW,111,3.0,2,,9100ROWLEYR
+Manchester Piccadilly,SAD,90,3.0,1,,9100SNDWDUD
+Manchester Piccadilly,SAS,85,1.3,1,,9100STAS
 Manchester Piccadilly,SBY,131,2.3,2,,9100SELBY
-Manchester Piccadilly,SCU,114,1.0,0,TransPennine Express,9100SCNTHRP
 Manchester Piccadilly,SEN,113,2.3,2,,9100SHNS
 Manchester Piccadilly,SET,149,1.0,2,,9100SETTLE
+Manchester Piccadilly,SFL,84,2.3,2,,9100SFRTHAL
 Manchester Piccadilly,SGB,92,3.0,1,,9100GALTILL
 Manchester Piccadilly,SHF,55,3.0,0,Northern,9100SHEFFLD
 Manchester Piccadilly,SHR,71,1.0,0,Transport for Wales,9100SHRWBY
@@ -5536,6 +5797,7 @@ Manchester Piccadilly,TOD,62,4.0,1,,9100TODMRDN
 Manchester Piccadilly,TRI,130,1.3,1,,9100TRING
 Manchester Piccadilly,ULV,107,0.7,0,Northern,9100ULVRSTN
 Manchester Piccadilly,URM,16,2.3,1,,9100URMSTON
+Manchester Piccadilly,UTT,71,1.3,1,,9100UTOXETR
 Manchester Piccadilly,WBR,42,1.7,0,Northern,9100WHALYBG
 Manchester Piccadilly,WDM,120,1.0,1,,9100WMER
 Manchester Piccadilly,WHE,79,1.7,1,,9100WHALLEY
@@ -5554,6 +5816,7 @@ Moorgate,AAP,22,6.0,0,Great Northern,9100ALEXNDP
 Moorgate,ABW,56,6.0,2,,9100ABWD
 Moorgate,ACT,102,2.3,2,,9100ASCOT
 Moorgate,AFK,88,2.3,2,,9100ASHFKY
+Moorgate,AFS,89,4.0,2,,9100ASFDMSX
 Moorgate,AHS,101,1.3,2,,9100ASHURST
 Moorgate,AHT,123,2.0,2,,9100ALDRSHT
 Moorgate,AHV,118,2.0,2,,9100ASHVALE
@@ -5579,7 +5842,6 @@ Moorgate,BDW,145,1.3,4,,9100BEDYN
 Moorgate,BEE,150,2.0,2,,9100BESTON
 Moorgate,BEF,81,2.3,2,,9100BENFLET
 Moorgate,BET,60,4.3,3,,9100BTHNLGR
-Moorgate,BHI,150,3.0,3,,9100BHAMINT
 Moorgate,BIC,66,3.3,2,,9100BILERCY
 Moorgate,BIG,120,2.0,3,,9100BILSHST
 Moorgate,BIN,127,1.3,3,,9100BINGHAM
@@ -5627,6 +5889,7 @@ Moorgate,CHY,105,2.0,3,,9100CHTSEY
 Moorgate,CIL,115,1.3,3,,9100CLMN
 Moorgate,CLJ,68,4.0,1,,9100CLPHMJ1
 Moorgate,CLT,118,1.0,2,,9100CLACTON
+Moorgate,CMD,21,4.0,1,,9100CMDNRD
 Moorgate,COL,89,4.0,2,,9100CLCHSTR
 Moorgate,COO,115,1.0,3,,9100COOKHAM
 Moorgate,COR,115,2.3,2,,9100CORBY
@@ -5652,11 +5915,14 @@ Moorgate,EAL,62,6.0,2,,9100EALINGB
 Moorgate,EBN,140,2.3,2,,9100EBOURNE
 Moorgate,EBR,106,1.3,3,,9100EDNB
 Moorgate,EBT,89,1.3,2,,9100EDNT
+Moorgate,ECR,59,4.0,1,,9100ECROYDN
+Moorgate,EDW,73,4.0,2,,9100EDULWCH
 Moorgate,EFF,121,2.0,2,,9100EFNGHMJ
 Moorgate,EGH,91,4.0,2,,9100EGHAM
 Moorgate,EGR,110,2.3,2,,9100EGRNSTD
 Moorgate,ELD,85,2.3,2,,9100EARLSWD
 Moorgate,ELE,86,4.0,2,,9100ELMERSE
+Moorgate,ELS,77,4.0,2,,9100ELTR
 Moorgate,ELW,76,4.0,3,,9100ELTHAM
 Moorgate,ELY,109,2.0,2,,9100ELYY
 Moorgate,EML,139,3.3,3,,9100EMALING
@@ -5692,6 +5958,7 @@ Moorgate,HAT,45,2.0,0,Great Northern,9100HATFILD
 Moorgate,HAY,71,6.0,2,,9100HAYESAH
 Moorgate,HBN,119,2.3,3,,9100HBRN
 Moorgate,HCN,114,3.0,2,,9100HEADCRN
+Moorgate,HDH,28,4.0,1,,9100HMPSTDH
 Moorgate,HEV,93,1.3,2,,9100HEVER
 Moorgate,HFN,51,4.0,0,Great Northern,9100HFDN
 Moorgate,HGD,137,1.3,4,,9100HUNGRFD
@@ -5747,6 +6014,7 @@ Moorgate,LET,57,4.0,2,,9100LTCE
 Moorgate,LGF,112,2.0,3,,9100LGFD
 Moorgate,LID,127,1.3,3,,9100LDLNGTN
 Moorgate,LIH,116,2.3,3,,9100LEIGHK
+Moorgate,LST,38,6.0,2,,9100LIVST
 Moorgate,LTP,117,1.3,2,,9100LTLPORT
 Moorgate,LUT,70,2.3,2,,9100LUTON
 Moorgate,LWS,116,2.3,2,,9100LEWES
@@ -5785,12 +6053,14 @@ Moorgate,OVR,137,1.3,2,,9100OVTN
 Moorgate,OXF,121,3.3,4,,9100OXFD
 Moorgate,OXS,114,2.0,2,,9100OXSHOTT
 Moorgate,OXT,91,3.3,2,,9100OXTED
+Moorgate,PAD,49,6.0,2,,9100PADTON
 Moorgate,PAN,105,2.0,4,,9100PANGBRN
 Moorgate,PBR,36,2.0,0,Great Northern,9100POTRSBR
 Moorgate,PDW,98,2.0,2,,9100PKWD
 Moorgate,PET,82,4.0,2,,9100PETSWD
 Moorgate,PHR,113,2.3,3,,9100PNSHRST
 Moorgate,PLC,97,1.3,3,,9100PLUCKLY
+Moorgate,PLD,117,2.3,2,,9100PSLDAWH
 Moorgate,PLG,129,2.3,2,,9100POLGATE
 Moorgate,PMR,61,4.0,2,,9100PCKHMRY
 Moorgate,PUL,127,2.0,3,,9100PULBRO
@@ -5799,6 +6069,7 @@ Moorgate,QBR,126,2.0,3,,9100QUENBRO
 Moorgate,RAM,131,2.3,2,,9100RAMSGTE
 Moorgate,RBR,124,1.3,2,,9100RBRTSBD
 Moorgate,RDD,78,2.3,2,,9100RDLSDWN
+Moorgate,RDF,133,1.3,3,,9100RADNOT
 Moorgate,RDG,85,4.3,3,,9100RDNG4AB
 Moorgate,RDH,81,4.0,2,,9100REDHILL
 Moorgate,RDT,81,4.0,2,,9100RADLETT
@@ -5835,17 +6106,19 @@ Moorgate,SMK,122,2.0,2,,9100STWMRKT
 Moorgate,SMT,92,2.0,3,,9100SMARGRT
 Moorgate,SND,116,1.0,4,,9100SNDHRST
 Moorgate,SNG,98,2.3,2,,9100SUNNGDL
-Moorgate,SOA,143,2.0,3,,9100SOTPKWY
+Moorgate,SNS,84,4.0,2,,9100STAINES
 Moorgate,SOF,87,1.7,3,,9100WDHAMFR
 Moorgate,SOG,115,1.3,2,,9100SNGT
 Moorgate,SOJ,143,1.0,3,,9100SOHAM
 Moorgate,SOR,121,1.3,3,,9100SOLEST
+Moorgate,SPB,55,4.0,1,,9100SHPDSB
 Moorgate,SPU,109,3.0,2,,9100SPHS
 Moorgate,SRA,33,6.0,1,,9100STFD
 Moorgate,SSE,121,2.3,2,,9100SHRHMBS
 Moorgate,STE,74,4.0,2,,9100STRETHM
 Moorgate,STL,70,6.0,2,,9100STHALL
 Moorgate,SUO,90,4.0,2,,9100SUTTON
+Moorgate,SUU,102,2.0,3,,9100SUNBURY
 Moorgate,SUY,132,1.3,3,,9100SUDBURY
 Moorgate,SVG,43,4.0,1,,9100STEVNGE
 Moorgate,SWR,120,1.3,3,,9100STWRTBY
@@ -5866,6 +6139,7 @@ Moorgate,WAD,109,2.3,2,,9100WADHRST
 Moorgate,WAN,133,2.0,3,,9100WANBRO
 Moorgate,WAR,96,2.0,3,,9100WARE
 Moorgate,WAS,57,2.0,0,Great Northern,9100WATONAS
+Moorgate,WAT,85,4.0,2,,9100WATRLMN
 Moorgate,WBC,99,2.0,2,,9100WATBECH
 Moorgate,WBY,96,2.0,2,,9100WBYFLET
 Moorgate,WCH,142,1.3,2,,9100WHTCHRH
@@ -5886,6 +6160,7 @@ Moorgate,WIV,108,2.0,3,,9100WIVENHO
 Moorgate,WKM,110,4.0,4,,9100WOKNGHM
 Moorgate,WLT,83,4.0,2,,9100WALNGTN
 Moorgate,WMA,114,2.3,2,,9100WMALING
+Moorgate,WNC,97,2.3,4,,9100WINDSEC
 Moorgate,WOH,86,2.3,2,,9100WLDNGHM
 Moorgate,WOK,102,4.0,2,,9100WOKING
 Moorgate,WOL,132,2.3,3,,9100WLVR
@@ -5898,6 +6173,7 @@ Moorgate,WWA,73,4.3,3,,9100WOLWCHA
 Moorgate,WYE,108,1.3,3,,9100WYEE
 Moorgate,YAL,114,2.0,3,,9100YALDING
 Newcastle,ANN,128,1.3,1,,9100ANNAN
+Newcastle,AWK,95,1.0,1,,9100ADWICK
 Newcastle,BIA,67,1.3,1,,9100BSAUKLD
 Newcastle,BIL,59,1.0,0,Northern,9100BLNGHM
 Newcastle,BIY,125,2.3,1,,9100BNGY
@@ -5909,10 +6185,13 @@ Newcastle,CAR,84,2.0,0,Northern,9100CARLILE
 Newcastle,CFD,130,2.3,1,,9100CASTLFD
 Newcastle,CLN,136,2.3,2,,9100CHPLTWN
 Newcastle,CNS,104,1.0,1,,9100CONBRGH
+Newcastle,CUH,127,1.3,1,,9100CURRIEH
 Newcastle,DAG,140,2.3,1,,9100DALGETY
+Newcastle,DAR,30,4.7,0,LNER,9100DLTN
 Newcastle,DFL,146,2.0,1,,9100DNFRMQM
 Newcastle,DHM,12,3.7,0,CrossCountry,9100DRHM
 Newcastle,DMF,144,1.3,1,,9100DUMFRES
+Newcastle,ELR,141,2.7,2,,9100ELSC
 Newcastle,ELT,108,1.3,0,TransPennine Express,9100ELINTN
 Newcastle,FIL,133,1.3,2,,9100FILEY
 Newcastle,FKG,148,2.3,1,,9100FALKRKG
@@ -5931,24 +6210,27 @@ Newcastle,HWH,53,2.0,0,Northern,9100HLTWHST
 Newcastle,ILK,140,2.3,1,,9100ILKLEY
 Newcastle,INK,133,3.3,1,,9100IVRKTHG
 Newcastle,KEI,131,2.3,1,,9100KEIGHLY
+Newcastle,KKN,134,1.3,1,,9100KRKNWTN
 Newcastle,KVP,146,1.7,1,,9100KVTNPK
 Newcastle,LND,136,2.3,1,,9100LNGNDRY
 Newcastle,MBR,76,2.0,0,Northern,9100MDLSBRO
 Newcastle,MEX,108,1.0,1,,9100MEXBRGH
 Newcastle,MLY,115,2.3,1,,9100MRLY
 Newcastle,MPT,18,2.0,0,Northern,9100MRPTHRP
+Newcastle,MSK,102,2.3,1,,9100MRSK
 Newcastle,MSN,123,1.3,1,,9100MRSN
 Newcastle,NOR,116,2.0,2,,9100NORMNTN
 Newcastle,PFM,146,2.3,1,,9100PTFTMHL
 Newcastle,PMT,134,3.3,1,,9100POLMONT
+Newcastle,RCC,92,2.3,1,,9100REDCARC
 Newcastle,SBY,127,2.3,1,,9100SELBY
 Newcastle,SCA,120,1.3,1,,9100SCARBRO
-Newcastle,SCU,129,1.0,1,,9100SCNTHRP
 Newcastle,SHF,134,1.7,0,CrossCountry,9100SHEFFLD
 Newcastle,SHY,117,3.3,1,,9100SHPY
 Newcastle,SKI,150,2.3,1,,9100SKPT
 Newcastle,SLR,147,1.0,1,,9100SLEFD
 Newcastle,SOW,139,2.8,1,,9100SWRBBDG
+Newcastle,STK,62,2.0,0,Northern,9100STOCTON
 Newcastle,SUN,19,2.0,0,Northern,9100SNDRLND
 Newcastle,SXY,142,1.0,2,,9100SAXILBY
 Newcastle,THC,146,1.3,1,,9100TRNO
@@ -5961,6 +6243,7 @@ Nottingham,AML,146,3.3,2,,9100ACTONML
 Nottingham,ARL,125,2.0,2,,9100ARLSEY
 Nottingham,ASG,96,1.0,0,EMR,9100ALSAGER
 Nottingham,ATH,69,1.7,2,,9100ATHRSTN
+Nottingham,AWK,127,2.3,2,,9100ADWICK
 Nottingham,BAM,106,1.3,2,,9100BAMFORD
 Nottingham,BAN,122,1.3,1,,9100BNBR
 Nottingham,BDK,117,1.7,2,,9100BALDOCK
@@ -5968,7 +6251,7 @@ Nottingham,BDM,87,2.3,1,,9100BEDFDM
 Nottingham,BEE,6,5.0,0,EMR,9100BESTON
 Nottingham,BEH,92,1.3,2,,9100BEDWRTH
 Nottingham,BET,146,3.3,3,,9100BTHNLGR
-Nottingham,BHI,95,4.3,1,,9100BHAMINT
+Nottingham,BHM,75,2.0,0,CrossCountry,9100BHAMNWS
 Nottingham,BIN,15,1.0,0,EMR,9100BINGHAM
 Nottingham,BIW,114,2.0,1,,9100BIGLSWD
 Nottingham,BIY,148,2.3,2,,9100BNGY
@@ -5977,6 +6260,7 @@ Nottingham,BLX,120,2.7,2,,9100BLOXWCH
 Nottingham,BLY,136,2.3,2,,9100BLTCHLY
 Nottingham,BML,130,1.3,2,,9100BMHL
 Nottingham,BND,140,1.3,1,,9100BNDON
+Nottingham,BSN,93,1.0,0,EMR,9100BOSTON
 Nottingham,BTD,134,2.3,2,,9100BLTNODR
 Nottingham,BTF,27,0.7,0,EMR,9100BOTESFD
 Nottingham,BTL,144,2.3,2,,9100BATLEY
@@ -5993,12 +6277,16 @@ Nottingham,COR,72,2.3,1,,9100CORBY
 Nottingham,CRE,108,1.0,0,EMR,9100CREWE
 Nottingham,CSL,130,2.3,3,,9100CODSALL
 Nottingham,CTO,6,1.0,0,EMR,9100CRTN
+Nottingham,DAR,136,2.3,1,,9100DLTN
 Nottingham,DLJ,144,4.3,3,,9100DALS
 Nottingham,DRO,44,1.0,0,Northern,9100DRONFLD
 Nottingham,DTW,148,2.3,2,,9100DRTWCHS
 Nottingham,EAL,142,3.3,2,,9100EALINGB
 Nottingham,ECC,141,1.3,1,,9100ECCLES
+Nottingham,ECR,145,3.3,1,,9100ECROYDN
 Nottingham,EDL,117,1.3,2,,9100EDALE
+Nottingham,ELR,94,2.3,1,,9100ELSC
+Nottingham,ELS,137,2.7,2,,9100ELTR
 Nottingham,ELY,101,1.0,0,EMR,9100ELYY
 Nottingham,EVE,138,1.3,3,,9100EVESHAM
 Nottingham,FLT,105,2.3,2,,9100FLITWCK
@@ -6027,7 +6315,9 @@ Nottingham,KET,50,2.0,0,EMR,9100KETR
 Nottingham,KID,134,2.3,2,,9100KDRMNST
 Nottingham,KKB,25,2.0,0,EMR,9100KRKYCEN
 Nottingham,KNO,146,2.3,2,,9100KNTNGLY
+Nottingham,KNW,130,2.3,2,,9100KENLSTN
 Nottingham,KVP,104,2.3,1,,9100KVTNPK
+Nottingham,LAW,124,3.3,2,,9100LNDYW
 Nottingham,LBG,130,3.3,1,,9100LNDNBDC
 Nottingham,LBO,22,2.0,0,EMR,9100LOGHBRO
 Nottingham,LCN,58,2.0,0,EMR,9100LINCLNC
@@ -6037,6 +6327,7 @@ Nottingham,LET,114,1.7,2,,9100LTCE
 Nottingham,LID,115,1.3,2,,9100LDLNGTN
 Nottingham,LIV,136,1.7,1,,9100LVRPLSH
 Nottingham,LOB,112,3.0,2,,9100LONB
+Nottingham,LST,127,3.3,2,,9100LIVST
 Nottingham,LUT,103,2.3,1,,9100LUTON
 Nottingham,LVM,136,2.3,1,,9100LVHM
 Nottingham,MAC,103,1.3,1,,9100MACLSFD
@@ -6056,17 +6347,19 @@ Nottingham,NOR,129,2.3,1,,9100NORMNTN
 Nottingham,NUN,56,2.3,1,,9100NNTN
 Nottingham,OKM,102,2.3,1,,9100OAKHAM
 Nottingham,OXF,144,1.3,1,,9100OXFD
+Nottingham,PAD,132,3.3,2,,9100PADTON
 Nottingham,PFM,140,2.3,2,,9100PTFTMHL
 Nottingham,PKG,114,2.7,2,,9100PNKRDG
 Nottingham,PYT,133,1.3,2,,9100POYNTON
 Nottingham,RDC,127,2.3,2,,9100RDIT
+Nottingham,RDF,10,0.7,0,EMR,9100RADNOT
 Nottingham,RDT,133,2.7,2,,9100RADLETT
 Nottingham,RGL,80,1.3,1,,9100RUGL
 Nottingham,RML,141,2.3,1,,9100ROMILEY
 Nottingham,ROW,111,2.3,2,,9100ROWLEYR
 Nottingham,RYS,141,2.0,2,,9100ROYSTON
 Nottingham,SAC,127,3.3,2,,9100STALBCY
-Nottingham,SCU,142,1.7,1,,9100SCNTHRP
+Nottingham,SAD,96,3.3,2,,9100SNDWDUD
 Nottingham,SDY,119,2.0,1,,9100SNDY
 Nottingham,SEN,111,2.3,2,,9100SHNS
 Nottingham,SGB,93,3.3,1,,9100GALTILL
@@ -6092,9 +6385,11 @@ Nottingham,TAM,53,2.0,0,CrossCountry,9100TMWTHLL
 Nottingham,TFC,136,3.3,2,,9100TELFRDC
 Nottingham,THC,129,2.3,2,,9100TRNO
 Nottingham,URM,130,1.3,1,,9100URMSTON
+Nottingham,UTT,56,1.0,0,EMR,9100UTOXETR
 Nottingham,WAS,122,1.7,2,,9100WATONAS
 Nottingham,WBC,138,1.7,2,,9100WATBECH
 Nottingham,WEL,74,2.3,1,,9100WLNGBRO
+Nottingham,WFL,119,1.0,0,EMR,9100WAINFLT
 Nottingham,WKF,89,3.3,1,,9100WKFLDWG
 Nottingham,WML,138,3.0,2,,9100WLMSL
 Nottingham,WOB,126,1.3,2,,9100WOBURNS
@@ -6109,8 +6404,10 @@ Sheffield,ALV,117,1.7,1,,9100ALVCHRC
 Sheffield,ARL,149,2.3,2,,9100ARLSEY
 Sheffield,ASG,109,2.3,2,,9100ALSAGER
 Sheffield,ATH,119,2.3,2,,9100ATHRSTN
+Sheffield,AWK,58,0.7,0,Northern,9100ADWICK
 Sheffield,BAM,21,1.0,0,Northern,9100BAMFORD
 Sheffield,BAN,114,0.7,0,CrossCountry,9100BNBR
+Sheffield,BAU,113,1.0,1,,9100BRTHMBR
 Sheffield,BBN,144,3.3,2,,9100BLKB
 Sheffield,BCB,146,2.3,1,,9100BRSCGHB
 Sheffield,BDK,144,1.7,2,,9100BALDOCK
@@ -6119,7 +6416,7 @@ Sheffield,BEB,138,2.3,1,,9100BEBNGTN
 Sheffield,BEE,63,3.3,1,,9100BESTON
 Sheffield,BEH,133,2.0,2,,9100BEDWRTH
 Sheffield,BEV,97,1.0,0,Northern,9100BEVERLY
-Sheffield,BHI,97,3.3,2,,9100BHAMINT
+Sheffield,BHM,68,1.7,0,CrossCountry,9100BHAMNWS
 Sheffield,BIA,145,1.3,1,,9100BSAUKLD
 Sheffield,BIN,96,1.7,1,,9100BINGHAM
 Sheffield,BIW,144,2.7,2,,9100BIGLSWD
@@ -6152,11 +6449,14 @@ Sheffield,CRL,117,2.3,1,,9100CHORLEY
 Sheffield,CSL,128,2.0,4,,9100CODSALL
 Sheffield,CTO,87,1.3,1,,9100CRTN
 Sheffield,CTT,137,1.0,1,,9100CSTR
+Sheffield,DAR,82,2.3,1,,9100DLTN
 Sheffield,DHM,122,1.0,0,CrossCountry,9100DRHM
 Sheffield,DRO,10,1.0,0,Northern,9100DRONFLD
 Sheffield,DTW,144,1.7,2,,9100DRTWCHS
 Sheffield,ECC,83,1.3,1,,9100ECCLES
 Sheffield,EDL,32,1.0,0,Northern,9100EDALE
+Sheffield,EDY,90,2.3,2,,9100EDIDBRY
+Sheffield,ELR,17,2.0,0,Northern,9100ELSC
 Sheffield,ELY,142,2.7,2,,9100ELYY
 Sheffield,EVE,144,1.3,2,,9100EVESHAM
 Sheffield,FEA,93,2.3,2,,9100FTHRSTN
@@ -6193,6 +6493,7 @@ Sheffield,HUN,125,2.3,2,,9100HNTNGDN
 Sheffield,HUT,140,1.0,1,,9100HTNCRNS
 Sheffield,HYC,87,2.3,1,,9100HYDEC
 Sheffield,ILK,99,2.3,1,,9100ILKLEY
+Sheffield,INC,123,2.3,1,,9100INCE
 Sheffield,IRL,72,0.7,0,TransPennine Express,9100IRLAM
 Sheffield,KBW,123,1.3,2,,9100KNEBWTH
 Sheffield,KDG,111,2.3,2,,9100KIDSGRV
@@ -6204,9 +6505,11 @@ Sheffield,KKB,101,2.3,1,,9100KRKYCEN
 Sheffield,KKM,144,2.3,1,,9100KIRKHAM
 Sheffield,KNF,102,1.3,1,,9100KNUTSFD
 Sheffield,KNO,79,2.3,1,,9100KNTNGLY
+Sheffield,KNW,143,2.3,2,,9100KENLSTN
 Sheffield,KSL,132,2.3,2,,9100KEARSLY
 Sheffield,KVP,20,1.0,0,Northern,9100KVTNPK
 Sheffield,LAN,132,2.3,1,,9100LANCSTR
+Sheffield,LAW,127,2.3,2,,9100LNDYW
 Sheffield,LBO,52,1.0,0,EMR,9100LOGHBRO
 Sheffield,LCN,75,1.0,0,Northern,9100LINCLNC
 Sheffield,LEI,60,2.0,0,EMR,9100LESTER
@@ -6241,18 +6544,21 @@ Sheffield,PKG,123,3.3,2,,9100PNKRDG
 Sheffield,PRE,109,2.3,1,,9100PRST
 Sheffield,PSC,143,2.3,1,,9100PRESCOT
 Sheffield,PYT,83,1.3,1,,9100POYNTON
+Sheffield,RCC,147,2.0,2,,9100REDCARC
 Sheffield,RCD,118,3.0,3,,9100RCHDALE
 Sheffield,RDC,122,1.7,1,,9100RDIT
+Sheffield,RDF,93,1.3,1,,9100RADNOT
 Sheffield,RGL,83,1.3,2,,9100RUGL
 Sheffield,RHD,135,1.0,1,,9100RIBLHED
 Sheffield,RML,56,1.0,0,Northern,9100ROMILEY
 Sheffield,ROW,120,1.7,3,,9100ROWLEYR
+Sheffield,SAD,94,2.7,1,,9100SNDWDUD
 Sheffield,SBY,96,3.3,1,,9100SELBY
 Sheffield,SCA,112,1.3,2,,9100SCARBRO
-Sheffield,SCU,56,1.0,0,TransPennine Express,9100SCNTHRP
 Sheffield,SDY,144,2.7,2,,9100SNDY
 Sheffield,SEN,109,2.0,3,,9100SHNS
 Sheffield,SET,118,1.0,1,,9100SETTLE
+Sheffield,SFL,140,2.3,2,,9100SFRTHAL
 Sheffield,SGB,100,2.3,2,,9100GALTILL
 Sheffield,SHB,81,1.3,1,,9100SHRBROK
 Sheffield,SHR,145,2.3,1,,9100SHRWBY
@@ -6281,6 +6587,7 @@ Sheffield,TFC,131,3.0,1,,9100TELFRDC
 Sheffield,THC,35,1.0,0,Northern,9100TRNO
 Sheffield,TOD,121,3.0,1,,9100TODMRDN
 Sheffield,URM,67,0.7,0,TransPennine Express,9100URMSTON
+Sheffield,UTT,76,1.3,1,,9100UTOXETR
 Sheffield,WAS,149,1.7,2,,9100WATONAS
 Sheffield,WBR,84,1.7,1,,9100WHALYBG
 Sheffield,WEL,116,2.3,2,,9100WLNGBRO
@@ -6298,11 +6605,13 @@ York,ADL,144,1.3,2,,9100ADNL
 York,AHN,106,1.3,2,,9100ASHONUL
 York,ALP,143,0.7,1,,9100ALTPE
 York,ARL,129,2.3,1,,9100ARLSEY
+York,AWK,38,1.3,1,,9100ADWICK
 York,BAM,114,1.3,1,,9100BAMFORD
 York,BBN,116,1.0,0,Northern,9100BLKB
 York,BDK,123,1.3,1,,9100BALDOCK
 York,BEE,130,2.3,1,,9100BESTON
 York,BEV,90,0.7,0,Northern,9100BEVERLY
+York,BHM,144,1.3,0,CrossCountry,9100BHAMNWS
 York,BIA,71,1.3,1,,9100BSAUKLD
 York,BIL,97,1.7,1,,9100BLNGHM
 York,BIN,96,1.7,1,,9100BINGHAM
@@ -6315,6 +6624,7 @@ York,BLO,101,1.3,1,,9100BLAYDON
 York,BLP,140,1.3,1,,9100BELPER
 York,BMB,149,1.3,1,,9100BMBRBDG
 York,BON,111,3.3,2,,9100BOLTON
+York,BSN,107,1.0,1,,9100BOSTON
 York,BTD,88,1.3,1,,9100BLTNODR
 York,BTF,112,1.3,1,,9100BOTESFD
 York,BTL,57,4.3,1,,9100BATLEY
@@ -6327,10 +6637,13 @@ York,CHU,136,2.0,2,,9100CHDH
 York,CLN,86,2.7,2,,9100CHPLTWN
 York,CNS,48,1.7,1,,9100CONBRGH
 York,CRL,128,3.3,2,,9100CHORLEY
+York,DAR,29,4.7,0,LNER,9100DLTN
 York,DHM,47,3.7,0,CrossCountry,9100DRHM
 York,DRO,95,2.0,2,,9100DRONFLD
 York,ECC,117,1.5,2,,9100ECCLES
 York,EDL,136,1.8,1,,9100EDALE
+York,EDY,110,1.7,2,,9100EDIDBRY
+York,ELR,87,3.3,2,,9100ELSC
 York,ELY,135,3.0,1,,9100ELYY
 York,FEA,76,2.0,2,,9100FTHRSTN
 York,FIL,63,1.3,1,,9100FILEY
@@ -6364,6 +6677,7 @@ York,HUT,100,0.7,0,Northern,9100HTNCRNS
 York,HWH,131,2.3,1,,9100HLTWHST
 York,HYC,149,2.3,2,,9100HYDEC
 York,ILK,72,2.3,1,,9100ILKLEY
+York,INC,144,2.3,1,,9100INCE
 York,IRL,140,2.3,1,,9100IRLAM
 York,KBW,135,2.0,1,,9100KNEBWTH
 York,KEI,62,3.3,1,,9100KEIGHLY
@@ -6379,6 +6693,7 @@ York,LET,120,1.3,1,,9100LTCE
 York,LEY,150,3.3,2,,9100LEYLAND
 York,LIV,117,1.0,0,TransPennine Express,9100LVRPLSH
 York,LOT,120,2.3,2,,9100LOSTCKP
+York,LST,149,1.7,2,,9100LIVST
 York,LVM,122,2.8,2,,9100LVHM
 York,MAC,134,2.0,2,,9100MACLSFD
 York,MAN,95,2.0,0,TransPennine Express,9100MNCRPIC
@@ -6387,6 +6702,7 @@ York,MEX,52,1.7,1,,9100MEXBRGH
 York,MLY,57,4.3,1,,9100MRLY
 York,MPL,150,3.0,1,,9100MARPLE
 York,MPT,100,2.3,1,,9100MRPTHRP
+York,MSK,91,2.3,1,,9100MRSK
 York,MSN,67,1.0,0,TransPennine Express,9100MRSN
 York,NLW,95,1.0,0,TransPennine Express,9100NWTNLW
 York,NOR,30,1.0,0,TransPennine Express,9100NORMNTN
@@ -6394,13 +6710,14 @@ York,NOT,114,2.3,1,,9100NTNG
 York,OKM,144,1.7,1,,9100OAKHAM
 York,PFM,68,2.0,1,,9100PTFTMHL
 York,PRE,134,1.0,0,Northern,9100PRST
+York,RCC,70,1.0,0,TransPennine Express,9100REDCARC
 York,RCD,106,3.8,1,,9100RCHDALE
+York,RDF,102,1.7,1,,9100RADNOT
 York,RHD,121,1.0,1,,9100RIBLHED
 York,RML,141,2.5,2,,9100ROMILEY
 York,RYS,131,1.7,1,,9100ROYSTON
 York,SBY,30,1.0,0,Northern,9100SELBY
 York,SCA,49,1.0,0,TransPennine Express,9100SCARBRO
-York,SCU,72,1.3,1,,9100SCNTHRP
 York,SDY,120,3.0,1,,9100SNDY
 York,SET,105,1.0,1,,9100SETTLE
 York,SHB,123,1.7,2,,9100SHRBROK
@@ -6414,6 +6731,7 @@ York,SNN,103,2.3,1,,9100SWNT
 York,SOJ,132,1.0,1,,9100SOHAM
 York,SOW,55,1.0,0,TransPennine Express,9100SWRBBDG
 York,SPT,117,3.3,1,,9100STKP
+York,STK,73,1.7,1,,9100STOCTON
 York,SUN,108,3.7,1,,9100SNDRLND
 York,SVG,94,1.0,0,LNER,9100STEVNGE
 York,SXY,75,1.7,1,,9100SAXILBY
@@ -6423,6 +6741,7 @@ York,THC,83,1.3,1,,9100TRNO
 York,TOD,71,1.0,0,TransPennine Express,9100TODMRDN
 York,URM,133,2.3,1,,9100URMSTON
 York,WAS,128,1.7,1,,9100WATONAS
+York,WFL,133,1.0,1,,9100WAINFLT
 York,WGC,143,2.0,1,,9100WLWYNGC
 York,WHE,148,1.7,1,,9100WHALLEY
 York,WHG,135,2.8,2,,9100WSTHOTN
