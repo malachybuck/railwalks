@@ -17,8 +17,9 @@ OUT_FILE = Path("data/sources/swc.csv")
 HEADINGS = ["Region", "Star", "#", "Walk", "Km", "Effort", "Ht. gain", "Description", "London"]
 
 
-def main():
-    soup = BeautifulSoup(LIST_FILE.read_text(encoding="utf-8"), "html.parser")
+def read_rows(html):
+    """The walks in one of the club's list pages."""
+    soup = BeautifulSoup(html, "html.parser")
     headings = [th.get_text(" ", strip=True) for th in soup.find_all("th")][:9]
     if headings != HEADINGS:
         sys.exit(f"The list page layout has changed. Headings are now {headings}")
@@ -42,6 +43,11 @@ def main():
             "hub_labels": text[8],
         })
 
+    return rows
+
+
+def main():
+    rows = read_rows(LIST_FILE.read_text(encoding="utf-8"))
     if len(rows) < 400:
         sys.exit(f"Only {len(rows)} walks found, so something is wrong. Not saving.")
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
