@@ -31,6 +31,8 @@ CITIES = ["Birmingham New Street", "Bristol Temple Meads", "Cardiff Central", "E
 DAYS = ["sat", "sun", "wd"]    # Saturday (the main one), Sunday, weekday
 FEW_TRAINS = 16    # calls in a day, both directions together, below which we warn people
 LONDON_LIMIT, CITY_LIMIT = 120, 90    # longest journey, in minutes, for a terminal the source doesn't list
+AREAS = {"Edinburgh": "Scotland", "Denbighshire": "Wales", "Cardiff": "Wales", "Glamorgan": "Wales",
+         "East Yorkshire": "East Riding"}
 ABROAD = {"Algarve", "Northern France"}
 HERITAGE = re.compile(r"(Railway|Tramway)\)$|^Corfe Castle$")   # not on the national network
 # Slow Ways places whose station has a different name.
@@ -230,9 +232,9 @@ def number(text):
         return None
 
 
-def load_swc():
-    """Saturday Walkers Club."""
-    df = pd.read_csv(DATA / "sources/swc.csv", dtype=str, keep_default_na=False)
+def load_swc(file="swc.csv"):
+    """Saturday Walkers Club: day walks, or short and city walks."""
+    df = pd.read_csv(DATA / "sources" / file, dtype=str, keep_default_na=False)
     walks = []
     for r in df.to_dict("records"):
         km, ascent, effort = number(r["distance_km"]), number(r["ascent_m"]), number(r["effort"])
@@ -251,6 +253,12 @@ def load_swc():
             "landscape": list(dict.fromkeys(LANDSCAPE[t.lower()] for t in tags if t.lower() in LANDSCAPE)),
             "hub_codes": [c for c in r["hub_codes"].split() if c in HUBS],
         })
+        if "start_code" in r:
+            # Stations already found from the walk's position. The list often leaves out
+            # terminals for these, so work them out when it does.
+            walks[-1]["stations"] = (r["start_code"], r["end_code"])
+            walks[-1]["region"] = AREAS.get(r["region"], r["region"])
+            walks[-1]["hub_codes"] = walks[-1]["hub_codes"] or None
     return [w for w in walks if w["region"] not in ABROAD]
 
 
@@ -267,6 +275,16 @@ def load_slowways():
              "source": "Slow Ways", "region": None, "distance_km": r["distance_km"], "ascent_m": None,
              "source_difficulty": None, "protected_area": None, "landscape": [], "hub_codes": None,
              "ends": (tidy(r["start"]), tidy(r["end"]))} for r in df.to_dict("records")]
+
+
+def main_station(s, stations):
+    """The mainline station, where the Underground one next to it was matched."""
+    plain = lambda x: norm(x["base_name"]).removeprefix("london ")
+    if s["kind"] != "rail":
+        for r in stations.rows:
+            if r["kind"] == "rail" and plain(r) == plain(s) and km_apart(r, s) < 0.5:
+                return r
+    return s
 
 
 def settle_places(walk, stations):
@@ -351,7 +369,7 @@ def main():
     trains = calls["sat"]
     stations = Stations(pd.read_csv(DATA / "stations.csv"), trains)
     areas = dict(pd.read_csv(DATA / "areas.csv", keep_default_na=False).values) if (DATA / "areas.csv").exists() else {}
-    swc, slow = load_swc(), load_slowways()
+    swc, short, slow = load_swc(), load_swc("swc_short.csv"), load_slowways()
     centres = region_centres(swc, stations)
     today = date.today().isoformat()
 
@@ -363,11 +381,17 @@ def main():
     overrides = {r["id"]: r for r in over.to_dict("records")}
 
     out, review = [], []
-    for w in swc + slow:
+    for w in swc + short + slow:
         fix = overrides.get(w["id"])
         if fix:
             start, end = stations.by_code[fix["start_code"]], stations.by_code[fix["end_code"]]
             kind, why = ("circular" if start is end else "linear"), None
+        elif "stations" in w:
+            kind = start = end = None
+            why = "no station near the start and finish"
+            if all(w["stations"]):
+                start, end = (main_station(stations.by_code[c], stations) for c in w["stations"])
+                kind, why = ("circular" if start is end else "linear"), None
         elif w["source"] == "Slow Ways":
             start, end, why = settle_places(w, stations)
             kind = "linear"

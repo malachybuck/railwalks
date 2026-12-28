@@ -3249,7 +3249,7 @@ code,name,naptan_name,kind,locality,lat,lon,base_name,all_codes,shared_name
 9400ZZBPNBN,Norbreck North (Blackpool Tramway),Norbreck North (Blackpool Tramway),tram,Norbreck,53.86036,-3.04919,Norbreck North,9400ZZBPNBN,False
 9400ZZBPNPR,North Pier (Blackpool Tramway),North Pier (Blackpool Tramway),tram,Blackpool Town Centre,53.81868,-3.05591,North Pier,9400ZZBPNPR,False
 9400ZZBPNRS,North Station (Blackpool Tramway),North Station (Blackpool Tramway),tram,Blackpool,53.82104,-3.05006,North Station,9400ZZBPNRS,False
-9400ZZNONOT,Nottingham,Nottingham Station Tram Stop,tram,Nottingham,52.94685,-1.14566,Nottingham,9400ZZNONOT,False
+9400ZZNONOT,Nottingham Station,Nottingham Station Tram Stop,tram,Nottingham,52.94685,-1.14566,Nottingham Station,9400ZZNONOT,False
 9400ZZTWWJO,Ocean Terminal (Edinburgh Trams),Ocean Terminal (Edinburgh Trams),tram,North Leith,55.9802,-3.17767,Ocean Terminal,9400ZZTWWJO,False
 9400ZZNOOMS,Old Market Square,Old Market Square Tram Stop,tram,Nottingham,52.95304,-1.15073,Old Market Square,9400ZZNOOMS,False
 9400ZZCRPHI,Phipps Bridge,Phipps Bridge Tram Stop,tram,Morden,51.40338,-0.18231,Phipps Bridge,9400ZZCRPHI,False
@@ -3322,7 +3322,7 @@ code,name,naptan_name,kind,locality,lat,lon,base_name,all_codes,shared_name
 9400ZZLUBKG,Barking,Barking Underground Station,underground,Barking,51.53932,0.08105,Barking,9400ZZLUBKG,False
 9400ZZLUBKE,Barkingside,Barkingside Underground Station,underground,Barkingside,51.58569,0.08858,Barkingside,9400ZZLUBKE,False
 9400ZZLUBSC,Barons Court,Barons Court Underground Station,underground,Barons Court,51.49031,-0.21343,Barons Court,9400ZZLUBSC,False
-9400ZZBPSUST,Battersea Power,Battersea Power Station Underground Station,underground,Nine Elms,51.47993,-0.14214,Battersea Power,9400ZZBPSUST,False
+9400ZZBPSUST,Battersea Power Station,Battersea Power Station Underground Station,underground,Nine Elms,51.47993,-0.14214,Battersea Power Station,9400ZZBPSUST,False
 9400ZZLUBWT,Bayswater,Bayswater Underground Station,underground,Bayswater,51.51228,-0.18794,Bayswater,9400ZZLUBWT,False
 9400ZZLUBEC,Becontree,Becontree Underground Station,underground,Dagenham,51.54033,0.12702,Becontree,9400ZZLUBEC,False
 9400ZZLUBZP,Belsize Park,Belsize Park Underground Station,underground,Belsize Park,51.55031,-0.16465,Belsize Park,9400ZZLUBZP,False

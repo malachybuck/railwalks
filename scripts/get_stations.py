@@ -48,7 +48,8 @@ def download(force=False):
 
 def clean_name(name):
     for suffix in NAME_SUFFIXES:
-        name = re.sub(suffix, "", name)
+        if re.search(suffix, name):       # only once, or Battersea Power Station loses its "Station"
+            return re.sub(suffix, "", name).strip()
     return name.strip()
 
 
