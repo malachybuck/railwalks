@@ -4,7 +4,6 @@ swc-260,Aldermaston to Woolhampton via Frilsham,Berkshire,no station called Wool
 swc-117,Aldermaston to Woolhampton via Stanford Dingley,Berkshire,no station called Woolhampton,https://www.walkingclub.org.uk/walk/aldermaston-to-woolhampton-via-stanford-dingley/
 swc-444,Burghclere Circular,Berkshire,no station called Burghclere,https://www.walkingclub.org.uk/walk/burghclere-circular/
 swc-34,Newbury Racecourse to Woolhampton,Berkshire,no station called Woolhampton,https://www.walkingclub.org.uk/walk/newbury-racecourse-to-woolhampton/
-swc-cw1-18,Sunningdale to Windsor,Berkshire,could be Sunningdale to Windsor & Eton Central / Sunningdale to Windsor & Eton Riverside,https://www.walkingclub.org.uk/walk/sunningdale-to-windsor/
 swc-86,Black Mountain from Glyntawe,Brecon Beacons,no station named in the title,https://www.walkingclub.org.uk/walk/black-mountain-from-glyntawe/
 swc-339,Black Mountains Ridge,Brecon Beacons,no station named in the title,https://www.walkingclub.org.uk/walk/black-mountains-ridge/
 swc-372,Blorenge from Abergavenny,Brecon Beacons,no station named in the title,https://www.walkingclub.org.uk/walk/blorenge/
@@ -37,7 +36,6 @@ swc-451,Axminster to Lyme Regis via the Pinetum,Dorset,no station called Lyme Re
 swc-74,Bournemouth to Barton-on-Sea,Dorset,no station called Barton-on-Sea,https://www.walkingclub.org.uk/walk/bournemouth-to-barton-on-sea/
 swc-328,Chesil Beach Spit,Dorset,no station named in the title,https://www.walkingclub.org.uk/walk/chesil-beach/
 swc-458,Corfe Castle Circular,Dorset,no station called Corfe Castle,https://www.walkingclub.org.uk/walk/corfe-castle-circular/
-swc-275,Dorchester Circular or to Portesham,Dorset,could be Dorchester South / Dorchester West,https://www.walkingclub.org.uk/walk/dorchester-circular-or-to-portesham/
 swc-54,Lulworth Cove Circular,Dorset,no station called Lulworth Cove,https://www.walkingclub.org.uk/walk/lulworth-cove-circular/
 swc-454,Lyme Regis to Axminster via Hawkchurch,Dorset,no station called Lyme Regis,https://www.walkingclub.org.uk/walk/lyme-regis-to-axminster-via-hawkchurch/
 swc-453,Lyme Regis via Golden Cap Circular,Dorset,no station called Lyme Regis,https://www.walkingclub.org.uk/walk/lyme-regis-via-golden-cap-circular/
@@ -54,8 +52,6 @@ swc-129,Berwick to Birling Gap,East Sussex,no station called Birling Gap,https:/
 swc-60,Eastbourne to East Dean,East Sussex,no station called East Dean,https://www.walkingclub.org.uk/walk/eastbourne-to-east-dean/
 swc-23,Forest Row Circular,East Sussex,no station called Forest Row,https://www.walkingclub.org.uk/walk/forest-row-circular/
 swc-cw2-24,Lewes to Saltdean,East Sussex,no station called Saltdean,https://www.walkingclub.org.uk/walk/lewes-to-saltdean/
-swc-395,Newhaven Circular,East Sussex,could be Newhaven Harbour / Newhaven Town,https://www.walkingclub.org.uk/walk/newhaven-circular/
-swc-213,Newhaven to Brighton and Portslade,East Sussex,could be Newhaven Harbour to Brighton / Newhaven Town to Brighton,https://www.walkingclub.org.uk/walk/newhaven-to-brighton-and-portslade/
 swc-424,Polegate to Birling Gap,East Sussex,no station called Birling Gap,https://www.walkingclub.org.uk/walk/polegate-to-birling-gap/
 swc-432,Uckfield to Pease Pottage,East Sussex,no station called Pease Pottage,https://www.walkingclub.org.uk/walk/uckfield-to-pease-pottage/
 swc-166,The Broomway and Foulness Island,Essex,no station named in the title,https://www.walkingclub.org.uk/walk/the-broomway-and-foulness-island/
@@ -72,37 +68,22 @@ swc-271,Port Eynon to Rhossili,Gower,no station called Port Eynon,https://www.wa
 swc-87,Rhossili via Llangennith Circular,Gower,no station called Rhossili,https://www.walkingclub.org.uk/walk/rhossili-via-llangennith-circular/
 swc-88,Rhossili via Worms Head Circular,Gower,no station called Rhossili,https://www.walkingclub.org.uk/walk/rhossili-via-worms-head-circular/
 swc-270,Three Cliffs Bay to Oxwich Bay,Gower,no station called Three Cliffs Bay,https://www.walkingclub.org.uk/walk/three-cliffs-bay-to-oxwich-bay/
-swc-226,Brockenhurst to Lymington,Hampshire,could be Brockenhurst to Lymington Pier / Brockenhurst to Lymington Town,https://www.walkingclub.org.uk/walk/brockenhurst-to-lymington/
 swc-62,Lymington to Barton-on-Sea,Hampshire,no station called Barton-on-Sea,https://www.walkingclub.org.uk/walk/lymington-to-barton-on-sea/
-swc-179,Portsmouth to Havant via Hayling Island,Hampshire,could be Portsmouth & Southsea to Havant / Portsmouth Harbour to Havant,https://www.walkingclub.org.uk/walk/portsmouth-to-havant-via-hayling-island/
 swc-358,Bursledon to Gosport,Hampshire,no station called Gosport,https://www.walkingclub.org.uk/walk/bursledon-to-gosport/
 swc-182,Winchester to West Meon or Hinton Ampner,Hampshire,no station called West Meon or Hinton Ampner,https://www.walkingclub.org.uk/walk/winchester-to-west-meon-or-hinton-ampner/
 swc-183,West Meon to Petersfield,Hampshire,no station called West Meon,https://www.walkingclub.org.uk/walk/west-meon-to-petersfield/
-swc-cw1-7,Garston to St Albans,Hertfordshire,could be Garston (Herts) to St Albans Abbey / Garston (Herts) to St Albans City,https://www.walkingclub.org.uk/walk/garston-to-st-albans/
-swc-55,Harlow Circular,Hertfordshire,could be Harlow Mill / Harlow Town,https://www.walkingclub.org.uk/walk/harlow-circular/
-swc-351,Harpenden to St Albans,Hertfordshire,could be Harpenden to St Albans Abbey / Harpenden to St Albans City,https://www.walkingclub.org.uk/walk/harpenden-to-st-albans/
-swc-69,Welwyn Circular,Hertfordshire,could be Welwyn Garden City / Welwyn North,https://www.walkingclub.org.uk/walk/welwyn-circular/
 swc-405,Chale to Ventnor,Isle of Wight,no station called Chale,https://www.walkingclub.org.uk/walk/chale-to-ventnor/
-swc-71,Lake to Ryde,Isle of Wight,could be Lake (Isle of Wight) to Ryde Esplanade / Lake (Isle of Wight) to Ryde Pier Head / Lake (Isle of Wight) to Ryde St Johns Road,https://www.walkingclub.org.uk/walk/lake-to-ryde/
 swc-410,Ventnor to Godshill via Appuldurcombe House,Isle of Wight,no station called Ventnor,https://www.walkingclub.org.uk/walk/ventnor-to-godshill/
 swc-72,Yarmouth Circular,Isle of Wight,no station called Yarmouth,https://www.walkingclub.org.uk/walk/yarmouth-circular/
-swc-330,Aylesford to Maidstone,Kent,could be Aylesford to Maidstone Barracks / Aylesford to Maidstone East / Aylesford to Maidstone West,https://www.walkingclub.org.uk/walk/aylesford-to-maidstone/
-swc-121,Canterbury Circular via Bekesbourne and Sturry,Kent,could be Canterbury East / Canterbury West,https://www.walkingclub.org.uk/walk/canterbury-circular/
-swc-cw1-28,Chilham to Canterbury,Kent,could be Chilham to Canterbury East / Chilham to Canterbury West,https://www.walkingclub.org.uk/walk/chilham-to-canterbury/
-swc-337,East Malling to Maidstone,Kent,could be East Malling to Maidstone Barracks / East Malling to Maidstone East / East Malling to Maidstone West,https://www.walkingclub.org.uk/walk/east-malling-to-maidstone/
 swc-79,Edenbridge to Westerham,Kent,no station called Westerham,https://www.walkingclub.org.uk/walk/edenbridge-to-westerham/
-swc-13,Folkestone to Dover,Kent,could be Folkestone Central to Dover Priory / Folkestone West to Dover Priory,https://www.walkingclub.org.uk/walk/folkestone-to-dover/
 swc-150,Yalding to Sutton Valence,Kent,no station called Sutton Valence,https://www.walkingclub.org.uk/walk/yalding-to-sutton-vallance/
 swc-cw2-16,Hurst Green to Chiddingstone Causeway,Kent,no station called Chiddingstone Causeway,https://www.walkingclub.org.uk/walk/hurst-green-to-chiddingstone-causeway/
 swc-92,Leigh and Penshurst,Kent,no station named in the title,https://www.walkingclub.org.uk/walk/leigh-and-penshurst/
-swc-93,Sandling to Folkestone or Dover,Kent,could be Sandling to Folkestone Central / Sandling to Folkestone West,https://www.walkingclub.org.uk/walk/sandling-to-folkestone-or-dover/
 swc-154,"Rye, Dungeness and Lydd-on-Sea",Kent,no station named in the title,https://www.walkingclub.org.uk/walk/rye-dungeness-lydd-on-sea/
-swc-51,Sandling to Folkestone via the Sea,Kent,could be Sandling to Folkestone Central / Sandling to Folkestone West,https://www.walkingclub.org.uk/walk/sandling-to-folkestone-via-the-sea/
 swc-20,Sevenoaks to Westerham,Kent,no station called Westerham,https://www.walkingclub.org.uk/walk/sevenoaks-to-westerham/
 swc-113,Tenterden to Rye,Kent,no station called Tenterden,https://www.walkingclub.org.uk/walk/tenterden-to-rye/
 swc-199,Walks from Ambleside,Lake District,no station named in the title,https://www.walkingclub.org.uk/walk/walks-from-ambleside/
 swc-221,Beverley Brook,London,no station named in the title,https://www.walkingclub.org.uk/walk/beverley-brook/
-swc-352,Chessington to Cheam,London,could be Chessington North to Cheam / Chessington South to Cheam,https://www.walkingclub.org.uk/walk/chessington-to-cheam/
 swc-122,Central London Circular,London,no station called Central London,https://www.walkingclub.org.uk/walk/central-london-circular/
 swc-376,River Crane,London,no station named in the title,https://www.walkingclub.org.uk/walk/river-crane/
 swc-374,The London Stations,London,no station named in the title,https://www.walkingclub.org.uk/walk/london-stations/
