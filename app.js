@@ -5,6 +5,7 @@ const form = $("filters"), list = $("walks"), sortBox = $("sort");
 const FIELDS = ["from", "day", "journey", "ticket", "length", "route", "difficulty", "area", "source", "q"];
 const NO_HUB = "none";
 const PAGE = 100, FEW_TRAINS = 16;
+const DAY_NAMES = { "": "Saturday", sun: "Sunday", wd: "weekday" };
 let limit = PAGE;
 let walks = [], shown = [], map = null, layer = null;
 
@@ -25,14 +26,14 @@ function state() {
 function journeys(w, f) {
   const from = f.from === NO_HUB ? "" : f.from;
   return w.hubs.filter((h) => !from || h.hub === from)
-    .map((h) => (f.day === "sun" ? { ...h, journey_mins: null, ...h.sunday } : h))
+    .map((h) => (f.day ? { ...h, journey_mins: null, ...h[f.day] } : h))
     .filter((h) => h.journey_mins)
     .sort((a, b) => a.journey_mins - b.journey_mins);
 }
 
 function matches(w, f) {
   if (f.from === NO_HUB ? w.hubs.length : f.from && !w.hubs.some((h) => h.hub === f.from)) return false;
-  if (f.day === "sun" && !w.runs_sunday) return false;
+  if (!w.runs.includes(f.day || "sat")) return false;
   if (f.journey && !(journeys(w, f)[0]?.journey_mins <= +f.journey)) return false;
   if (f.ticket && !w.hubs.some((h) => h.ticket_to && (!f.from || h.hub === f.from))) return false;
   if (f.length) {
@@ -81,11 +82,11 @@ function duration(mins) {
 function tripText(w, day) {
   const t = w.trip;
   if (!t) return !w.hubs.length ? "" : `From ${andList(w.hubs.map((h) => shortHub(h.hub)))}`
-    + (day === "sun" ? ". No usual Sunday morning train, so check first." : "");
+    + (w.start_code.startsWith("9100") ? `. No usual ${DAY_NAMES[day]} morning train, so check first.` : "");
   const often = Math.round(t.trains_per_hour);
   const rate = t.trains_per_hour < 0.75 ? "less than hourly" : often === 1 ? "hourly" : `${often} trains an hour`;
   const how = t.changes ? `${t.changes} ${t.changes === 1 ? "change" : "changes"}` : "direct";
-  const others = w.hubs.filter((h) => h.hub !== t.hub && (day !== "sun" || h.sunday)).map((h) => shortHub(h.hub));
+  const others = w.hubs.filter((h) => h.hub !== t.hub && (day ? h[day] : h.journey_mins)).map((h) => shortHub(h.hub));
   return `<strong>${duration(t.journey_mins)} from ${shortHub(t.hub)}</strong>, ${how}, ${rate}`
     + (others.length ? `<br>Also from ${andList(others)}` : "");
 }
@@ -96,12 +97,12 @@ function row(w) {
     ? `Train to and from ${esc(w.start_station)}`
     : `Train to ${esc(w.start_station)}, home from ${esc(w.end_station)}`;
   const trip = tripText(w, day);
-  const few = w.few_trains.map((s) => [s.station, day === "sun" ? s.sunday : s.trains]).filter(([, n]) => n < FEW_TRAINS);
+  const few = w.few_trains.map((s) => [s.station, s[day || "sat"]]).filter(([, n]) => n < FEW_TRAINS);
   const ticket = w.route_type === "linear" && w.trip?.ticket_to;
   return `<li class="walk" data-id="${w.id}">
     <div><h2><a href="${esc(w.url)}">${esc(w.title)}</a></h2><p>${trains}</p>
       ${trip && `<p>${trip}</p>`}${ticket ? `<p class="ticket">One day return to ${esc(ticket)} should cover both</p>` : ""}
-      ${few.map(([station, n]) => `<p class="few">Only about ${n} trains call at ${esc(station)} on a ${day === "sun" ? "Sunday" : "Saturday"}, counting both directions. Plan around them.</p>`).join("")}</div>
+      ${few.map(([station, n]) => `<p class="few">Only about ${n} trains call at ${esc(station)} on a ${DAY_NAMES[day]}, counting both directions. Plan around them.</p>`).join("")}</div>
     <div class="path">${pathSvg(w)}<b>${w.distance_km} km</b></div>
     <div class="facts"><strong>${w.difficulty}${w.ascent_m === null ? "" : `, about ${Math.round(w.ascent_m / 10) * 10} m climb`}</strong>
       <span>${hours(w.est_hours)} walking</span><span>${esc(w.region || "")}</span>

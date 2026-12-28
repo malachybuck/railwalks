@@ -28,6 +28,7 @@ HUBS = {
 CITIES = ["Birmingham New Street", "Bristol Temple Meads", "Cardiff Central", "Edinburgh Waverley",
           "Exeter St Davids", "Glasgow Central", "Glasgow Queen Street", "Leeds", "Liverpool Lime Street",
           "Manchester Piccadilly", "Newcastle", "Nottingham", "Sheffield", "York"]
+DAYS = ["sat", "sun", "wd"]    # Saturday (the main one), Sunday, weekday
 FEW_TRAINS = 16    # calls in a day, both directions together, below which we warn people
 LONDON_LIMIT, CITY_LIMIT = 120, 90    # longest journey, in minutes, for a terminal the source doesn't list
 ABROAD = {"Algarve", "Northern France"}
@@ -305,14 +306,15 @@ def load_times():
 
 def hub_entries(walk, start, end, times, tickets, stations):
     def entry(hub):
-        t, sun = (times.get((day, hub, start["code"]), {}) for day in ("sat", "sun"))
+        t, *others = (times.get((day, hub, start["code"]), {}) for day in DAYS)
+        others = {day: {"journey_mins": o["mins"], "changes": o["changes"], "trains_per_hour": o["per_hour"]} if o else None
+                  for day, o in zip(DAYS[1:], others)}
         # Inside London people tap in and out, so a day return isn't relevant.
         to = "" if walk["region"] == "London" else (
             start["code"] if start is end else tickets.get((hub, start["code"], end["code"]), ""))
         return {"hub": hub, "journey_mins": t.get("mins"), "changes": t.get("changes"),
                 "trains_per_hour": t.get("per_hour"), "operator": t.get("operator") or None,
-                "sunday": {"journey_mins": sun["mins"], "changes": sun["changes"],
-                           "trains_per_hour": sun["per_hour"]} if sun else None,
+                **others,
                 "ticket_to": stations.by_code[to]["name"] if to else None}
 
     def pick(hubs, limit):
@@ -339,10 +341,11 @@ def hub_entries(walk, start, end, times, tickets, stations):
 def main():
     times, tickets = load_times()
     service = DATA / "service.csv"
-    trains, sundays = {}, {}
+    calls = {day: {} for day in DAYS}      # trains a day at each station
     if service.exists():
         rows = pd.read_csv(service)
-        trains, sundays = (dict(zip(rows["code"], rows[day].tolist())) for day in ("trains", "sunday"))
+        calls = {day: dict(zip(rows["code"], rows[day].tolist())) for day in DAYS}
+    trains = calls["sat"]
     stations = Stations(pd.read_csv(DATA / "stations.csv"), trains)
     areas = dict(pd.read_csv(DATA / "areas.csv", keep_default_na=False).values) if (DATA / "areas.csv").exists() else {}
     swc, slow = load_swc(), load_slowways()
@@ -367,8 +370,10 @@ def main():
             kind = "linear"
         else:
             kind, start, end, why = settle(w, centres.get(w["region"]), stations)
-        if not why and 0 in (trains.get(start["code"]), trains.get(end["code"])):
-            why = "no Saturday trains at one of the stations"
+        if not why:
+            runs = [day for day in DAYS if 0 not in (calls[day].get(start["code"]), calls[day].get(end["code"]))]
+            if not runs:
+                why = "no trains at one of the stations"
         if why:
             review.append({"id": w["id"], "title": w["title"], "region": w["region"],
                            "reason": why, "url": w["url"]})
@@ -385,10 +390,10 @@ def main():
             "end_lat": end["lat"], "end_lon": end["lon"],
             "region": w["region"], "protected_area": w["protected_area"],
             "hubs": hubs,
-            "few_trains": [{"station": s["name"], "trains": trains[s["code"]], "sunday": sundays[s["code"]]}
+            "runs": runs,
+            "few_trains": [{"station": s["name"], **{day: calls[day][s["code"]] for day in DAYS}}
                            for s in ([start] if start is end else [start, end])
-                           if min(trains.get(s["code"], 999), sundays.get(s["code"], 999)) < FEW_TRAINS],
-            "runs_sunday": 0 not in (sundays.get(start["code"]), sundays.get(end["code"])),
+                           if min(calls[day].get(s["code"], 999) for day in DAYS) < FEW_TRAINS],
             "one_ticket": None if w["region"] == "London" or not hubs else any(h["ticket_to"] for h in hubs),
             "route_type": kind, "distance_km": w["distance_km"], "ascent_m": w["ascent_m"],
             "est_hours": round((w["distance_km"] / 5 + (w["ascent_m"] or w["distance_km"] * TYPICAL_CLIMB) / 600) * 2) / 2,

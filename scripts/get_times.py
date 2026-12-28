@@ -3,13 +3,13 @@ Step 3: journey times from the London terminals and other big cities, worked out
 
 Uses the national rail timetable published by Transitous (converted by Planar
 Network). For each terminal and each station in data/walks.json it finds the
-typical trip on a Saturday and a Sunday morning, and which single day return would cover a
+typical trip on a Saturday, Sunday and weekday morning, and which single day return would cover a
 station-to-station walk.
 
 Saves:
   data/times.csv    day, terminal, station, minutes, trains an hour, changes, operator
   data/tickets.csv  terminal, start, finish, station the return ticket should be to
-  data/service.csv  how many trains call at each station on a Saturday and a Sunday
+  data/service.csv  how many trains call at each station on a Saturday, a Sunday and a weekday
 
 Run:  python scripts/get_times.py --service    (just service.csv, needed to match stations)
       python scripts/get_times.py
@@ -37,10 +37,11 @@ AGENT = "Railwalks/0.1 (non-commercial; +https://github.com/malachybuck/railwalk
 ZIP = Path("cache/gb_rail.zip")
 DATA = Path("data")
 
-# Morning departures to look at, in minutes. Sunday trains start later.
-LEAVE = {"sat": (8 * 60, 11 * 60), "sun": (9 * 60, 12 * 60)}
+# Morning departures to look at, in minutes. Sunday trains start later, and on
+# weekdays off-peak day returns aren't usually valid until about 9:30.
+LEAVE = {"sat": (8 * 60, 11 * 60), "sun": (9 * 60, 12 * 60), "wd": (9 * 60 + 30, 12 * 60 + 30)}
 LATEST = 18 * 60
-MAX_DAYS = 10             # Saturdays, and Sundays, to look at
+MAX_DAYS = 10             # Saturdays, Sundays and weekdays to look at (of each)
 CHANGE, CHANGE_LONDON = 5, 10   # minutes allowed to change trains
 MAX_MINS = 240
 KEEP_MINS = 240           # longest journey worth saving
@@ -77,14 +78,16 @@ def download():
     return zipfile.ZipFile(ZIP)
 
 
-def days_to_check(z, weekday):
-    """The Saturdays (5) or Sundays (6) the timetable covers, skipping Christmas and New Year."""
+def days_to_check(z, kind):
+    """The Saturdays, Sundays or weekdays the timetable covers, skipping Christmas and
+    New Year. For weekdays, a different one each week: Monday, then Tuesday, and so on."""
     info = next(table(z, "feed_info"))
     parse = lambda s: datetime.strptime(s, "%Y%m%d").date()
     day, last = max(parse(info["feed_start_date"]), date.today()), parse(info["feed_end_date"])
     days = []
     while day <= last:
-        if day.weekday() == weekday and not (day.month == 12 and day.day > 20) and not (day.month == 1 and day.day < 5):
+        wanted = {"sat": 5, "sun": 6, "wd": day.isocalendar().week % 5}[kind]
+        if day.weekday() == wanted and not (day.month == 12 and day.day > 20) and not (day.month == 1 and day.day < 5):
             days.append(day)
         day += timedelta(1)
     return days[:MAX_DAYS]
@@ -220,13 +223,14 @@ def match_codes(codes, station, crs, place):
 def main():
     walks = json.loads((DATA / "walks.json").read_text(encoding="utf-8"))
     z = download()
-    sat, sun = days_to_check(z, 5), days_to_check(z, 6)
-    if min(len(sat), len(sun)) < 3:
-        sys.exit("The timetable covers too few weekends. Not saving.")
-    print("Saturdays:", ", ".join(map(str, sat)))
-    print("Sundays:", ", ".join(map(str, sun)))
-    days = sat + sun
-    groups = {"sat": range(len(sat)), "sun": range(len(sat), len(days))}
+    days, groups = [], {}
+    for kind in LEAVE:
+        found = days_to_check(z, kind)
+        if len(found) < 3:
+            sys.exit(f"The timetable covers too few days ({kind}). Not saving.")
+        print(f"Days ({kind}):", ", ".join(map(str, found)))
+        groups[kind] = range(len(days), len(days) + len(found))
+        days += found
 
     crs, place = {}, {}
     for r in table(z, "stops"):
@@ -263,9 +267,9 @@ def main():
             for x in {x[3] for x in c}:
                 for day, group in groups.items():
                     count[day][x] += sum(d in group for d in trip_days[t])
-        rows = [(c, round(count["sat"][k] / len(sat)), round(count["sun"][k] / len(sun)))
+        rows = [(c, *(round(count[day][k] / len(group)) for day, group in groups.items()))
                 for c, k in sorted(to_crs.items())]
-        pd.DataFrame(rows, columns=["code", "trains", "sunday"]).to_csv(DATA / "service.csv", index=False)
+        pd.DataFrame(rows, columns=["code", *groups]).to_csv(DATA / "service.csv", index=False)
         print(f"Saved {len(rows)} stations to data/service.csv")
         return
 
@@ -274,7 +278,7 @@ def main():
         c.sort()
         links = {tuple(sorted((x[3], y[3]))) for x, y in zip(c, c[1:]) if x[3] != y[3]}
         every |= links
-        if trip_days[t][0] < len(sat):
+        if trip_days[t][0] in groups["sat"]:
             pairs |= links
     print(f"{len(calls)} trains, {len(pairs)} links")
 
