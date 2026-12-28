@@ -1,0 +1,17 @@
+name: Check unclear
+on:
+  push:
+    branches: [stations-check]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - run: python -u scripts/check_unclear.py
