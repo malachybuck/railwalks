@@ -42,7 +42,7 @@ LATEST = 17 * 60
 MAX_DAYS = 10             # Saturdays to look at
 CHANGE, CHANGE_LONDON = 5, 10   # minutes allowed to change trains
 MAX_MINS = 240
-KEEP_MINS = 150           # longest journey worth saving
+KEEP_MINS = 240           # longest journey worth saving
 SPARE_KM = 4.8            # tickets are valid up to 3 miles over the shortest route
 HUB_CRS = {
     "London Charing Cross": "CHX", "London Cannon Street": "CST", "London Euston": "EUS",

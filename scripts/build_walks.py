@@ -314,11 +314,11 @@ def hub_entries(walk, start, end, times, tickets, stations):
                 "ticket_to": stations.by_code[to]["name"] if to else None}
 
     def pick(hubs, limit):
-        """The quickest of these, plus any others with a direct train nearly as quick."""
+        """The quickest of these, plus up to four others that are nearly as good."""
         near = sorted((e for e in map(entry, hubs) if e["journey_mins"] and e["journey_mins"] <= limit),
                       key=lambda e: e["journey_mins"])
-        return [e for i, e in enumerate(near)
-                if i == 0 or (e["changes"] == 0 and e["journey_mins"] <= near[0]["journey_mins"] + 25)]
+        return [e for i, e in enumerate(near) if i == 0
+                or e["journey_mins"] <= near[0]["journey_mins"] + (25 if e["changes"] == 0 else 15 if e["changes"] == 1 else 0)][:5]
 
     if walk["hub_codes"] is None:
         entries = pick(HUBS.values(), LONDON_LIMIT)

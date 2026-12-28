@@ -37,27 +37,28 @@
           <option value="16-20">16 to 20 km</option>
           <option value="20-999">Over 20 km</option>
         </select></label>
-      <label>Route
+      <label class="extra">Route
         <select name="route">
           <option value="">Any</option>
           <option value="linear">Station to station</option>
           <option value="circular">Back to the same station</option>
         </select></label>
-      <label>Difficulty
+      <label class="extra">Difficulty
         <select name="difficulty">
           <option value="">Any</option><option>Easy</option><option>Moderate</option><option>Challenging</option>
         </select></label>
-      <label>Area
+      <label class="extra">Area
         <select name="area" id="area"><option value="">Any</option></select></label>
-      <label>Ticket
+      <label class="extra">Ticket
         <select name="ticket">
           <option value="">Any</option>
           <option value="one">One day return covers it</option>
         </select></label>
-      <label>Published by
+      <label class="extra">Published by
         <select name="source" id="source"><option value="">Any</option></select></label>
       <label class="search">Station or walk
         <input type="search" name="q" placeholder="Lewes, coast, Chilterns" autocomplete="off"></label>
+      <button type="button" id="more-filters" aria-expanded="false">More filters</button>
     </div>
   </form>
 </header>

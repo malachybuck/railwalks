@@ -57,6 +57,7 @@ jobs:
       # One page only. It is used here and then thrown away, never published.
       - run: python -u scripts/fetch_swc.py --list-only --refresh-list
       - run: python scripts/extract_swc.py
+      - run: python -u scripts/extract_slowways.py
       - run: python scripts/build_walks.py
       - name: Save the walks
         run: |
@@ -81,6 +82,10 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt numba
+      - run: python -u scripts/get_areas.py
+      # Train numbers settle which station a town's walks use, so they come first.
+      - run: python -u scripts/get_times.py --service
+      - run: python scripts/build_walks.py
       - run: python -u scripts/get_times.py
       - run: python scripts/build_walks.py
       - name: Save the train times

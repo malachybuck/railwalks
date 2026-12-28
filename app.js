@@ -233,6 +233,14 @@ async function start() {
   form.addEventListener("input", update);
   form.addEventListener("submit", (e) => { e.preventDefault(); list.focus(); });
   sortBox.addEventListener("change", update);
+  const box = form.querySelector(".filters"), toggle = $("more-filters");
+  const openFilters = (open) => {
+    box.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+    toggle.textContent = open ? "Fewer filters" : "More filters";
+  };
+  toggle.addEventListener("click", () => openFilters(!box.classList.contains("open")));
+  openFilters(["route", "difficulty", "area", "ticket", "source"].some((k) => params.get(k)));
   $("more").addEventListener("click", showMore);
   $("clear").addEventListener("click", () => { form.reset(); update(); $("hub").focus(); });
   $("map-toggle").addEventListener("click", () => { showMap($("map-panel").hidden); update(); });
