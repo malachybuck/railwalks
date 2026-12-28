@@ -25,8 +25,14 @@ HUBS = {
     "PAD": "London Paddington", "STP": "London St Pancras", "VIC": "London Victoria",
     "WAT": "London Waterloo", "BFR": "London Blackfriars",
 }   # CLJ, ECR and SRA (Clapham Junction, East Croydon, Stratford) are calling points, not terminals
+CITIES = ["Birmingham New Street", "Bristol Temple Meads", "Cardiff Central", "Edinburgh Waverley",
+          "Exeter St Davids", "Glasgow Central", "Glasgow Queen Street", "Leeds", "Liverpool Lime Street",
+          "Manchester Piccadilly", "Newcastle", "Nottingham", "Sheffield", "York"]
+LONDON_LIMIT, CITY_LIMIT = 120, 90    # longest journey, in minutes, for a terminal the source doesn't list
 ABROAD = {"Algarve", "Northern France"}
 HERITAGE = re.compile(r"(Railway|Tramway)\)$|^Corfe Castle$")   # not on the national network
+# Slow Ways places whose station has a different name.
+PLACES = {}
 UPLAND = {"Peak District", "Brecon Beacons", "Yorkshire Dales", "Lake District", "Cumbria", "Snowdonia",
           "Exmoor", "Dartmoor", "Dorset", "Isle of Wight", "Gower"}
 TYPICAL_CLIMB = 16    # metres per km, used for walking time when the climb isn't known
@@ -73,7 +79,8 @@ def parse_title(title):
 
 
 class Stations:
-    def __init__(self, df):
+    def __init__(self, df, trains=None):
+        self.trains = trains or {}
         self.rows = [r for r in df.to_dict("records") if r["kind"] in KINDS and not HERITAGE.search(r["name"])]
         self.by_code = {c: r for r in self.rows for c in r["all_codes"].split()}
         for r in self.rows:
@@ -163,7 +170,8 @@ def number(text):
         return None
 
 
-def load_walks():
+def load_swc():
+    """Saturday Walkers Club."""
     df = pd.read_csv(DATA / "sources/swc.csv", dtype=str, keep_default_na=False)
     walks = []
     for r in df.to_dict("records"):
@@ -172,11 +180,61 @@ def load_walks():
         # 970 m for Amberley to Pulborough, where the walk's own page says 514 m.
         # So drop any figure too steep to believe for the area.
         limit = 60 if r["region"] in UPLAND else 33
-        walks.append({**r, "id": "swc-" + re.sub(r"[^a-z0-9]+", "-", r["code"].lower()).removeprefix("swc-"),
-                      "distance_km": km,
-                      "ascent_m": int(ascent) if ascent and ascent <= km * limit else None,
-                      "effort": int(effort) if effort else None})
-    return walks
+        tags = [t.strip() for t in r["tags"].split(",") if t.strip()]
+        parks = [t.replace(" NP", " National Park") for t in tags if re.search(r" (NP|National Park)$", t)]
+        walks.append({
+            "id": "swc-" + re.sub(r"[^a-z0-9]+", "-", r["code"].lower()).removeprefix("swc-"),
+            "title": r["title"], "url": r["url"], "source": "Saturday Walkers Club", "region": r["region"],
+            "distance_km": km, "ascent_m": int(ascent) if ascent and ascent <= km * limit else None,
+            "source_difficulty": f"{int(effort)}/10" if effort else None,
+            "protected_area": parks[0] if parks else None,
+            "landscape": list(dict.fromkeys(LANDSCAPE[t.lower()] for t in tags if t.lower() in LANDSCAPE)),
+            "hub_codes": [c for c in r["hub_codes"].split() if c in HUBS],
+        })
+    return [w for w in walks if w["region"] not in ABROAD]
+
+
+def load_slowways():
+    """Slow Ways: only routes that people have walked and reviewed, and only the best
+    one where there are several between the same two places."""
+    df = pd.read_csv(DATA / "sources/slowways.csv", keep_default_na=False, dtype={"code": str})
+    df = df[(df["reviews"] > 0) & (df["better_option"] == 0) & (df["stars"] >= 3) & df["distance_km"].between(3, 45)]
+    df = df.sort_values(["verified", "stars", "reviews"], ascending=False)
+    df["pair"] = [" / ".join(sorted(p)) for p in zip(df["start"], df["end"])]
+    df = df.drop_duplicates("pair").drop_duplicates("code").sort_values(["start", "end"])
+    tidy = lambda p: re.sub(r" Stations?$", "", p)
+    return [{"id": f"sw-{r['code']}", "title": f"{tidy(r['start'])} to {tidy(r['end'])}", "url": r["url"],
+             "source": "Slow Ways", "region": None, "distance_km": r["distance_km"], "ascent_m": None,
+             "source_difficulty": None, "protected_area": None, "landscape": [], "hub_codes": None,
+             "ends": (tidy(r["start"]), tidy(r["end"]))} for r in df.to_dict("records")]
+
+
+def settle_places(walk, stations):
+    """Match a Slow Ways route, which runs between places. Both stations have to fit
+    the length of the route; if a town has several, use the busiest."""
+    def options(place):
+        places = PLACES.get(place, re.split(r" & | and ", place) if "Cross" in place else [place])
+        rows = []
+        for p in places + [re.sub(r"\s*\(.*?\)", "", places[0])]:
+            exact, longer = stations.find(p)
+            rows += [r for r in exact + longer if r["kind"] == "rail" and r not in rows]
+        return rows
+    a, b = (options(p) for p in walk["ends"])
+    for place, rows in zip(walk["ends"], (a, b)):
+        if not rows:
+            return None, None, f"no station called {place}"
+    limit = walk["distance_km"] + 2
+    pairs = [(s, e) for s in a for e in b if 1 < km_apart(s, e) <= limit]
+    if not pairs:
+        return None, None, "no pair of stations fits the length of the route"
+    # The right places are the ones whose names match exactly; then the busiest stations.
+    full = {norm(x) for p in walk["ends"] for x in (p, re.sub(r"\s*\(.*?\)", "", p))}
+    exactness = lambda p: sum(bool(x["keys"] & full) for x in p)
+    top = max(pairs, key=lambda p: (exactness(p), min(stations.trains.get(x["code"], 0) for x in p)))
+    main = lambda x, rows: max((r for r in rows if km_apart(r, x) < 5),
+                               key=lambda r: stations.trains.get(r["code"], 0))
+    start, end = main(top[0], a), main(top[1], b)
+    return (start, end, None) if 1 < km_apart(start, end) <= limit else (*top, None)
 
 
 def load_times():
@@ -190,32 +248,44 @@ def load_times():
 
 
 def hub_entries(walk, start, end, times, tickets, stations):
-    entries = []
-    for code in walk["hub_codes"].split():
-        if code not in HUBS:
-            continue
-        t = times.get((HUBS[code], start["code"]), {})
+    def entry(hub):
+        t = times.get((hub, start["code"]), {})
         # Inside London people tap in and out, so a day return isn't relevant.
         to = "" if walk["region"] == "London" else (
-            start["code"] if start is end else tickets.get((HUBS[code], start["code"], end["code"]), ""))
-        entries.append({"hub": HUBS[code], "journey_mins": t.get("mins"), "changes": t.get("changes"),
-                        "trains_per_hour": t.get("per_hour"), "operator": t.get("operator") or None,
-                        "ticket_to": stations.by_code[to]["name"] if to else None})
-    # The club's list has a few terminals that make no sense for the walk, such as
-    # Waterloo for Wolverton. Drop any with no sensible train, or
-    # that is far slower than another one listed.
-    timed = [e["journey_mins"] for e in entries if e["journey_mins"]]
-    if not timed:
-        return entries
-    return [e for e in entries if e["journey_mins"]
-            and not (e["changes"] >= 2 and e["journey_mins"] > min(timed) + 45)]
+            start["code"] if start is end else tickets.get((hub, start["code"], end["code"]), ""))
+        return {"hub": hub, "journey_mins": t.get("mins"), "changes": t.get("changes"),
+                "trains_per_hour": t.get("per_hour"), "operator": t.get("operator") or None,
+                "ticket_to": stations.by_code[to]["name"] if to else None}
+
+    def pick(hubs, limit):
+        """The quickest of these, plus any others with a direct train nearly as quick."""
+        near = sorted((e for e in map(entry, hubs) if e["journey_mins"] and e["journey_mins"] <= limit),
+                      key=lambda e: e["journey_mins"])
+        return [e for i, e in enumerate(near)
+                if i == 0 or (e["changes"] == 0 and e["journey_mins"] <= near[0]["journey_mins"] + 25)]
+
+    if walk["hub_codes"] is None:
+        entries = pick(HUBS.values(), LONDON_LIMIT)
+    else:
+        entries = [entry(HUBS[c]) for c in walk["hub_codes"]]
+        # The club's list has a few terminals that make no sense for the walk, such as
+        # Waterloo for Wolverton. Drop any with no sensible train, or
+        # that is far slower than another one listed.
+        timed = [e["journey_mins"] for e in entries if e["journey_mins"]]
+        if timed:
+            entries = [e for e in entries if e["journey_mins"]
+                       and not (e["changes"] >= 2 and e["journey_mins"] > min(timed) + 45)]
+    return entries + pick(CITIES, CITY_LIMIT)
 
 
 def main():
     times, tickets = load_times()
-    stations = Stations(pd.read_csv(DATA / "stations.csv"))
-    walks = [w for w in load_walks() if w["region"] not in ABROAD]
-    centres = region_centres(walks, stations)
+    service = DATA / "service.csv"
+    trains = dict(pd.read_csv(service).values) if service.exists() else {}
+    stations = Stations(pd.read_csv(DATA / "stations.csv"), trains)
+    areas = dict(pd.read_csv(DATA / "areas.csv", keep_default_na=False).values) if (DATA / "areas.csv").exists() else {}
+    swc, slow = load_swc(), load_slowways()
+    centres = region_centres(swc, stations)
     today = date.today().isoformat()
 
     out_file = DATA / "walks.json"
@@ -226,36 +296,38 @@ def main():
     overrides = {r["id"]: r for r in over.to_dict("records")}
 
     out, review = [], []
-    for w in walks:
+    for w in swc + slow:
         fix = overrides.get(w["id"])
         if fix:
             start, end = stations.by_code[fix["start_code"]], stations.by_code[fix["end_code"]]
             kind, why = ("circular" if start is end else "linear"), None
+        elif w["source"] == "Slow Ways":
+            start, end, why = settle_places(w, stations)
+            kind = "linear"
         else:
             kind, start, end, why = settle(w, centres.get(w["region"]), stations)
         if why:
             review.append({"id": w["id"], "title": w["title"], "region": w["region"],
                            "reason": why, "url": w["url"]})
             continue
-        tags = [t.strip() for t in w["tags"].split(",") if t.strip()]
-        parks = [t.replace(" NP", " National Park") for t in tags if re.search(r" (NP|National Park)$", t)]
+        if not w["region"]:
+            w["region"] = areas.get(start["code"]) or areas.get(end["code"]) or None
         hubs = hub_entries(w, start, end, times, tickets, stations)
         out.append({
-            "id": w["id"], "title": w["title"], "url": w["url"], "source": "Saturday Walkers Club",
+            "id": w["id"], "title": w["title"], "url": w["url"], "source": w["source"],
             "date_added": added.get(w["id"], today), "last_checked": today,
             "start_station": start["name"], "start_code": start["code"],
             "start_lat": start["lat"], "start_lon": start["lon"],
             "end_station": end["name"], "end_code": end["code"],
             "end_lat": end["lat"], "end_lon": end["lon"],
-            "region": w["region"], "protected_area": parks[0] if parks else None,
+            "region": w["region"], "protected_area": w["protected_area"],
             "hubs": hubs,
             "one_ticket": None if w["region"] == "London" or not hubs else any(h["ticket_to"] for h in hubs),
             "route_type": kind, "distance_km": w["distance_km"], "ascent_m": w["ascent_m"],
             "est_hours": round((w["distance_km"] / 5 + (w["ascent_m"] or w["distance_km"] * TYPICAL_CLIMB) / 600) * 2) / 2,
             "difficulty": difficulty(w["distance_km"], w["ascent_m"]),
-            "source_difficulty": f"{w['effort']}/10" if w["effort"] else None,
-            "shorter_options": None, "terrain_notes": [],
-            "landscape": list(dict.fromkeys(LANDSCAPE[t.lower()] for t in tags if t.lower() in LANDSCAPE)),
+            "source_difficulty": w["source_difficulty"],
+            "shorter_options": None, "terrain_notes": [], "landscape": w["landscape"],
             "pub_at_finish": None, "nearby_campsites": [],
         })
 

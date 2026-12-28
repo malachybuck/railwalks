@@ -1,5 +1,5 @@
 """
-Step 3: journey times from the London terminals, worked out from the real timetable.
+Step 3: journey times from the London terminals and other big cities, worked out from the real timetable.
 
 Uses the national rail timetable published by Transitous (converted by Planar
 Network). For each terminal and each station in data/walks.json it finds the
@@ -9,8 +9,10 @@ station-to-station walk.
 Saves:
   data/times.csv    terminal, station, minutes, trains an hour, changes, operator
   data/tickets.csv  terminal, start, finish, station the return ticket should be to
+  data/service.csv  how many trains call at each station on a Saturday
 
-Run:  python scripts/get_times.py
+Run:  python scripts/get_times.py --service    (just service.csv, needed to match stations)
+      python scripts/get_times.py
 """
 
 import csv
@@ -40,6 +42,7 @@ LATEST = 17 * 60
 MAX_DAYS = 10             # Saturdays to look at
 CHANGE, CHANGE_LONDON = 5, 10   # minutes allowed to change trains
 MAX_MINS = 240
+KEEP_MINS = 150           # longest journey worth saving
 SPARE_KM = 4.8            # tickets are valid up to 3 miles over the shortest route
 HUB_CRS = {
     "London Charing Cross": "CHX", "London Cannon Street": "CST", "London Euston": "EUS",
@@ -47,6 +50,11 @@ HUB_CRS = {
     "London Liverpool Street": "LST", "Moorgate": "MOG", "London Marylebone": "MYB",
     "London Paddington": "PAD", "London St Pancras": "STP", "London Victoria": "VIC",
     "London Waterloo": "WAT", "London Blackfriars": "BFR",
+    "Birmingham New Street": "BHM", "Bristol Temple Meads": "BRI", "Cardiff Central": "CDF",
+    "Edinburgh Waverley": "EDB", "Exeter St Davids": "EXD", "Glasgow Central": "GLC",
+    "Glasgow Queen Street": "GLQ", "Leeds": "LDS", "Liverpool Lime Street": "LIV",
+    "Manchester Piccadilly": "MAN", "Newcastle": "NCL", "Nottingham": "NOT",
+    "Sheffield": "SHF", "York": "YRK",
 }
 
 
@@ -166,13 +174,22 @@ def build_network(pairs, place):
     return graph
 
 
+SEEN = {}
+
+
+def routes_from(graph, a):
+    if a not in SEEN:
+        SEEN[a] = shortest(graph, a)
+    return SEEN[a]
+
+
 def ticket_to(graph, hub, start, end):
     """The station a day return should be to so that it covers both ends, or None."""
-    from_hub, prev = shortest(graph, hub)
+    from_hub, prev = routes_from(graph, hub)
     if start not in from_hub or end not in from_hub:
         return None
     near, far = (start, end) if from_hub[start] <= from_hub[end] else (end, start)
-    onward, prev2 = shortest(graph, near, far)
+    onward, prev2 = routes_from(graph, near)
     if from_hub[near] + onward.get(far, 1e9) > from_hub[far] + SPARE_KM:
         return None
     # Doubling back along the same line isn't allowed.
@@ -182,6 +199,22 @@ def ticket_to(graph, hub, start, end):
 
 
 # ---------- main ----------
+
+def match_codes(codes, station, crs, place):
+    """Link our station codes to the timetable's."""
+    to_crs = {}
+    for c in codes:
+        s = station.loc[c]
+        if s["kind"] != "rail":
+            continue
+        found = [crs[x] for x in s["all_codes"].split() if x in crs]
+        if not found:       # a few stations have a different code in the timetable
+            near = min((math.hypot(la - s["lat"], (lo - s["lon"]) * 0.63) * 111.2, k) for k, (la, lo) in place.items())
+            found = [near[1]] if near[0] < 0.5 else []
+        if found:
+            to_crs[c] = found[0]
+    return to_crs
+
 
 def main():
     walks = json.loads((DATA / "walks.json").read_text(encoding="utf-8"))
@@ -196,21 +229,11 @@ def main():
         if r["stop_code"]:
             crs[r["stop_id"]] = r["stop_code"]
             place.setdefault(r["stop_code"], (float(r["stop_lat"]), float(r["stop_lon"])))
-    codes = {c for w in walks for c in (w["start_code"], w["end_code"])}
     station = pd.read_csv(DATA / "stations.csv").set_index("code")
-    to_crs = {}
-    for c in codes:
-        s = station.loc[c]
-        if s["kind"] != "rail":
-            continue
-        found = [crs[x] for x in s["all_codes"].split() if x in crs]
-        if not found:       # a few stations have a different code in the timetable
-            near = sorted((math.hypot(la - s["lat"], (lo - s["lon"]) * 0.63) * 111.2, k) for k, (la, lo) in place.items())
-            found = [k for km, k in near[:1] if km < 0.5]
-        if found:
-            to_crs[c] = found[0]
-    print(f"{len(to_crs)} of {len(codes)} walk stations are in the timetable; not:",
-          ", ".join(sorted(station.loc[c, "name"] for c in codes - set(to_crs))))
+    service_only = "--service" in sys.argv
+    codes = set(station.index) if service_only else {c for w in walks for c in (w["start_code"], w["end_code"])}
+    to_crs = match_codes(codes, station, crs, place)
+    print(f"{len(to_crs)} of {len(codes)} stations are in the timetable")
 
     trains = {r["route_id"] for r in table(z, "routes") if r["route_type"] == "2"}
     agency = {r["agency_id"]: r["agency_name"] for r in table(z, "agency")}
@@ -230,6 +253,16 @@ def main():
             a, d = r["arrival_time"] or r["departure_time"], r["departure_time"] or r["arrival_time"]
             calls[r["trip_id"]].append((int(r["stop_sequence"]), minutes(a), minutes(d), crs[r["stop_id"]],
                                         r["pickup_type"] != "1", r["drop_off_type"] != "1"))
+    if service_only:
+        count = defaultdict(int)
+        for t, c in calls.items():
+            for x in {x[3] for x in c}:
+                count[x] += len(trip_days[t])
+        rows = [(c, round(count[k] / len(days))) for c, k in sorted(to_crs.items())]
+        pd.DataFrame(rows, columns=["code", "trains"]).to_csv(DATA / "service.csv", index=False)
+        print(f"Saved {len(rows)} stations to data/service.csv")
+        return
+
     pairs = set()
     for c in calls.values():
         c.sort()
@@ -241,7 +274,8 @@ def main():
     for c in HUB_CRS.values():
         change[ids[c]] = CHANGE_LONDON
 
-    wanted = {(h["hub"], to_crs[w["start_code"]]) for w in walks for h in w["hubs"] if w["start_code"] in to_crs}
+    wanted = {(h, to_crs[w["start_code"]]) for w in walks for h in HUB_CRS if w["start_code"] in to_crs}
+    wanted = {(h, s) for h, s in wanted if HUB_CRS[h] != s}
     hubs = sorted({h for h, _ in wanted})
     found = defaultdict(lambda: {"any": [], "direct": [], "ops": Counter()})
     for d in range(len(days)):
@@ -300,8 +334,9 @@ def main():
                 mins, rate, changes = dm, dr, 0
         out.append({"hub": hub, "crs": s, "mins": int(mins + 0.5), "per_hour": round(rate, 1), "changes": changes,
                     "operator": f["ops"].most_common(1)[0][0] if changes == 0 and f["ops"] else ""})
-    print(f"{len(out)} journeys worked out; none for: {', '.join(missing) or '-'}")
-    if len(out) < 0.8 * len(wanted):
+    out = [o for o in out if o["mins"] <= KEEP_MINS]
+    print(f"{len(out)} journeys worked out")
+    if len(out) < 1000:
         sys.exit("Too many journeys missing. Not saving.")
 
     graph = build_network(pairs, place)
@@ -309,21 +344,23 @@ def main():
     by_crs = defaultdict(list)
     for code, c in to_crs.items():
         by_crs[c].append(code)
-    times = pd.DataFrame(out)
-    times.insert(1, "station_code", [min(by_crs[c]) for c in times["crs"]])
+    times = pd.DataFrame([{**o, "station_code": code} for o in out for code in sorted(by_crs[o["crs"]])])
     times.to_csv(DATA / "times.csv", index=False)
 
     tickets = {}
+    reach = defaultdict(list)
+    for o in out:
+        reach[o["crs"]].append(o["hub"])
     for w in walks:
         if w["route_type"] == "linear" and w["start_code"] in to_crs and w["end_code"] in to_crs:
             a, b = to_crs[w["start_code"]], to_crs[w["end_code"]]
-            for h in w["hubs"]:
-                far = ticket_to(graph, HUB_CRS[h["hub"]], a, b)
-                far = {a: w["start_code"], b: w["end_code"]}.get(far, "")
-                tickets[h["hub"], w["start_code"], w["end_code"]] = far
+            for h in reach[a]:
+                far = ticket_to(graph, HUB_CRS[h], a, b)
+                if far:
+                    tickets[h, w["start_code"], w["end_code"]] = {a: w["start_code"], b: w["end_code"]}[far]
     pd.DataFrame([(*k, v) for k, v in sorted(tickets.items())],
                  columns=["hub", "start_code", "end_code", "ticket_to"]).to_csv(DATA / "tickets.csv", index=False)
-    print(f"{sum(map(bool, tickets.values()))} of {len(tickets)} terminal-and-walk pairs work on one return")
+    print(f"{len(tickets)} terminal-and-walk pairs work on one return")
 
 
 if __name__ == "__main__":
