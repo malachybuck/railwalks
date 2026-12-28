@@ -1,23 +1,19 @@
-import re, sys
-from collections import Counter
-from urllib.parse import urljoin, urlparse
+import re
+from urllib.parse import urljoin
 from bs4 import BeautifulSoup
-from fetch_swc import make_session, check_robots, fetch, polite_wait, BASE, LIST_URL
+from fetch_swc import make_session, check_robots, fetch, polite_wait, BASE
 s = make_session(); check_robots(s)
-html = fetch(s, LIST_URL); soup = BeautifulSoup(html, "html.parser")
-inrows = {id(a) for tr in soup.find_all("tr") for a in tr.find_all("a")}
-nav = {}
-for a in soup.find_all("a", href=True):
-    if id(a) not in inrows: nav.setdefault(urljoin(LIST_URL, a["href"]), a.get_text(" ", strip=True)[:50])
-for u, t in nav.items():
-    if "walkingclub" in u: print("NAV", u, "|", t)
-seen = 0
-for u, t in nav.items():
-    p = urlparse(u)
-    if "walkingclub.org.uk" in p.netloc and not p.query and not p.fragment and re.search(r"short|city|cities|evening|london", (p.path + t).lower()) and seen < 7:
-        seen += 1; polite_wait(); h = fetch(s, u)
+for kind in ("short-walk", "city-walk"):
+    x = BeautifulSoup(fetch(s, f"{BASE}/{kind}/"), "html.parser")
+    for r in x.find_all("tr"):
+        td = r.find_all("td")
+        if len(td) != 9 or not td[3].find("a", href=True): continue
+        polite_wait(); u = urljoin(BASE, td[3].a["href"]); h = fetch(s, u)
+        print("##", td[2].get("data-text"), "|", td[3].get_text(" ", strip=True), "|", td[0].get_text(strip=True), "|", td[4].get_text(strip=True), "|", td[8].get("data-text", ""))
         if not h: continue
-        x = BeautifulSoup(h, "html.parser"); rows = [r for r in x.find_all("tr") if r.find("td") and r.find("a", href=True)]
-        print("PAGE", u, "| title:", x.title and x.title.get_text(strip=True)[:90], "| rows", len(rows), Counter(len(r.find_all("td")) for r in rows))
-        print("  HEAD", [c.get_text(" ", strip=True) for c in x.find_all("th")][:12])
-        for r in rows[:3] + rows[len(rows)//2:len(rows)//2+3]: print("  ROW", [(c.get("data-text", "-")[:25], c.get_text(" ", strip=True)[:40]) for c in r.find_all("td")], r.find("a", href=True)["href"])
+        p = BeautifulSoup(h, "html.parser")
+        for row in p.find_all(["tr", "dt"]):
+            c = [" ".join(q.get_text(" ").split()) for q in row.find_all(["th", "td"], recursive=False)] or [row.get_text(" ", strip=True), (row.find_next_sibling("dd") or row).get_text(" ", strip=True)]
+            if len(c) > 1 and re.match(r"(travel|transport|start|finish|end|out|back|train|getting|by |length|tube|station|return)", c[0].lower()):
+                print("   ", c[0][:20], "=", " ".join(c[1:])[:210])
+        print("    COORD", sorted(set(re.findall(r"5\d\.\d{3,6}\s*,\s*-?\d\.\d{3,6}", h)))[:3])
