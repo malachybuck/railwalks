@@ -5,6 +5,7 @@ to data/sources/slowways.csv. It is one page, compiled by a Slow Ways member.
 
 import re
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -19,9 +20,19 @@ HEADINGS = ["Route", "Slow Way", "Distance", "Reviews", "Rating", "Grade", "Veri
 
 
 def main():
-    r = requests.get(URL, headers={"User-Agent": AGENT}, timeout=300)
-    r.raise_for_status()
-    table = BeautifulSoup(r.text, "html.parser").find("table")
+    for attempt in range(1, 5):       # the page is big and doesn't always load first time
+        r = requests.get(URL, headers={"User-Agent": AGENT}, timeout=300)
+        if r.status_code in (401, 403, 429):
+            sys.exit(f"Slow Ways refused us (HTTP {r.status_code}). Stopping.")
+        soup = BeautifulSoup(r.text, "html.parser")
+        table = soup.find("table")
+        if r.ok and table:
+            break
+        print(f"No list in the page (HTTP {r.status_code}, {len(r.text)} characters): "
+              + " ".join(soup.get_text(" ").split())[:200])
+        if attempt == 4:
+            sys.exit("Slow Ways didn't send the list. Try again later.")
+        time.sleep(60 * attempt)
     headings = [th.get_text(" ", strip=True) for th in table.find_all("th")]
     if headings != HEADINGS:
         sys.exit(f"The Slow Ways page layout has changed. Headings are now {headings}")
