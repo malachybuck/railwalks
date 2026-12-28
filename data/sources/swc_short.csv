@@ -1,0 +1,82 @@
+code,title,url,region,distance_km,effort,ascent_m,tags,hub_codes,hub_labels,start_code,end_code,station_km
+short.51,Valley Gardens and Windsor Great Park,https://www.walkingclub.org.uk/short-walk/valley-gardens/,Berkshire,6.6,3,62,,,,,,
+short.64,Moel Famau Ridge and Foel Fenli Walk,https://www.walkingclub.org.uk/short-walk/moel-famau-and-foel-fenli/,Denbighshire,4.6,3,354,,,,,,
+short.55,Forth Bridge,https://www.walkingclub.org.uk/short-walk/forth-bridge/,Edinburgh,7,1,116,,,,9100DLMY,9100NQNSFRY,0.0
+short.14,Hadleigh Castle Country Park,https://www.walkingclub.org.uk/short-walk/hadleigh-castle-country-park/,Essex,5.9,1,3,,FST LST SRA,FS LS Str,9100BENFLET,9100LHONSEA,0.01
+short.45,Southend Pier,https://www.walkingclub.org.uk/short-walk/southend-pier/,Essex,5.6,1,0,,FST LST,FS LS,9100STHCENT,9100STHCENT,0.0
+short.31,Barry Island,https://www.walkingclub.org.uk/short-walk/barry-island/,Glamorgan,4.4,3,59,,,,9100BARRYIS,9100BARRYIS,0.0
+short.37,Severn Bridge,https://www.walkingclub.org.uk/short-walk/severn-bridge/,Gloucestershire,8,1,76,,,,,,
+short.53,Bedgebury National Pinetum,https://www.walkingclub.org.uk/short-walk/bedgebury-national-pinetum/,Kent,8,1,102,,CHX,CX,,,
+short.29,Angel to Canary Wharf,https://www.walkingclub.org.uk/short-walk/angel-to-canary-wharf/,London,13.3,1,177,,,,9400ZZLUAGL,9400ZZLUCYF,0.08
+short.46,Beckenham Place Park,https://www.walkingclub.org.uk/short-walk/beckenham-place-park/,London,4.9,1,64,,BFR STP,TL StP,9100RBRN,9100BCKNHMH,0.06
+short.22,Boston Manor to Osterley,https://www.walkingclub.org.uk/short-walk/boston-manor-to-osterley/,London,6,1,146,,,,9400ZZLUBOS,9400ZZLUOSY,0.04
+short.39,Brockwell Park,https://www.walkingclub.org.uk/short-walk/brockwell-park/,London,3.9,1,43,,BFR STP VIC,TL StP V,9100HERNEH,9100HERNEH,0.05
+short.20,Brompton Cemetery,https://www.walkingclub.org.uk/short-walk/brompton-cemetery/,London,2,1,1,,,,9100WBRMPTN,9100WBRMPTN,0.73
+short.59,Burgess Park,https://www.walkingclub.org.uk/short-walk/burgess-park/,London,7.1,1,26,,,,9100PCKHMRY,9400ZZLUEAC,0.14
+short.71,Cassiobury Park and Whippendell Wood,https://www.walkingclub.org.uk/short-walk/cassiobury-park-and-whippendell-wood/,London,8.3,1,75,,,,9400ZZLUWAF,9100WATFDHS,0.01
+short.1,Chelsea and Battersea Park,https://www.walkingclub.org.uk/short-walk/chelsea-and-battersea-park/,London,5.9,1,36,,,,9400ZZLUSSQ,9100VICTRIC,0.13
+short.48,Chessington Circular,https://www.walkingclub.org.uk/short-walk/chessington/,London,8.4,1,96,,CLJ VIC WAT,CJ V W,9100CHSSS,9100CHSSS,0.0
+short.58,Chingford Circular,https://www.walkingclub.org.uk/short-walk/chingford/,London,7.6,1,183,,LST,LS,9100CHINGFD,9100CHINGFD,0.0
+short.68,City of Westminster Gaslights,https://www.walkingclub.org.uk/short-walk/city-of-westminster-gaslights/,London,12.5,1,84,,,,9400ZZLULGT,9400ZZLUEMB,0.03
+short.25,Colliers Wood to Putney Bridge,https://www.walkingclub.org.uk/short-walk/colliers-wood-putney-bridge/,London,8.8,1,0,,,,9400ZZLUCSD,9400ZZLUPYB,0.04
+short.33,"Dagenham Parks, Rivers and Ponds",https://www.walkingclub.org.uk/short-walk/dagenham-parks-rivers-and-ponds/,London,10.1,1,8,,,,9400ZZLUDGE,9400ZZLUDGE,0.01
+short.2,Fryent Country Park,https://www.walkingclub.org.uk/short-walk/fryent-county-park/,London,5.5,1,81,,,,9400ZZLUPRD,9400ZZLUKBY,0.01
+short.67,Fulham to Chiswick,https://www.walkingclub.org.uk/short-walk/fulham-to-chiswick/,London,6.6,1,36,,,,9400ZZLUPYB,9400ZZLUTNG,0.04
+short.12,Greenwich Park,https://www.walkingclub.org.uk/short-walk/greenwich-park/,London,6,1,75,,,,9400ZZDLISL,9400ZZDLCUT,0.13
+short.70,Greenwich to Canary Wharf via Millwall or Cubitt Town,https://www.walkingclub.org.uk/short-walk/greenwich-to-canary-wharf-via-millwall-or-cubitt-town/,London,5.5,1,48,,,,9100GNWH,9400ZZLUCYF,0.08
+short.15,Hampstead Heath,https://www.walkingclub.org.uk/short-walk/hampstead-heath/,London,7.5,2,211,,,,9400ZZLUHTD,9400ZZLUHTD,0.02
+short.3,Hampton Court and Bushy Park,https://www.walkingclub.org.uk/short-walk/hampton-court-and-bushy-park/,London,8,1,10,,CLJ WAT,CJ W,9100HAMWICK,9100HAMWICK,0.0
+short.73,Harmondsworth,https://www.walkingclub.org.uk/short-walk/harmondsworth/,London,10.8,1,85,,,,9100HTRWTM5,9100WDRYTON,0.0
+short.40,Harrow on the Hill,https://www.walkingclub.org.uk/short-walk/harrow-on-the-hill/,London,5,1,126,,,,9100SKENTON,9100HAROOTH,0.02
+short.49,Highgate Wood and Queen's Wood,https://www.walkingclub.org.uk/short-walk/highgate-wood-and-queens-wood/,London,5.5,1,138,,,,9400ZZLUEFY,9400ZZLUHGT,0.05
+short.4,Horsenden Hill,https://www.walkingclub.org.uk/short-walk/horsenden-hill/,London,4.5,1,100,,,,9400ZZLUPVL,9400ZZLUPVL,0.03
+short.57,Illuminated River,https://www.walkingclub.org.uk/short-walk/illuminated-river/,London,9.3,1,74,,,,9400ZZLUTWH,9400ZZBPSUST,0.05
+short.16,Kensal Green Cemetery,https://www.walkingclub.org.uk/short-walk/kensal-green-cemetery/,London,3,1,11,,,,9100KENSLG,9100KENSLG,0.03
+short.43,Lesnes Abbey Woods with Bostall Woods,https://www.walkingclub.org.uk/short-walk/lesnes-abbey-woods/,London,5.2,1,369,,LBG VIC,LB V,9100ABWD,9100ABWD,0.08
+short.63,London Christmas Lights,https://www.walkingclub.org.uk/short-walk/london-christmas-lights/,London,6.3,1,33,,,,9100CHRX,9100CHRX,0.06
+short.72,Lower Colne Valley,https://www.walkingclub.org.uk/short-walk/lower-colne-valley/,London,10.2,1,107,,CLJ WAT,CJ W,9100STAINES,9100STAINES,0.0
+short.5,Mile End and Victoria Parks,https://www.walkingclub.org.uk/short-walk/mile-end-and-victoria-parks/,London,6,1,20,,,,9400ZZLUMED,9400ZZLUMED,0.02
+short.18,Mitcham Common,https://www.walkingclub.org.uk/short-walk/mitcham-common/,London,4.3,1,9,,BFR CLJ LBG STP VIC WAT,TL CJ LB StP V W,9100MITCHMJ,9100MITCHMJ,0.03
+short.13,Morden Hall Park and Abbey Mills,https://www.walkingclub.org.uk/short-walk/morden-hall-park/,London,4.6,1,0,,,,9400ZZLUMDN,9400ZZLUCSD,0.03
+short.38,Morden Park,https://www.walkingclub.org.uk/short-walk/morden-park/,London,5,1,41,,BFR WAT,TL W,9100MORDENS,9400ZZLUMDN,0.68
+short.41,"Nunhead, Honor Oak, and Peckham Rye",https://www.walkingclub.org.uk/short-walk/nunhead-honor-oak-and-peckham-rye/,London,8,1,111,,BFR LBG VIC,TL LB V,9100NUNHEAD,9100PCKHMRY,0.03
+short.27,"Olympic Park, Hackney Wick and Fish Island",https://www.walkingclub.org.uk/short-walk/olympic-park-hackney-wick-and-fish-island/,London,8.5,1,89,,,,9100STFD,9100STFD,0.07
+short.50,Osterley Park,https://www.walkingclub.org.uk/short-walk/osterley-to-hanwell-or-circular/,London,10.4,1,60,,,,9400ZZLUOSY,9100HANWELL,0.04
+short.44,Oxleas Wood and Shooter’s Hill,https://www.walkingclub.org.uk/short-walk/oxleas-wood-and-shooters-hill/,London,6.4,1,146,,LBG VIC,LB V,9100FALCNWD,9100FALCNWD,0.05
+short.6,Regents Park and Primrose Hill,https://www.walkingclub.org.uk/short-walk/regents-park-and-primrose-hill/,London,5.9,1,62,,,,9400ZZLURGP,9400ZZLUCFM,0.03
+short.7,Richmond Park,https://www.walkingclub.org.uk/short-walk/richmond-park/,London,7.6,1,75,,,,9100RICHMND,9100RICHMND,0.02
+short.54,Rotherhithe,https://www.walkingclub.org.uk/short-walk/rotherhithe/,London,7.3,1,59,,,,9400ZZLUBMY,9100CNDAW,0.01
+short.19,Royal Parks,https://www.walkingclub.org.uk/short-walk/royal-parks/,London,6,1,37,,,,9400ZZLUQWY,9100CHRX,0.06
+short.8,Ruislip Woods and Lido,https://www.walkingclub.org.uk/short-walk/ruislip-woods-and-lido/,London,6,1,51,,,,9400ZZLURSM,9400ZZLURSP,0.04
+short.24,Sculpture in the City,https://www.walkingclub.org.uk/short-walk/sculpture-in-the-city/,London,2.5,1,51,,,,9400ZZLULVT,9100FENCHRS,0.33
+short.56,Stanmore Circular,https://www.walkingclub.org.uk/short-walk/stanmore/,London,8.7,1,207,,,,9400ZZLUSTM,9400ZZLUSTM,0.03
+short.74,Stratford to Liverpool Street,https://www.walkingclub.org.uk/short-walk/stratford-to-liverpool-street/,London,11.8,1,206,,,,9100STFD,9400ZZLULVT,0.07
+short.9,Sydenham Hill to Dulwich Village,https://www.walkingclub.org.uk/short-walk/sydenham-hill-to-dulwich-village/,London,6.6,1,74,,VIC,V,9100SYDNHMH,9100WDULWCH,0.03
+short.42,Thames Path : Greenwich to Woolwich,https://www.walkingclub.org.uk/short-walk/greenwich-to-woolwich/,London,11,1,97,,,,9100GNWH,9100WOLWCHA,0.07
+short.52,Thames Path: Richmond and Teddington Circular,https://www.walkingclub.org.uk/short-walk/thames-path-richmond-teddington/,London,10.5,1,12,,WAT,W,,,
+short.28,Thameside Historical Walk,https://www.walkingclub.org.uk/short-walk/thameside-historical/,London,7,1,78,,,,9100CANONST,9400ZZLUCYF,0.08
+short.69,Thameside Winter Markets,https://www.walkingclub.org.uk/short-walk/thameside-winter-markets/,London,5.6,1,23,,,,9400ZZLUTWH,9400ZZLUWSM,0.03
+short.34,The Ingrebourne Valley : Hornchurch to Upminster,https://www.walkingclub.org.uk/short-walk/ingrebourne-valley-hornchurch-to-upminster/,London,11.7,1,45,,,,9400ZZLUHCH,9100UPMNSP6,0.03
+short.21,The Line Modern Art Walk,https://www.walkingclub.org.uk/short-walk/the-line-modern-art-walk/,London,7.7,1,82,,,,9100STFD,9400ZZLUNGW,0.07
+short.47,The London Wall,https://www.walkingclub.org.uk/short-walk/london-wall/,London,4.7,1,56,,,,9400ZZLUTWH,9100BLFR,0.04
+short.62,The River Beck,https://www.walkingclub.org.uk/short-walk/the-river-beck/,London,9.5,1,120,,CHX CST,CX CS,9100HAYS,9100BCKNHMJ,0.11
+short.10,Trent Country Park and Enfield Chase,https://www.walkingclub.org.uk/short-walk/trent-country-park-and-enfield-chase/,London,8,1,66,,,,9400ZZLUCKS,9400ZZLUCKS,0.04
+short.66,Turkey Street,https://www.walkingclub.org.uk/short-walk/turkey-street/,London,10.2,1,115,,LST,LS,9100TURKYST,9100TURKYST,0.0
+short.65,Walthamstow,https://www.walkingclub.org.uk/short-walk/walthamstow/,London,4.6,1,150,,,,9100WLTWCEN,9100WLTWCEN,0.01
+short.11,Wanstead Park,https://www.walkingclub.org.uk/short-walk/wanstead-park/,London,6,1,45,,,,9400ZZLUWSD,9400ZZLUWSD,0.02
+short.36,Waterlink Way : Lower Sydenham to Greenwich,https://www.walkingclub.org.uk/short-walk/waterlink-way-lower-sydenham-to-greenwich/,London,9.7,1,28,,CHX LBG,CX LB,9100LSYDNHM,9100GNWH,0.07
+short.17,West End and Esher Commons,https://www.walkingclub.org.uk/short-walk/esher-common/,London,10,1,114,,CLJ WAT,CJ W,9100ESHER,9100ESHER,0.0
+short.26,Woodberry Wetlands,https://www.walkingclub.org.uk/short-walk/woodberry-wetlands/,London,6.9,1,28,,,,9100FNPK,9100STKNWNG,0.02
+short.23,Woodmansterne Lavender Fields,https://www.walkingclub.org.uk/short-walk/woodmansterne-lavender-fields/,London,8,1,98,,CLJ VIC,CJ V,9100BANSTED,9100WDMNSTR,0.0
+short.35,Crosby Beach - Antony Gormley's Another Place,https://www.walkingclub.org.uk/short-walk/crosby-beach-antony-gormleys-another-place/,Merseyside,5.1,1,17,,,,9100HALLRD,9100WLOO,0.12
+short.60,Brean Down,https://www.walkingclub.org.uk/short-walk/brean-down/,Somerset,5,2,99,,,,,,
+short.61,Sand Point,https://www.walkingclub.org.uk/short-walk/sand-point/,Somerset,2,2,138,,,,,,
+short.32,Kingley Vale,https://www.walkingclub.org.uk/short-walk/kingley-vale-chichester/,West Sussex,7.3,1,180,,,,,,
+city.4,Bristol Harbour,https://www.walkingclub.org.uk/city-walk/bristol-harbour/,Bristol,8,1,17,,,,9100BRSTLTM,9100BRSTLTM,0.0
+city.5,Bristol and the Clifton Suspension Bridge,https://www.walkingclub.org.uk/city-walk/bristol-clifton-suspension-bridge/,Bristol,11.9,3,297,,,,9100BRSTLTM,9100BRSTLTM,0.0
+city.3,Cardiff Bay,https://www.walkingclub.org.uk/city-walk/cardiff-bay/,Cardiff,5.6,1,40,,,,9100CARDFBR,9100CARDFBR,0.0
+city.2,Chester,https://www.walkingclub.org.uk/city-walk/chester/,Cheshire,3.8,1,32,,,,9100CHST,9100CHST,0.04
+city.8,Hull,https://www.walkingclub.org.uk/city-walk/hull/,East Yorkshire,6.1,1,26,,,,9100HULL,9100HULL,0.03
+city.6,City of Sheffield,https://www.walkingclub.org.uk/city-walk/sheffield/,Peak District,8,2,118,,,,9100SHEFFLD,,
+city.1,Shrewsbury,https://www.walkingclub.org.uk/city-walk/shrewsbury/,Shropshire,6.8,1,53,,,,9100SHRWBY,9100SHRWBY,0.08
+city.7,Leeds City Centre,https://www.walkingclub.org.uk/city-walk/leeds-city-centre/,Yorkshire Dales,9,2,83,,,,9100LEEDS,9100LEEDS,0.09
