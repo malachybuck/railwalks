@@ -12,6 +12,7 @@ Run:  python scripts/build_walks.py
 import json
 import math
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -431,6 +432,9 @@ def main():
             "pub_at_finish": None, "nearby_campsites": [],
         })
 
+    # A sudden drop means a source has gone wrong, not that the walks have gone.
+    if len(out) < 0.9 * len(added):
+        sys.exit(f"Only {len(out)} walks, down from {len(added)}. Not saving.")
     out_file.write_text("[\n" + ",\n".join(json.dumps(w, ensure_ascii=False) for w in out) + "\n]\n",
                         encoding="utf-8")
     pd.DataFrame(review, columns=["id", "title", "region", "reason", "url"]).to_csv(DATA / "review.csv", index=False)

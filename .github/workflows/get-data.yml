@@ -1,7 +1,10 @@
 name: Get data
 
-# Runs only when someone presses "Run workflow" on the Actions tab.
+# Refreshes everything early on the 3rd of each month, and runs whenever someone
+# presses "Run workflow" on the Actions tab.
 on:
+  schedule:
+    - cron: "17 3 3 * *"
   workflow_dispatch:
     inputs:
       job:
@@ -12,6 +15,7 @@ on:
           - Station list
           - Walk list
           - Train times
+          - Everything
 
 permissions:
   contents: write
@@ -100,3 +104,52 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/pages/builds
+
+  everything:
+    if: github.event_name == 'schedule' || inputs.job == 'Everything'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt numba
+      # Each of these keeps its old data if the source is down or has changed,
+      # so one bad source doesn't hold up the rest.
+      - id: stations
+        continue-on-error: true
+        run: python scripts/get_stations.py
+      - id: club
+        continue-on-error: true
+        run: python -u scripts/fetch_swc.py --list-only --refresh-list && python scripts/extract_swc.py
+      - id: short
+        continue-on-error: true
+        run: python -u scripts/extract_swc_short.py
+      - id: slowways
+        continue-on-error: true
+        run: python -u scripts/extract_slowways.py
+      - id: areas
+        continue-on-error: true
+        run: python -u scripts/get_areas.py
+      # If any of these fail, nothing is saved and the live site stays as it was.
+      - run: python -u scripts/get_times.py --service
+      - run: python scripts/build_walks.py
+      - run: python -u scripts/get_times.py
+      - run: python scripts/build_walks.py
+      - name: Save everything
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Monthly refresh"
+          git push
+      - name: Update the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
+      - name: Say if a source had a problem
+        if: contains(toJSON(steps.*.outcome), 'failure')
+        run: |
+          echo "The site was refreshed, but at least one source failed and kept its old data. See the steps above."
+          exit 1

@@ -360,6 +360,8 @@ def main():
         by_crs[c].append(code)
     times = pd.DataFrame([{**o, "station_code": code} for o in out for code in sorted(by_crs[o["crs"]])])
     times.to_csv(DATA / "times.csv", index=False)
+    (DATA / "info.json").write_text(json.dumps({"times_from": min(days).isoformat(), "times_to": max(days).isoformat(),
+                                                "updated": date.today().isoformat()}) + "\n")
 
     tickets = {}
     reach = defaultdict(list)

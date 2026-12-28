@@ -218,6 +218,12 @@ async function start() {
     $("count").textContent = "The walks didn't load. Check your connection and reload the page.";
     return;
   }
+  fetch("data/info.json").then((r) => r.json()).then((info) => {
+    const say = (d, how) => new Date(d).toLocaleDateString("en-GB", { timeZone: "UTC", ...how });
+    const month = { month: "long", year: "numeric" };
+    const a = say(info.times_from, month), b = say(info.times_to, month);
+    $("period").textContent = `, ${a === b ? `in ${a}` : `from ${a} to ${b}`} (last updated ${say(info.updated, { day: "numeric", ...month })})`;
+  }).catch(() => {});
   for (const w of walks) {
     w.text = plain([w.title, w.start_station, w.end_station, w.region, w.protected_area || "", ...w.landscape].join(" "));
   }

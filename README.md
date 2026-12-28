@@ -9,7 +9,10 @@ reading `data/walks.json`. There is no build step.
 
 ## Fetching data
 
-Open the **Actions** tab, choose **Get data**, press **Run workflow** and pick:
+Everything refreshes by itself on the 3rd of each month. If a source is down or its
+page has changed, its old data is kept and the run is marked as failed.
+
+To refresh by hand, open the **Actions** tab, choose **Get data**, press **Run workflow** and pick:
 
 - **Station list**: builds `data/stations.csv` from the government's NaPTAN data
 - **Walk list**: rebuilds `data/walks.json` from the Saturday Walkers Club
@@ -17,6 +20,7 @@ Open the **Actions** tab, choose **Get data**, press **Run workflow** and pick:
 - **Train times**: works out Saturday, Sunday and weekday journey times and one-ticket walks from the
   national timetable. Run it when timetables change (usually May and December),
   and after **Walk list** if new walks have been added
+- **Everything**: the full monthly refresh
 
 Walks whose stations can't be worked out go to `data/review.csv`. To settle one,
 add its id and station codes (from `data/stations.csv`) to `data/overrides.csv`.
