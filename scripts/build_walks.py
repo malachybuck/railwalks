@@ -215,7 +215,10 @@ def settle(walk, centre, stations):
 
 
 def difficulty(km, ascent):
-    if km > 20 or (ascent or 0) > 700:
+    """None when the climb isn't known: a short walk can still be a steep one."""
+    if ascent is None:
+        return None
+    if km > 20 or ascent > 700:
         return "Challenging"
     return "Easy" if km < 14 else "Moderate"
 

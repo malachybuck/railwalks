@@ -41,7 +41,7 @@ function matches(w, f) {
     if (w.distance_km < min || w.distance_km >= max) return false;
   }
   if (f.route && w.route_type !== f.route) return false;
-  if (f.difficulty && w.difficulty !== f.difficulty) return false;
+  if (f.difficulty && (w.difficulty ?? "none") !== f.difficulty) return false;
   if (f.area && w.region !== f.area) return false;
   if (f.source && w.source !== f.source) return false;
   return plain(f.q).split(" ").every((word) => w.text.includes(word));
@@ -74,6 +74,11 @@ function hours(h) {
   return `About ${whole || ""}${half} ${h <= 1 ? "hour" : "hours"}`;
 }
 
+function effort(w) {
+  if (w.difficulty) return `${w.difficulty}, about ${Math.round(w.ascent_m / 10) * 10} m climb`;
+  return `${w.distance_km < 14 ? "Short" : w.distance_km <= 20 ? "Medium" : "Long"}, climb not known`;
+}
+
 function duration(mins) {
   const h = Math.floor(mins / 60), m = mins % 60;
   return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(" ");
@@ -104,7 +109,7 @@ function row(w) {
       ${trip && `<p>${trip}</p>`}${ticket ? `<p class="ticket">One day return to ${esc(ticket)} should cover both</p>` : ""}
       ${few.map(([station, n]) => `<p class="few">Only about ${n} trains call at ${esc(station)} on a ${DAY_NAMES[day]}, counting both directions. Plan around them.</p>`).join("")}</div>
     <div class="path">${pathSvg(w)}<b>${w.distance_km} km</b></div>
-    <div class="facts"><strong>${w.difficulty}${w.ascent_m === null ? "" : `, about ${Math.round(w.ascent_m / 10) * 10} m climb`}</strong>
+    <div class="facts"><strong>${effort(w)}</strong>
       <span>${hours(w.est_hours)} walking</span><span>${esc(w.region || "")}</span>
       <span>On ${w.source === "Slow Ways" ? "Slow Ways" : "the Saturday Walkers Club site"}</span></div>
   </li>`;
