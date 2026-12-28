@@ -494,7 +494,7 @@ code,route,url,start,end,distance_km,reviews,stars,verified,better_option
 11534,Edahat two,https://beta.slowways.org/Route/Edahat/11534,Edale,Hathersage,17.3,3,3,1,1
 5448,Waiske one,https://beta.slowways.org/Route/Waiske/5448,Wainfleet All Saints,Skegness,9.7,1,4,0,0
 10994,Gloseda one,https://beta.slowways.org/Route/Gloseda/10994,Glossop,Edale,17.5,1,5,0,0
-3611,Hydglo one,https://beta.slowways.org/Route/Hydglo/3611,Hyde,Glossop,11.0,3,3,0,0
+3611,Hydglo one,https://beta.slowways.org/Route/Hydglo/3611,Hyde,Glossop,11.0,3,3,0,1
 4698,Marglo one,https://beta.slowways.org/Route/Marglo/4698,Marple,Glossop,10.3,1,4,0,0
 7716,Mosglo one,https://beta.slowways.org/Route/Mosglo/7716,Mossley,Glossop,12.2,0,0,0,0
 11485,Romglo two,https://beta.slowways.org/Route/Romglo/11485,Romiley,Glossop,14.1,1,4,0,0
