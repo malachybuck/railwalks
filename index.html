@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Railwalks: country walks you can reach by train</title>
-<meta name="description" content="Find a country walk that starts and finishes at a railway station, by London terminal, length, climb and area.">
+<meta name="description" content="Find a country walk that starts and finishes at a railway station, by starting point, train time, length and area.">
 <meta name="theme-color" content="#0b4f3c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
@@ -54,6 +54,8 @@
           <option value="">Any</option>
           <option value="one">One day return covers it</option>
         </select></label>
+      <label>Published by
+        <select name="source" id="source"><option value="">Any</option></select></label>
       <label class="search">Station or walk
         <input type="search" name="q" placeholder="Lewes, coast, Chilterns" autocomplete="off"></label>
     </div>
@@ -76,7 +78,10 @@
   </div>
 
   <div class="split">
-    <ol id="walks" class="walks" tabindex="-1"></ol>
+    <div>
+      <ol id="walks" class="walks" tabindex="-1"></ol>
+      <button type="button" id="more" class="more" hidden>Show more walks</button>
+    </div>
     <section id="map-panel" hidden aria-label="Map of stations">
       <div id="map"></div>
       <p class="map-note">Dashed lines join the start and finish stations. They don't show the route itself.</p>
@@ -86,7 +91,8 @@
 
 <footer>
   <div class="wrap">
-    <p>Every walk here is published by the <a href="https://www.walkingclub.org.uk/">Saturday Walkers Club</a>, whose site has the directions, maps and GPS files. Railwalks is a free, non-commercial index and isn't run by the club.</p>
+    <p>The walks belong to the <a href="https://www.walkingclub.org.uk/">Saturday Walkers Club</a> and <a href="https://beta.slowways.org/">Slow Ways</a> (&copy; Slow Ways contributors). Follow a walk's link for the directions, maps and GPS files. Railwalks is a free, non-commercial index and isn't run by either of them.</p>
+    <p>Slow Ways routes run between towns and villages, so allow for a short walk to and from the station. We list the ones that people have walked and reviewed, from a <a href="https://beta.slowways.org/user/waylist/station-to-station-slowways/14706">collection by Hugh Hudson</a>.</p>
     <p>Walking times are estimates without stops. Train times are typical for a Saturday morning. Check yours with <a href="https://www.nationalrail.co.uk/">National Rail</a> before you set out, especially on Sundays.</p>
     <p>Ticket advice is worked out from the rail network, not from the ticket rules. Some tickets don't let you break your journey or use every route, so check before you buy.</p>
     <p>Stations: NaPTAN, Department for Transport, under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Train times: worked out from the <a href="https://planarnetwork.github.io/gb-transit/">Planar Network timetable</a> through <a href="https://transitous.org/sources/">Transitous</a>. It contains data derived from Rail Delivery Group under RSP Data Licence, DfT under OGL v3.0 and National Rail Enquiries under National Rail Enquiries Knowledgebase Licence.</p>

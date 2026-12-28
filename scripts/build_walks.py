@@ -28,11 +28,67 @@ HUBS = {
 CITIES = ["Birmingham New Street", "Bristol Temple Meads", "Cardiff Central", "Edinburgh Waverley",
           "Exeter St Davids", "Glasgow Central", "Glasgow Queen Street", "Leeds", "Liverpool Lime Street",
           "Manchester Piccadilly", "Newcastle", "Nottingham", "Sheffield", "York"]
+FEW_TRAINS = 16    # calls on a Saturday, both directions together, below which we warn people
 LONDON_LIMIT, CITY_LIMIT = 120, 90    # longest journey, in minutes, for a terminal the source doesn't list
 ABROAD = {"Algarve", "Northern France"}
 HERITAGE = re.compile(r"(Railway|Tramway)\)$|^Corfe Castle$")   # not on the national network
 # Slow Ways places whose station has a different name.
-PLACES = {}
+PLACES = {
+    "Adwick le Street": ["Adwick"],
+    "Barnetby le Wold": ["Barnetby"],
+    "Barton-upon-Humber": ["Barton-on-Humber"],
+    "Birmingham": ["Birmingham New Street"],
+    "Burton upon Trent": ["Burton-on-Trent"],
+    "Ince-in-Makerfield": ["Ince (Manchester)"],
+    "Southampton": ["Southampton Central"],
+    "Borehamwood": ["Elstree & Borehamwood"],
+    "Burry Port": ["Pembrey & Burry Port"],
+    "Camden Town": ["Camden Road"],
+    "Croydon": ["East Croydon", "West Croydon"],
+    "Currie": ["Curriehill"],
+    "Dalton-in-Furness": ["Dalton"],
+    "Didsbury": ["East Didsbury"],
+    "Dinas Powis": ["Dinas Powys"],
+    "Dulwich": ["East Dulwich", "West Dulwich", "North Dulwich"],
+    "Eggborough": ["Whitley Bridge"],
+    "Eton": ["Windsor & Eton Riverside", "Windsor & Eton Central"],
+    "Euston": ["London Euston"],
+    "Great Bedwyn": ["Bedwyn"],
+    "Great Wyrley": ["Landywood"],
+    "Hamstreet": ["Ham Street"],
+    "High Bentham": ["Bentham"],
+    "Hoyland": ["Elsecar"],
+    "King's Cross & St Pancras": ["London Kings Cross"],
+    "Kirton in Lindsey": ["Kirton Lindsey"],
+    "Litherland": ["Seaforth & Litherland"],
+    "Liverpool Street": ["London Liverpool Street"],
+    "Llandrindod Wells": ["Llandrindod"],
+    "Llanwrtyd Wells": ["Llanwrtyd"],
+    "Lytham St Anne's": ["St Annes-on-the-Sea"],
+    "Marske-by-the-Sea": ["Marske"],
+    "Monument": ["London Cannon Street", "London Fenchurch Street"],
+    "National Exhibition Centre (NEC)": ["Birmingham International"],
+    "Newark-on-Trent": ["Newark North Gate", "Newark Castle"],
+    "Old Kilpatrick": ["Kilpatrick"],
+    "Oldbury (Sandwell)": ["Sandwell & Dudley"],
+    "Paddington": ["London Paddington"],
+    "Portslade-by-Sea": ["Portslade"],
+    "Radcliffe-on-Trent": ["Radcliffe (Notts)"],
+    "Richmond-upon-Thames": ["Richmond (London)"],
+    "Royal Leamington Spa": ["Leamington Spa"],
+    "Royal Tunbridge Wells": ["Tunbridge Wells"],
+    "Saltburn-by-the-Sea": ["Saltburn"],
+    "Shipton under Wychwood": ["Shipton"],
+    "Southend-on-Sea": ["Southend Central", "Southend Victoria"],
+    "Staines-upon-Thames": ["Staines"],
+    "Stockton-on-Tees": ["Stockton"],
+    "Sunbury-on-Thames": ["Sunbury"],
+    "Tarbet": ["Arrochar & Tarbet"],
+    "Victoria": ["London Victoria"],
+    "Wainfleet All Saints": ["Wainfleet"],
+    "Waterloo": ["London Waterloo"],
+    "Wood Green": ["Alexandra Palace"],
+}
 UPLAND = {"Peak District", "Brecon Beacons", "Yorkshire Dales", "Lake District", "Cumbria", "Snowdonia",
           "Exmoor", "Dartmoor", "Dorset", "Isle of Wight", "Gower"}
 TYPICAL_CLIMB = 16    # metres per km, used for walking time when the climb isn't known
@@ -213,7 +269,7 @@ def settle_places(walk, stations):
     """Match a Slow Ways route, which runs between places. Both stations have to fit
     the length of the route; if a town has several, use the busiest."""
     def options(place):
-        places = PLACES.get(place, re.split(r" & | and ", place) if "Cross" in place else [place])
+        places = PLACES.get(place, [place])
         rows = []
         for p in places + [re.sub(r"\s*\(.*?\)", "", places[0])]:
             exact, longer = stations.find(p)
@@ -228,7 +284,7 @@ def settle_places(walk, stations):
     if not pairs:
         return None, None, "no pair of stations fits the length of the route"
     # The right places are the ones whose names match exactly; then the busiest stations.
-    full = {norm(x) for p in walk["ends"] for x in (p, re.sub(r"\s*\(.*?\)", "", p))}
+    full = {norm(x) for q in walk["ends"] for p in PLACES.get(q, [q]) for x in (p, re.sub(r"\s*\(.*?\)", "", p))}
     exactness = lambda p: sum(bool(x["keys"] & full) for x in p)
     top = max(pairs, key=lambda p: (exactness(p), min(stations.trains.get(x["code"], 0) for x in p)))
     main = lambda x, rows: max((r for r in rows if km_apart(r, x) < 5),
@@ -306,6 +362,8 @@ def main():
             kind = "linear"
         else:
             kind, start, end, why = settle(w, centres.get(w["region"]), stations)
+        if not why and 0 in (trains.get(start["code"]), trains.get(end["code"])):
+            why = "no Saturday trains at one of the stations"
         if why:
             review.append({"id": w["id"], "title": w["title"], "region": w["region"],
                            "reason": why, "url": w["url"]})
@@ -322,6 +380,9 @@ def main():
             "end_lat": end["lat"], "end_lon": end["lon"],
             "region": w["region"], "protected_area": w["protected_area"],
             "hubs": hubs,
+            "few_trains": [{"station": s["name"], "trains": trains[s["code"]]}
+                           for s in ([start] if start is end else [start, end])
+                           if trains.get(s["code"], 999) < FEW_TRAINS],
             "one_ticket": None if w["region"] == "London" or not hubs else any(h["ticket_to"] for h in hubs),
             "route_type": kind, "distance_km": w["distance_km"], "ascent_m": w["ascent_m"],
             "est_hours": round((w["distance_km"] / 5 + (w["ascent_m"] or w["distance_km"] * TYPICAL_CLIMB) / 600) * 2) / 2,

@@ -133,114 +133,23 @@ swc-440,Ingleborough via Moughton Scars and Gaping Gill,Yorkshire Dales,no stati
 swc-441,Pen-y-ghent and Plover Hill,Yorkshire Dales,no station named in the title,https://www.walkingclub.org.uk/walk/pen-y-ghent-and-plover-hill/
 swc-428,Pendle Hill,Yorkshire Dales,no station named in the title,https://www.walkingclub.org.uk/walk/pendle-hill/
 swc-438,Whernside,Yorkshire Dales,no station named in the title,https://www.walkingclub.org.uk/walk/whernside/
-sw-10719,Adwick le Street to Doncaster,,no station called Adwick le Street,https://beta.slowways.org/Route/Adwdon/10719
-sw-2703,Ashford (Spelthorne) to Sunbury-on-Thames,,no station called Sunbury-on-Thames,https://beta.slowways.org/Route/Ashsun/2703
-sw-3432,Barrow-in-Furness to Dalton-in-Furness,,no station called Dalton-in-Furness,https://beta.slowways.org/Route/Bardal/3432
-sw-10118,Barry to Dinas Powis,,no station called Dinas Powis,https://beta.slowways.org/Route/Bardin/10118
-sw-5639,Barton-upon-Humber to Barnetby le Wold,,no station called Barton-upon-Humber,https://beta.slowways.org/Route/Bartbar/5639
 sw-7483,Battersea to Kennington,,no station called Kennington,https://beta.slowways.org/Route/Batken/7483
-sw-9934,Bingham to Newark-on-Trent,,no station called Newark-on-Trent,https://beta.slowways.org/Route/Binnew/9934
-sw-11022,Birmingham to National Exhibition Centre (NEC),,no station called National Exhibition Centre (NEC),https://beta.slowways.org/Route/Birnat/11022
-sw-10687,Bishopton to Old Kilpatrick,,no station called Old Kilpatrick,https://beta.slowways.org/Route/Bisold/10687
-sw-3166,Blackpool to Lytham St Anne's,,no station called Lytham St Anne's,https://beta.slowways.org/Route/Blalyt/3166
-sw-9260,Borehamwood to Potters Bar,,no station called Borehamwood,https://beta.slowways.org/Route/Borpot/9260
-sw-10448,Boston to Wainfleet All Saints,,no station called Wainfleet All Saints,https://beta.slowways.org/Route/Boswai/10448
-sw-4614,Brigg to Barnetby le Wold,,no station called Barnetby le Wold,https://beta.slowways.org/Route/Bribar/4614
-sw-5794,Brigg to Barton-upon-Humber,,no station called Barton-upon-Humber,https://beta.slowways.org/Route/Brigbar/5794
-sw-10647,Brixton to Dulwich,,no station called Dulwich,https://beta.slowways.org/Route/Bridul/10647
-sw-8654,Burry Port to Llanelli,,no station called Burry Port,https://beta.slowways.org/Route/Burlla/8654
-sw-9869,Camden Town to Highbury & Islington,,no station called Camden Town,https://beta.slowways.org/Route/Camhig/9869
-sw-2940,Camden Town to Wood Green,,no station called Camden Town,https://beta.slowways.org/Route/Camwoo/2940
+sw-4614,Brigg to Barnetby le Wold,,no Saturday trains at one of the stations,https://beta.slowways.org/Route/Bribar/4614
+sw-5794,Brigg to Barton-upon-Humber,,no Saturday trains at one of the stations,https://beta.slowways.org/Route/Brigbar/5794
 sw-9272,Canary Wharf to Stratford,,no station called Canary Wharf,https://beta.slowways.org/Route/Canstr/9272
-sw-9035,Cannock to Great Wyrley,,no station called Great Wyrley,https://beta.slowways.org/Route/Cangre/9035
-sw-11275,Carnforth to High Bentham,,no station called High Bentham,https://beta.slowways.org/Route/Carhig/11275
-sw-9666,Chapeltown to Hoyland,,no station called Hoyland,https://beta.slowways.org/Route/Chahoy/9666
-sw-2454,Croydon to Crystal Palace,,no station called Croydon,https://beta.slowways.org/Route/Crocry/2454
-sw-11603,Croydon to Elmers End,,no station called Croydon,https://beta.slowways.org/Route/Croelm/11603
-sw-9143,Currie to Edinburgh,,no station called Currie,https://beta.slowways.org/Route/Curedi/9143
-sw-2592,Dalton-in-Furness to Ulverston,,no station called Dalton-in-Furness,https://beta.slowways.org/Route/Dalulv/2592
-sw-2775,Darlington to Stockton-on-Tees,,no station called Stockton-on-Tees,https://beta.slowways.org/Route/Darsto/2775
-sw-8671,Didsbury to Levenshulme,,no station called Didsbury,https://beta.slowways.org/Route/Didlev/8671
-sw-9571,Didsbury to Stockport,,no station called Didsbury,https://beta.slowways.org/Route/Didsto/9571
-sw-9274,Dinas Powis to Cardiff,,no station called Dinas Powis,https://beta.slowways.org/Route/Dincar/9274
-sw-2283,Dinas Powis to Penarth,,no station called Dinas Powis,https://beta.slowways.org/Route/Dinpen/2283
 sw-1788,Ditton to Maidstone,,no station called Ditton,https://beta.slowways.org/Route/Ditmai/1788
-sw-2823,Dulwich to Catford,,no station called Dulwich,https://beta.slowways.org/Route/Dulcat/2823
-sw-5948,Dulwich to Crystal Palace,,no station called Dulwich,https://beta.slowways.org/Route/Dulcry/5948
-sw-3299,Dulwich to Peckham,,no station called Dulwich,https://beta.slowways.org/Route/Dulpec/3299
-sw-10562,Dumbarton to Old Kilpatrick,,no station called Old Kilpatrick,https://beta.slowways.org/Route/Dumold/10562
-sw-5251,Eggborough to Selby,,no station called Eggborough,https://beta.slowways.org/Route/Eggsel/5251
-sw-10556,Eggborough to Snaith,,no station called Eggborough,https://beta.slowways.org/Route/Eggsna/10556
-sw-3516,Egham to Staines-upon-Thames,,no station called Staines-upon-Thames,https://beta.slowways.org/Route/Eghsta/3516
-sw-2251,Eton to Slough,,no station called Eton,https://beta.slowways.org/Route/Etoslo/2251
+sw-1991,East Boldon to Sunderland,,no Saturday trains at one of the stations,https://beta.slowways.org/Route/Eassun/1991
 sw-9254,Fulham to Clapham Junction,,no station called Fulham,https://beta.slowways.org/Route/Fulcla/9254
-sw-7632,Garelochhead to Tarbet,,no station called Tarbet,https://beta.slowways.org/Route/Gartar/7632
-sw-3053,Gatley to Didsbury,,no station called Didsbury,https://beta.slowways.org/Route/Gatdid/3053
-sw-10890,Great Bedwyn to Hungerford,,no station called Great Bedwyn,https://beta.slowways.org/Route/Grebhun/10890
-sw-5247,Great Wyrley to Bloxwich,,no station called Great Wyrley,https://beta.slowways.org/Route/Greblo/5247
-sw-9718,Hampstead Heath to Wood Green,,no station called Wood Green,https://beta.slowways.org/Route/Hamwoo/9718
-sw-10153,Hamstreet to Ashford (Kent),,no station called Hamstreet,https://beta.slowways.org/Route/Hamash/10153
-sw-6285,Helensburgh to Tarbet,,no station called Tarbet,https://beta.slowways.org/Route/Heltar/6285
-sw-4790,Hessle to Barton-upon-Humber,,no station called Barton-upon-Humber,https://beta.slowways.org/Route/Hesbar/4790
-sw-5345,Hoyland to Rotherham,,no station called Hoyland,https://beta.slowways.org/Route/Hoyrot/5345
-sw-10442,Ince-in-Makerfield to Hindley,,no station called Ince-in-Makerfield,https://beta.slowways.org/Route/Inchin/10442
-sw-138,Kenilworth to Royal Leamington Spa,,no station called Royal Leamington Spa,https://beta.slowways.org/Route/Kenroy/138
 sw-9358,Kennington to Peckham,,no station called Kennington,https://beta.slowways.org/Route/Kenpec/9358
-sw-2960,Kilburn to Camden Town,,no station called Camden Town,https://beta.slowways.org/Route/Kilcam/2960
-sw-8986,Kilburn to Paddington,,no station called Paddington,https://beta.slowways.org/Route/Kilpad/8986
-sw-7158,Kirknewton to Currie,,no station called Currie,https://beta.slowways.org/Route/Kircur/7158
-sw-5222,Kirton in Lindsey to Brigg,,no station called Kirton in Lindsey,https://beta.slowways.org/Route/Kirbri/5222
-sw-10234,Lancaster to High Bentham,,no station called High Bentham,https://beta.slowways.org/Route/Lanchig/10234
-sw-4407,Leigh-on-Sea to Southend-on-Sea,,no station called Southend-on-Sea,https://beta.slowways.org/Route/Leigsou/4407
-sw-4612,Litherland to Kirkby,,no station called Litherland,https://beta.slowways.org/Route/Litkir/4612
+sw-5222,Kirton in Lindsey to Brigg,,no Saturday trains at one of the stations,https://beta.slowways.org/Route/Kirbri/5222
 sw-9655,Liverpool to Garston,,no pair of stations fits the length of the route,https://beta.slowways.org/Route/Livgar/9655
-sw-11599,Liverpool Street to Canary Wharf,,no station called Liverpool Street,https://beta.slowways.org/Route/Livcan/11599
-sw-3300,Liverpool Street to Dalston,,no station called Liverpool Street,https://beta.slowways.org/Route/Livdal/3300
-sw-10155,Llandovery to Llanwrtyd Wells,,no station called Llanwrtyd Wells,https://beta.slowways.org/Route/Llandllanw/10155
-sw-10433,Llandrindod Wells to Knighton,,no station called Llandrindod Wells,https://beta.slowways.org/Route/Llakni/10433
-sw-10417,Lytham St Anne's to Kirkham,,no station called Lytham St Anne's,https://beta.slowways.org/Route/Lytkir/10417
-sw-9663,Maidenhead to Eton,,no station called Eton,https://beta.slowways.org/Route/Maieto/9663
-sw-1579,Marske-by-the-Sea to Saltburn-by-the-Sea,,no station called Marske-by-the-Sea,https://beta.slowways.org/Route/Marsal/1579
-sw-10452,Mitcham to Croydon,,no station called Croydon,https://beta.slowways.org/Route/Mitcro/10452
-sw-4064,Monument to Canary Wharf,,no station called Monument,https://beta.slowways.org/Route/Moncan/4064
-sw-5577,Norbury to Croydon,,no station called Croydon,https://beta.slowways.org/Route/Norcro/5577
+sw-11599,Liverpool Street to Canary Wharf,,no station called Canary Wharf,https://beta.slowways.org/Route/Livcan/11599
+sw-4064,Monument to Canary Wharf,,no station called Canary Wharf,https://beta.slowways.org/Route/Moncan/4064
 sw-8897,Northwood to Watford,,no station called Northwood,https://beta.slowways.org/Route/Norwat/8897
-sw-6137,Old Kilpatrick to Clydebank,,no station called Old Kilpatrick,https://beta.slowways.org/Route/Oldcly/6137
-sw-4524,Oldbury (Sandwell) to Smethwick,,no station called Oldbury (Sandwell),https://beta.slowways.org/Route/Oldsme/4524
-sw-3642,Paddington to Euston,,no station called Paddington,https://beta.slowways.org/Route/Padeus/3642
-sw-10304,Penkridge to Great Wyrley,,no station called Great Wyrley,https://beta.slowways.org/Route/Pengre/10304
-sw-1496,Portslade-by-Sea to Brighton,,no station called Portslade-by-Sea,https://beta.slowways.org/Route/Portbri/1496
 sw-2854,Putney to Fulham,,no station called Fulham,https://beta.slowways.org/Route/Putful/2854
-sw-10017,Radcliffe-on-Trent to Bingham,,no station called Radcliffe-on-Trent,https://beta.slowways.org/Route/Radbin/10017
-sw-9111,Radlett to Borehamwood,,no station called Borehamwood,https://beta.slowways.org/Route/Radbor/9111
-sw-1617,Redcar to Marske-by-the-Sea,,no station called Marske-by-the-Sea,https://beta.slowways.org/Route/Redmar/1617
-sw-9080,Richmond-upon-Thames to Ealing Broadway,,no station called Richmond-upon-Thames,https://beta.slowways.org/Route/Riceal/9080
-sw-9037,Richmond-upon-Thames to Kingston,,no station called Richmond-upon-Thames,https://beta.slowways.org/Route/Rickin/9037
 sw-8653,Rickmansworth to Northwood,,no station called Northwood,https://beta.slowways.org/Route/Ricnor/8653
-sw-11443,Rochford to Southend-on-Sea,,no station called Southend-on-Sea,https://beta.slowways.org/Route/Rocsou/11443
-sw-8976,Rowley Regis to Oldbury (Sandwell),,no station called Oldbury (Sandwell),https://beta.slowways.org/Route/Rowold/8976
-sw-10612,Royal Tunbridge Wells to Paddock Wood,,no station called Royal Tunbridge Wells,https://beta.slowways.org/Route/Roypad/10612
-sw-8487,Rye to Hamstreet,,no station called Hamstreet,https://beta.slowways.org/Route/Ryeham/8487
-sw-9098,Shepherds Bush to Paddington,,no station called Paddington,https://beta.slowways.org/Route/Shepad/9098
-sw-1130,Shipton under Wychwood to Charlbury,,no station called Shipton under Wychwood,https://beta.slowways.org/Route/Shicha/1130
-sw-11355,Solihull to National Exhibition Centre (NEC),,no station called National Exhibition Centre (NEC),https://beta.slowways.org/Route/Solnat/11355
-sw-2672,Staines-upon-Thames to Ashford (Spelthorne),,no station called Staines-upon-Thames,https://beta.slowways.org/Route/Staiash/2672
-sw-2258,Staines-upon-Thames to Chertsey,,no station called Staines-upon-Thames,https://beta.slowways.org/Route/Staiche/2258
-sw-2262,Stockton-on-Tees to Middlesbrough,,no station called Stockton-on-Tees,https://beta.slowways.org/Route/Stomid/2262
-sw-3409,Sunbury-on-Thames to Kingston,,no station called Sunbury-on-Thames,https://beta.slowways.org/Route/Sunkin/3409
-sw-2910,Sunbury-on-Thames to Twickenham,,no station called Sunbury-on-Thames,https://beta.slowways.org/Route/Suntwi/2910
-sw-8971,Twickenham to Richmond-upon-Thames,,no station called Richmond-upon-Thames,https://beta.slowways.org/Route/Twiric/8971
-sw-9937,Uttoxeter to Burton upon Trent,,no station called Burton upon Trent,https://beta.slowways.org/Route/Uttbur/9937
-sw-5448,Wainfleet All Saints to Skegness,,no station called Wainfleet All Saints,https://beta.slowways.org/Route/Waiske/5448
-sw-11163,Wallington to Croydon,,no station called Croydon,https://beta.slowways.org/Route/Walcro/11163
+sw-3755,Scunthorpe to Brigg,,no Saturday trains at one of the stations,https://beta.slowways.org/Route/Scubri/3755
 sw-9106,Walsall to Stone Cross,,no station called Stone Cross,https://beta.slowways.org/Route/Walsto/9106
-sw-9750,Warwick to Royal Leamington Spa,,no station called Royal Leamington Spa,https://beta.slowways.org/Route/Warroy/9750
 sw-10009,Waterloo to Kennington,,no station called Kennington,https://beta.slowways.org/Route/Watken/10009
-sw-9723,Waterloo to London Bridge,,no pair of stations fits the length of the route,https://beta.slowways.org/Route/Watlon/9723
-sw-9520,Waterloo to Monument,,no station called Monument,https://beta.slowways.org/Route/Watmon/9520
 sw-1958,West Malling to Ditton,,no station called Ditton,https://beta.slowways.org/Route/Wesdit/1958
 sw-6808,Windygates to Leven,,no station called Windygates,https://beta.slowways.org/Route/Winlev/6808
-sw-9741,Wood Green to Dalston,,no station called Wood Green,https://beta.slowways.org/Route/Woodal/9741
-sw-10042,Wood Green to Enfield Town,,no station called Wood Green,https://beta.slowways.org/Route/Wooenf/10042
-sw-9780,Wood Green to Highbury & Islington,,no station called Wood Green,https://beta.slowways.org/Route/Woohig/9780
-sw-3576,Wood Green to Walthamstow,,no station called Wood Green,https://beta.slowways.org/Route/Woodwal/3576

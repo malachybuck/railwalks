@@ -2,8 +2,10 @@
 
 const $ = (id) => document.getElementById(id);
 const form = $("filters"), list = $("walks"), sortBox = $("sort");
-const FIELDS = ["from", "journey", "ticket", "length", "route", "difficulty", "area", "q"];
+const FIELDS = ["from", "journey", "ticket", "length", "route", "difficulty", "area", "source", "q"];
 const NO_HUB = "none";
+const PAGE = 100;
+let limit = PAGE;
 let walks = [], shown = [], map = null, layer = null;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -36,6 +38,7 @@ function matches(w, f) {
   if (f.route && w.route_type !== f.route) return false;
   if (f.difficulty && w.difficulty !== f.difficulty) return false;
   if (f.area && w.region !== f.area) return false;
+  if (f.source && w.source !== f.source) return false;
   return plain(f.q).split(" ").every((word) => w.text.includes(word));
 }
 
@@ -90,10 +93,12 @@ function row(w) {
   const ticket = w.route_type === "linear" && w.trip?.ticket_to;
   return `<li class="walk" data-id="${w.id}">
     <div><h2><a href="${esc(w.url)}">${esc(w.title)}</a></h2><p>${trains}</p>
-      ${trip && `<p>${trip}</p>`}${ticket ? `<p class="ticket">One day return to ${esc(ticket)} should cover both</p>` : ""}</div>
+      ${trip && `<p>${trip}</p>`}${ticket ? `<p class="ticket">One day return to ${esc(ticket)} should cover both</p>` : ""}
+      ${w.few_trains.map((s) => `<p class="few">Only about ${s.trains} trains a day call at ${esc(s.station)}, counting both directions. Plan around them.</p>`).join("")}</div>
     <div class="path">${pathSvg(w)}<b>${w.distance_km} km</b></div>
     <div class="facts"><strong>${w.difficulty}${w.ascent_m === null ? "" : `, about ${Math.round(w.ascent_m / 10) * 10} m climb`}</strong>
-      <span>${hours(w.est_hours)} walking</span><span>${esc(w.region)}</span></div>
+      <span>${hours(w.est_hours)} walking</span><span>${esc(w.region || "")}</span>
+      <span>On ${w.source === "Slow Ways" ? "Slow Ways" : "the Saturday Walkers Club site"}</span></div>
   </li>`;
 }
 
@@ -106,7 +111,9 @@ function update() {
   $("count").textContent = shown.length === 1 ? "1 walk" : `${shown.length} walks`;
   const active = FIELDS.some((k) => f[k]);
   $("clear").hidden = !active;
-  list.innerHTML = shown.length ? shown.map(row).join("")
+  limit = PAGE;
+  $("more").hidden = shown.length <= limit;
+  list.innerHTML = shown.length ? shown.slice(0, limit).map(row).join("")
     : `<li class="empty">No walks match all of these filters. Try a longer train journey or a different length, or clear the filters to start again.</li>`;
   drawMap();
 
@@ -116,6 +123,14 @@ function update() {
   if (!$("map-panel").hidden) params.set("map", "1");
   const query = params.toString();
   history.replaceState(null, "", query ? `?${query}` : location.pathname);
+}
+
+function showMore() {
+  list.insertAdjacentHTML("beforeend", shown.slice(limit, limit + PAGE).map(row).join(""));
+  const next = list.children[limit];
+  limit += PAGE;
+  $("more").hidden = shown.length <= limit;
+  next?.querySelector("a").focus({ preventScroll: true });
 }
 
 /* ---------- map ---------- */
@@ -193,9 +208,17 @@ async function start() {
   for (const w of walks) {
     w.text = plain([w.title, w.start_station, w.end_station, w.region, w.protected_area || "", ...w.landscape].join(" "));
   }
-  fill($("hub"), [...new Set(walks.flatMap((w) => w.hubs.map((h) => h.hub)))].sort());
-  $("hub").add(new Option("the Tube or outside London", NO_HUB));
-  fill($("area"), [...new Set(walks.map((w) => w.region))].sort());
+  const hubs = [...new Set(walks.flatMap((w) => w.hubs.map((h) => h.hub)))].sort();
+  const inLondon = (h) => h.startsWith("London ") || h === "Moorgate";
+  for (const [label, group] of [["London", hubs.filter(inLondon)], ["Other cities", hubs.filter((h) => !inLondon(h))]]) {
+    const g = document.createElement("optgroup");
+    g.label = label;
+    g.append(...group.map((h) => new Option(h, h)));
+    $("hub").append(g);
+  }
+  $("hub").add(new Option("somewhere else", NO_HUB));
+  fill($("area"), [...new Set(walks.map((w) => w.region).filter(Boolean))].sort());
+  fill($("source"), [...new Set(walks.map((w) => w.source))].sort());
 
   const params = new URLSearchParams(location.search);
   for (const k of FIELDS) {
@@ -210,6 +233,7 @@ async function start() {
   form.addEventListener("input", update);
   form.addEventListener("submit", (e) => { e.preventDefault(); list.focus(); });
   sortBox.addEventListener("change", update);
+  $("more").addEventListener("click", showMore);
   $("clear").addEventListener("click", () => { form.reset(); update(); $("hub").focus(); });
   $("map-toggle").addEventListener("click", () => { showMap($("map-panel").hidden); update(); });
   update();
