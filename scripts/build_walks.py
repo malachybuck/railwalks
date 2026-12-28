@@ -257,7 +257,8 @@ def load_swc(file="swc.csv"):
             # Stations already found from the walk's position. The list often leaves out
             # terminals for these, so work them out when it does.
             walks[-1]["stations"] = (r["start_code"], r["end_code"])
-            walks[-1]["region"] = AREAS.get(r["region"], r["region"])
+            # The club files city walks under the nearest hills, so use the station's county.
+            walks[-1]["region"] = None if r["code"].startswith("city") else AREAS.get(r["region"], r["region"])
             walks[-1]["hub_codes"] = walks[-1]["hub_codes"] or None
     return [w for w in walks if w["region"] not in ABROAD]
 

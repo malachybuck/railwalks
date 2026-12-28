@@ -13,7 +13,7 @@ Open the **Actions** tab, choose **Get data**, press **Run workflow** and pick:
 
 - **Station list**: builds `data/stations.csv` from the government's NaPTAN data
 - **Walk list**: rebuilds `data/walks.json` from the Saturday Walkers Club
-  and Slow Ways list pages
+  (day, short and city walks) and Slow Ways list pages
 - **Train times**: works out Saturday, Sunday and weekday journey times and one-ticket walks from the
   national timetable. Run it when timetables change (usually May and December),
   and after **Walk list** if new walks have been added

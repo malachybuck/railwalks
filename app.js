@@ -86,6 +86,7 @@ function duration(mins) {
 
 function tripText(w, day) {
   const t = w.trip;
+  if (!t && w.start_code.startsWith("940")) return "On the Tube or DLR";
   if (!t) return !w.hubs.length ? "" : `From ${andList(w.hubs.map((h) => shortHub(h.hub)))}`
     + (w.start_code.startsWith("9100") ? `. No usual ${DAY_NAMES[day]} morning train, so check first.` : "");
   const often = Math.round(t.trains_per_hour);
