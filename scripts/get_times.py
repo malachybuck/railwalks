@@ -3,13 +3,13 @@ Step 3: journey times from the London terminals and other big cities, worked out
 
 Uses the national rail timetable published by Transitous (converted by Planar
 Network). For each terminal and each station in data/walks.json it finds the
-typical trip on a Saturday morning, and which single day return would cover a
+typical trip on a Saturday and a Sunday morning, and which single day return would cover a
 station-to-station walk.
 
 Saves:
-  data/times.csv    terminal, station, minutes, trains an hour, changes, operator
+  data/times.csv    day, terminal, station, minutes, trains an hour, changes, operator
   data/tickets.csv  terminal, start, finish, station the return ticket should be to
-  data/service.csv  how many trains call at each station on a Saturday
+  data/service.csv  how many trains call at each station on a Saturday and a Sunday
 
 Run:  python scripts/get_times.py --service    (just service.csv, needed to match stations)
       python scripts/get_times.py
@@ -37,9 +37,10 @@ AGENT = "Railwalks/0.1 (non-commercial; +https://github.com/malachybuck/railwalk
 ZIP = Path("cache/gb_rail.zip")
 DATA = Path("data")
 
-LEAVE_FROM, LEAVE_BY = 8 * 60, 11 * 60     # Saturday morning departures, in minutes
-LATEST = 17 * 60
-MAX_DAYS = 10             # Saturdays to look at
+# Morning departures to look at, in minutes. Sunday trains start later.
+LEAVE = {"sat": (8 * 60, 11 * 60), "sun": (9 * 60, 12 * 60)}
+LATEST = 18 * 60
+MAX_DAYS = 10             # Saturdays, and Sundays, to look at
 CHANGE, CHANGE_LONDON = 5, 10   # minutes allowed to change trains
 MAX_MINS = 240
 KEEP_MINS = 240           # longest journey worth saving
@@ -76,23 +77,23 @@ def download():
     return zipfile.ZipFile(ZIP)
 
 
-def saturdays(z):
-    """Saturdays the timetable covers, skipping Christmas and New Year."""
+def days_to_check(z, weekday):
+    """The Saturdays (5) or Sundays (6) the timetable covers, skipping Christmas and New Year."""
     info = next(table(z, "feed_info"))
     parse = lambda s: datetime.strptime(s, "%Y%m%d").date()
     day, last = max(parse(info["feed_start_date"]), date.today()), parse(info["feed_end_date"])
     days = []
     while day <= last:
-        if day.weekday() == 5 and not (day.month == 12 and day.day > 20) and not (day.month == 1 and day.day < 5):
+        if day.weekday() == weekday and not (day.month == 12 and day.day > 20) and not (day.month == 1 and day.day < 5):
             days.append(day)
         day += timedelta(1)
     return days[:MAX_DAYS]
 
 
 def running(z, day):
-    ymd = day.strftime("%Y%m%d")
+    ymd, name = day.strftime("%Y%m%d"), day.strftime("%A").lower()
     on = {r["service_id"] for r in table(z, "calendar")
-          if r["saturday"] == "1" and r["start_date"] <= ymd <= r["end_date"]}
+          if r[name] == "1" and r["start_date"] <= ymd <= r["end_date"]}
     for r in table(z, "calendar_dates"):
         if r["date"] == ymd:
             (on.add if r["exception_type"] == "1" else on.discard)(r["service_id"])
@@ -219,10 +220,13 @@ def match_codes(codes, station, crs, place):
 def main():
     walks = json.loads((DATA / "walks.json").read_text(encoding="utf-8"))
     z = download()
-    days = saturdays(z)
-    if len(days) < 3:
-        sys.exit("The timetable covers too few Saturdays. Not saving.")
-    print("Saturdays:", ", ".join(map(str, days)))
+    sat, sun = days_to_check(z, 5), days_to_check(z, 6)
+    if min(len(sat), len(sun)) < 3:
+        sys.exit("The timetable covers too few weekends. Not saving.")
+    print("Saturdays:", ", ".join(map(str, sat)))
+    print("Sundays:", ", ".join(map(str, sun)))
+    days = sat + sun
+    groups = {"sat": range(len(sat)), "sun": range(len(sat), len(days))}
 
     crs, place = {}, {}
     for r in table(z, "stops"):
@@ -254,22 +258,27 @@ def main():
             calls[r["trip_id"]].append((int(r["stop_sequence"]), minutes(a), minutes(d), crs[r["stop_id"]],
                                         r["pickup_type"] != "1", r["drop_off_type"] != "1"))
     if service_only:
-        count = defaultdict(int)
+        count = {day: Counter() for day in groups}
         for t, c in calls.items():
             for x in {x[3] for x in c}:
-                count[x] += len(trip_days[t])
-        rows = [(c, round(count[k] / len(days))) for c, k in sorted(to_crs.items())]
-        pd.DataFrame(rows, columns=["code", "trains"]).to_csv(DATA / "service.csv", index=False)
+                for day, group in groups.items():
+                    count[day][x] += sum(d in group for d in trip_days[t])
+        rows = [(c, round(count["sat"][k] / len(sat)), round(count["sun"][k] / len(sun)))
+                for c, k in sorted(to_crs.items())]
+        pd.DataFrame(rows, columns=["code", "trains", "sunday"]).to_csv(DATA / "service.csv", index=False)
         print(f"Saved {len(rows)} stations to data/service.csv")
         return
 
-    pairs = set()
-    for c in calls.values():
+    pairs, every = set(), set()     # tickets use the normal Saturday network, not Sunday diversions
+    for t, c in calls.items():
         c.sort()
-        pairs |= {tuple(sorted((x[3], y[3]))) for x, y in zip(c, c[1:]) if x[3] != y[3]}
+        links = {tuple(sorted((x[3], y[3]))) for x, y in zip(c, c[1:]) if x[3] != y[3]}
+        every |= links
+        if trip_days[t][0] < len(sat):
+            pairs |= links
     print(f"{len(calls)} trains, {len(pairs)} links")
 
-    ids = {c: i for i, c in enumerate(sorted({x for p in pairs for x in p}))}
+    ids = {c: i for i, c in enumerate(sorted({x for p in every for x in p}))}
     change = np.full(len(ids), CHANGE, np.int32)
     for c in HUB_CRS.values():
         change[ids[c]] = CHANGE_LONDON
@@ -277,63 +286,64 @@ def main():
     wanted = {(h, to_crs[w["start_code"]]) for w in walks for h in HUB_CRS if w["start_code"] in to_crs}
     wanted = {(h, s) for h, s in wanted if HUB_CRS[h] != s}
     hubs = sorted({h for h, _ in wanted})
-    found = defaultdict(lambda: {"any": [], "direct": [], "ops": Counter()})
-    for d in range(len(days)):
-        trips = [t for t in calls if d in trip_days[t]]
-        rows = []
-        direct = defaultdict(list)
-        for n, t in enumerate(trips):
-            c = calls[t]
-            for x, y in zip(c, c[1:]):
-                if x[3] != y[3] and LEAVE_FROM <= x[2] <= LATEST:
-                    rows.append((x[2], y[1], x[0], ids[x[3]], ids[y[3]], n, x[4], y[5]))
-            for i, x in enumerate(c):
-                if x[3] in HUB_CRS.values() and x[4] and LEAVE_FROM <= x[2] < LEAVE_BY:
-                    for y in c[i + 1:]:
-                        if y[5]:
-                            direct[x[3], y[3]].append((x[2], y[1], trip_op[t]))
-        rows.sort()
-        a = np.array(rows, np.int32)
-        for hub in hubs:
-            start = ids[HUB_CRS[hub]]
-            leave = sorted({r[0] for r in rows if r[3] == start and r[6] and r[0] < LEAVE_BY})
-            targets = [s for h, s in wanted if h == hub]
-            got = defaultdict(list)
-            for t0 in leave:
-                best, legs = earliest(start, t0, a[:, 0], a[:, 1], a[:, 3], a[:, 4], a[:, 5],
-                                      a[:, 6], a[:, 7], change, len(ids), len(trips), LATEST)
+    out = []
+    for day, group in groups.items():
+        leave_from, leave_by = LEAVE[day]
+        found = defaultdict(lambda: {"any": [], "direct": [], "ops": Counter()})
+        for d in group:
+            trips = [t for t in calls if d in trip_days[t]]
+            rows = []
+            direct = defaultdict(list)
+            for n, t in enumerate(trips):
+                c = calls[t]
+                for x, y in zip(c, c[1:]):
+                    if x[3] != y[3] and leave_from <= x[2] <= LATEST:
+                        rows.append((x[2], y[1], x[0], ids[x[3]], ids[y[3]], n, x[4], y[5]))
+                for i, x in enumerate(c):
+                    if x[3] in HUB_CRS.values() and x[4] and leave_from <= x[2] < leave_by:
+                        for y in c[i + 1:]:
+                            if y[5]:
+                                direct[x[3], y[3]].append((x[2], y[1], trip_op[t]))
+            rows.sort()
+            a = np.array(rows, np.int32)
+            for hub in hubs:
+                start = ids[HUB_CRS[hub]]
+                leave = sorted({r[0] for r in rows if r[3] == start and r[6] and r[0] < leave_by})
+                targets = [s for h, s in wanted if h == hub]
+                got = defaultdict(list)
+                for t0 in leave:
+                    best, legs = earliest(start, t0, a[:, 0], a[:, 1], a[:, 3], a[:, 4], a[:, 5],
+                                          a[:, 6], a[:, 7], change, len(ids), len(trips), LATEST)
+                    for s in targets:
+                        if s in ids and best[ids[s]] - t0 <= MAX_MINS:
+                            got[s].append((t0, int(best[ids[s]]), int(legs[ids[s]]) - 1))
                 for s in targets:
-                    if s in ids and best[ids[s]] - t0 <= MAX_MINS:
-                        got[s].append((t0, int(best[ids[s]]), int(legs[ids[s]]) - 1))
-            for s in targets:
-                f = found[hub, s]
-                if got[s]:
-                    f["any"].append(not_overtaken(got[s]))
-                through = not_overtaken(direct[HUB_CRS[hub], s])
-                if through:
-                    f["direct"].append(through)
-                    f["ops"].update(op for _, _, op in through)
+                    f = found[hub, s]
+                    if got[s]:
+                        f["any"].append(not_overtaken(got[s]))
+                    through = not_overtaken(direct[HUB_CRS[hub], s])
+                    if through:
+                        f["direct"].append(through)
+                        f["ops"].update(op for _, _, op in through)
 
-    hours = (LEAVE_BY - LEAVE_FROM) / 60
-    med = statistics.median
-    out, missing = [], []
-    enough = max(3, len(days) // 3)     # ignore trips only possible on odd days
-    for hub, s in sorted(wanted):
-        f = found[hub, s]
-        if len(f["any"]) < enough:
-            missing.append(f"{hub} to {s}")
-            continue
-        mins = med(med(t[1] - t[0] for t in day) for day in f["any"])
-        rate = med(len(day) for day in f["any"]) / hours
-        changes = round(med(med(t[2] for t in day) for day in f["any"]))
-        # Prefer the direct train when it runs at least about hourly and isn't much slower.
-        if len(f["direct"]) >= max(enough, len(days) / 2):
-            dm = med(med(t[1] - t[0] for t in day) for day in f["direct"])
-            dr = med(len(day) for day in f["direct"]) / hours
-            if dr >= 0.6 and dm <= mins + 15:
-                mins, rate, changes = dm, dr, 0
-        out.append({"hub": hub, "crs": s, "mins": int(mins + 0.5), "per_hour": round(rate, 1), "changes": changes,
-                    "operator": f["ops"].most_common(1)[0][0] if changes == 0 and f["ops"] else ""})
+        hours = (leave_by - leave_from) / 60
+        med = statistics.median
+        enough = max(3, len(group) // 3)     # ignore trips only possible on odd days
+        for hub, s in sorted(wanted):
+            f = found[hub, s]
+            if len(f["any"]) < enough:
+                continue
+            mins = med(med(t[1] - t[0] for t in one) for one in f["any"])
+            rate = med(len(one) for one in f["any"]) / hours
+            changes = round(med(med(t[2] for t in one) for one in f["any"]))
+            # Prefer the direct train when it runs at least about hourly and isn't much slower.
+            if len(f["direct"]) >= max(enough, len(group) / 2):
+                dm = med(med(t[1] - t[0] for t in one) for one in f["direct"])
+                dr = med(len(one) for one in f["direct"]) / hours
+                if dr >= 0.6 and dm <= mins + 15:
+                    mins, rate, changes = dm, dr, 0
+            out.append({"day": day, "hub": hub, "crs": s, "mins": int(mins + 0.5), "per_hour": round(rate, 1), "changes": changes,
+                        "operator": f["ops"].most_common(1)[0][0] if changes == 0 and f["ops"] else ""})
     out = [o for o in out if o["mins"] <= KEEP_MINS]
     print(f"{len(out)} journeys worked out")
     if len(out) < 1000:
@@ -349,8 +359,8 @@ def main():
 
     tickets = {}
     reach = defaultdict(list)
-    for o in out:
-        reach[o["crs"]].append(o["hub"])
+    for crs_code, hub in sorted({(o["crs"], o["hub"]) for o in out}):
+        reach[crs_code].append(hub)
     for w in walks:
         if w["route_type"] == "linear" and w["start_code"] in to_crs and w["end_code"] in to_crs:
             a, b = to_crs[w["start_code"]], to_crs[w["end_code"]]
