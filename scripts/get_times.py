@@ -331,22 +331,22 @@ def main():
                         f["ops"].update(op for _, _, op in through)
 
         hours = (leave_by - leave_from) / 60
-        med = statistics.median
+        med, typical = statistics.median, statistics.median_low
         enough = max(3, len(group) // 3)     # ignore trips only possible on odd days
         for hub, s in sorted(wanted):
             f = found[hub, s]
             if len(f["any"]) < enough:
                 continue
-            mins = med(med(t[1] - t[0] for t in one) for one in f["any"])
+            # Always a real trip, never an average of a direct train and a slow connection.
+            mins, changes = typical([typical([(t[1] - t[0], t[2]) for t in one]) for one in f["any"]])
             rate = med(len(one) for one in f["any"]) / hours
-            changes = round(med(med(t[2] for t in one) for one in f["any"]))
             # Prefer the direct train when it runs at least about hourly and isn't much slower.
             if len(f["direct"]) >= max(enough, len(group) / 2):
-                dm = med(med(t[1] - t[0] for t in one) for one in f["direct"])
+                dm = typical([typical([t[1] - t[0] for t in one]) for one in f["direct"]])
                 dr = med(len(one) for one in f["direct"]) / hours
                 if dr >= 0.6 and dm <= mins + 15:
                     mins, rate, changes = dm, dr, 0
-            out.append({"day": day, "hub": hub, "crs": s, "mins": int(mins + 0.5), "per_hour": round(rate, 1), "changes": changes,
+            out.append({"day": day, "hub": hub, "crs": s, "mins": mins, "per_hour": round(rate, 1), "changes": changes,
                         "operator": f["ops"].most_common(1)[0][0] if changes == 0 and f["ops"] else ""})
     out = [o for o in out if o["mins"] <= KEEP_MINS]
     print(f"{len(out)} journeys worked out")
