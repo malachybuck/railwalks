@@ -16,8 +16,10 @@ soup = BeautifulSoup(r.text, "html.parser")
 rows = []
 for tr in soup.find("table").find_all("tr"):
     td = tr.find_all("td", recursive=False)
-    if not td: continue
-    a = td[0].find("a", href=True)
+    a = td and td[0].find("a", href=True)
+    if not a:
+        if td: print("SKIP", " ".join(tr.get_text(" ").split())[:200])
+        continue
     cells = [" ".join(c.get_text(" ").split()) for c in td]
     if len(rows) < 6: print("CELLS", [c[:160] for c in cells])
     rows.append({"route": a.get_text(strip=True), "url": a["href"], **{f"c{i}": c[:200] for i, c in enumerate(cells[1:], 1)},
