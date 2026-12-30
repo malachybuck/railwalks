@@ -31,10 +31,13 @@ function hubsFor(w, from) {
   return w.hubs.filter((h) => !from || from === NO_HUB || h.hub === from);
 }
 
+// True if the start is a TfL station, even if you'd come home another way.
+const onTfl = (w) => Boolean(w.tfl) || w.start_code.startsWith("940");
+
 function startsFrom(w, from) {
   if (from === TFL) return Boolean(w.tfl);
-  if (from === NO_HUB) return !w.hubs.length && !w.tfl;
-  return !from || hubsFor(w, from).length > 0 || (from === LONDON && Boolean(w.tfl));
+  if (from === NO_HUB) return !w.hubs.length && !onTfl(w);
+  return !from || hubsFor(w, from).length > 0 || (from === LONDON && onTfl(w));
 }
 
 // Every timed trip to a walk on the chosen day, quickest first.
@@ -107,6 +110,7 @@ function tflText(w) {
 function tripText(w, day) {
   const t = w.trip;
   if (!t && w.tfl) return tflText(w);
+  if (!t && onTfl(w)) return "Starts at a Tube station, but finishes off the TfL network";
   if (!t) return !w.hubs.length ? "" : `From ${andList(w.hubs.map((h) => shortHub(h.hub)))}`
     + (w.start_code.startsWith("9100") ? `. No usual ${DAY_NAMES[day]} morning train, so check first.` : "");
   const often = Math.round(t.trains_per_hour);
