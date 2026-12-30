@@ -22,6 +22,9 @@ To refresh by hand, open the **Actions** tab, choose **Get data**, press **Run w
   and after **Walk list** if new walks have been added
 - **Everything**: the full monthly refresh
 
+Times from every station are in `data/from/`, one small file each, so the page only
+loads the station someone picks.
+
 Walks whose stations can't be worked out go to `data/review.csv`. To settle one,
 add its id and station codes (from `data/stations.csv`) to `data/overrides.csv`.
 

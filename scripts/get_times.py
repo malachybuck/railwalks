@@ -9,6 +9,7 @@ station-to-station walk.
 Saves:
   data/times.csv    day, terminal, station, minutes, trains an hour, changes, operator
   data/tickets.csv  terminal, start, finish, station the return ticket should be to
+  data/from/        the same from every other station (see all_stations.py)
   data/service.csv  how many trains call at each station on a Saturday, a Sunday and a weekday
 
 Run:  python scripts/get_times.py --service    (just service.csv, needed to match stations)
@@ -290,7 +291,7 @@ def main():
     wanted = {(h, to_crs[w["start_code"]]) for w in walks for h in HUB_CRS if w["start_code"] in to_crs}
     wanted = {(h, s) for h, s in wanted if HUB_CRS[h] != s}
     hubs = sorted({h for h, _ in wanted})
-    out = []
+    out, day_arrays = [], {}
     for day, group in groups.items():
         leave_from, leave_by = LEAVE[day]
         found = defaultdict(lambda: {"any": [], "direct": [], "ops": Counter()})
@@ -310,6 +311,7 @@ def main():
                                 direct[x[3], y[3]].append((x[2], y[1], trip_op[t]))
             rows.sort()
             a = np.array(rows, np.int32)
+            day_arrays[d] = (np.ascontiguousarray(a.T), len(trips))
             for hub in hubs:
                 start = ids[HUB_CRS[hub]]
                 leave = sorted({r[0] for r in rows if r[3] == start and r[6] and r[0] < leave_by})
@@ -377,6 +379,16 @@ def main():
     pd.DataFrame([(*k, v) for k, v in sorted(tickets.items())],
                  columns=["hub", "start_code", "end_code", "ticket_to"]).to_csv(DATA / "tickets.csv", index=False)
     print(f"{len(tickets)} terminal-and-walk pairs work on one return")
+
+    # The same again from every station in the country.
+    import all_stations
+    rail = station[station["kind"] == "rail"]
+    names = {}
+    for code, c in sorted(match_codes(set(rail.index), station, crs, place).items()):
+        exact = any(crs.get(x) == c for x in rail.loc[code, "all_codes"].split())
+        if c not in names or exact:
+            names[c] = rail.loc[code, "name"]
+    all_stations.save_all(walks, day_arrays, groups, calls, trip_days, ids, change, graph, to_crs, place, names)
 
 
 if __name__ == "__main__":
