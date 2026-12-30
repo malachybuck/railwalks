@@ -3,7 +3,9 @@
 const $ = (id) => document.getElementById(id);
 const form = $("filters"), list = $("walks"), sortBox = $("sort");
 const FIELDS = ["from", "day", "journey", "ticket", "length", "route", "difficulty", "area", "source", "q"];
-const NO_HUB = "none";
+// Special choices in the "from" list, besides single stations.
+const NO_HUB = "none", LONDON = "london", TFL = "tfl";
+const inLondon = (hub) => hub.startsWith("London ") || hub === "Moorgate";
 const PAGE = 100, FEW_TRAINS = 16;
 const DAY_NAMES = { "": "Saturday", sun: "Sunday", wd: "weekday" };
 let limit = PAGE;
@@ -22,20 +24,32 @@ function state() {
   return f;
 }
 
+// The starting points of a walk that fit the choice in the headline.
+function hubsFor(w, from) {
+  if (from === TFL) return [];
+  if (from === LONDON) return w.hubs.filter((h) => inLondon(h.hub));
+  return w.hubs.filter((h) => !from || from === NO_HUB || h.hub === from);
+}
+
+function startsFrom(w, from) {
+  if (from === TFL) return Boolean(w.tfl);
+  if (from === NO_HUB) return !w.hubs.length && !w.tfl;
+  return !from || hubsFor(w, from).length > 0 || (from === LONDON && Boolean(w.tfl));
+}
+
 // Every timed trip to a walk on the chosen day, quickest first.
 function journeys(w, f) {
-  const from = f.from === NO_HUB ? "" : f.from;
-  return w.hubs.filter((h) => !from || h.hub === from)
+  return hubsFor(w, f.from)
     .map((h) => (f.day ? { ...h, journey_mins: null, ...h[f.day] } : h))
     .filter((h) => h.journey_mins)
     .sort((a, b) => a.journey_mins - b.journey_mins);
 }
 
 function matches(w, f) {
-  if (f.from === NO_HUB ? w.hubs.length : f.from && !w.hubs.some((h) => h.hub === f.from)) return false;
+  if (!startsFrom(w, f.from)) return false;
   if (!w.runs.includes(f.day || "sat")) return false;
   if (f.journey && !(journeys(w, f)[0]?.journey_mins <= +f.journey)) return false;
-  if (f.ticket && !w.hubs.some((h) => h.ticket_to && (!f.from || h.hub === f.from))) return false;
+  if (f.ticket && !hubsFor(w, f.from).some((h) => h.ticket_to)) return false;
   if (f.length) {
     const [min, max] = f.length.split("-").map(Number);
     if (w.distance_km < min || w.distance_km >= max) return false;
@@ -84,15 +98,21 @@ function duration(mins) {
   return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(" ");
 }
 
+function tflText(w) {
+  const some = (lines) => andList(lines.length > 4 ? [...lines.slice(0, 3), "others"] : lines);
+  const there = some(w.tfl.start), back = some(w.tfl.end);
+  return there === back ? `<strong>TfL:</strong> ${there}` : `<strong>TfL:</strong> ${there}, then home on the ${back}`;
+}
+
 function tripText(w, day) {
   const t = w.trip;
-  if (!t && w.start_code.startsWith("940")) return "On the Tube or DLR";
+  if (!t && w.tfl) return tflText(w);
   if (!t) return !w.hubs.length ? "" : `From ${andList(w.hubs.map((h) => shortHub(h.hub)))}`
     + (w.start_code.startsWith("9100") ? `. No usual ${DAY_NAMES[day]} morning train, so check first.` : "");
   const often = Math.round(t.trains_per_hour);
   const rate = t.trains_per_hour < 0.75 ? "less than hourly" : often === 1 ? "hourly" : `${often} trains an hour`;
   const how = t.changes ? `${t.changes} ${t.changes === 1 ? "change" : "changes"}` : "direct";
-  const others = w.hubs.filter((h) => h.hub !== t.hub && (day ? h[day] : h.journey_mins)).map((h) => shortHub(h.hub));
+  const others = (inLondon(t.hub) && $("hub").value === LONDON ? hubsFor(w, LONDON) : w.hubs).filter((h) => h.hub !== t.hub && (day ? h[day] : h.journey_mins)).map((h) => shortHub(h.hub));
   return `<strong>${duration(t.journey_mins)} from ${shortHub(t.hub)}</strong>, ${how}, ${rate}`
     + (others.length ? `<br>Also from ${andList(others)}` : "");
 }
@@ -117,6 +137,8 @@ function row(w) {
 }
 
 function update() {
+  // Train times and return tickets don't apply to TfL journeys.
+  for (const name of ["journey", "ticket"]) form.elements[name].disabled = $("hub").value === TFL;
   const f = state();
   shown = walks.filter((w) => matches(w, f));
   for (const w of shown) w.trip = journeys(w, f)[0];
@@ -228,10 +250,10 @@ async function start() {
     w.text = plain([w.title, w.start_station, w.end_station, w.region, w.protected_area || "", ...w.landscape].join(" "));
   }
   const hubs = [...new Set(walks.flatMap((w) => w.hubs.map((h) => h.hub)))].sort();
-  const inLondon = (h) => h.startsWith("London ") || h === "Moorgate";
   for (const [label, group] of [["London", hubs.filter(inLondon)], ["Other cities", hubs.filter((h) => !inLondon(h))]]) {
     const g = document.createElement("optgroup");
     g.label = label;
+    if (label === "London") g.append(new Option("any London station", LONDON), new Option("any Tube or TfL station", TFL));
     g.append(...group.map((h) => new Option(h, h)));
     $("hub").append(g);
   }

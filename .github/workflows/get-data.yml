@@ -129,6 +129,9 @@ jobs:
       - id: slowways
         continue-on-error: true
         run: python -u scripts/extract_slowways.py
+      - id: tfl
+        continue-on-error: true
+        run: python scripts/get_tfl.py
       - id: areas
         continue-on-error: true
         run: python -u scripts/get_areas.py

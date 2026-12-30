@@ -18,6 +18,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from get_stations import clean_name
+
 DATA = Path("data")
 HUBS = {
     "CHX": "London Charing Cross", "CST": "London Cannon Street", "EUS": "London Euston",
@@ -317,6 +319,28 @@ def settle_places(walk, stations):
     return (start, end, None) if 1 < km_apart(start, end) <= limit else (*top, None)
 
 
+def tfl_lines(stations):
+    """The TfL lines at each of our stations, including a Tube station next door."""
+    if not (DATA / "tfl.csv").exists():
+        return {}
+    plain = lambda n: norm(re.sub(r"\s*\(.*?\)", "", clean_name(n))).removeprefix("london ")
+    stops = [{**r, "plain": plain(r["name"]), "lines": r["lines"].split("|")}
+             for r in pd.read_csv(DATA / "tfl.csv").to_dict("records")]
+    found = {}
+    for s in stations.rows:
+        codes = {c.replace("9100", "910G", 1) for c in s["all_codes"].split()}
+        lines = []
+        for t in stops:
+            if abs(t["lat"] - s["lat"]) > 0.01 or abs(t["lon"] - s["lon"]) > 0.015:
+                continue
+            km = km_apart(s, t)
+            if t["code"] in codes or km < 0.2 or (km < 0.6 and t["plain"] == plain(s["name"])):
+                lines += t["lines"]
+        if lines:
+            found[s["code"]] = sorted(set(lines))
+    return found
+
+
 def load_times():
     """Journey times and tickets from get_times.py, if it has been run."""
     if not (DATA / "times.csv").exists():
@@ -373,6 +397,7 @@ def main():
     areas = dict(pd.read_csv(DATA / "areas.csv", keep_default_na=False).values) if (DATA / "areas.csv").exists() else {}
     swc, short, slow = load_swc(), load_swc("swc_short.csv"), load_slowways()
     centres = region_centres(swc, stations)
+    tfl = tfl_lines(stations)
     today = date.today().isoformat()
 
     out_file = DATA / "walks.json"
@@ -419,6 +444,9 @@ def main():
             "end_lat": end["lat"], "end_lon": end["lon"],
             "region": w["region"], "protected_area": w["protected_area"],
             "hubs": hubs,
+            # Only when both ends are on the TfL network.
+            "tfl": {"start": tfl[start["code"]], "end": tfl[end["code"]]}
+                   if start["code"] in tfl and end["code"] in tfl else None,
             "runs": runs,
             "few_trains": [{"station": s["name"], **{day: calls[day][s["code"]] for day in DAYS}}
                            for s in ([start] if start is end else [start, end])

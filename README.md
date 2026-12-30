@@ -30,4 +30,5 @@ add its id and station codes (from `data/stations.csv`) to `data/overrides.csv`.
 - Stations: NaPTAN, Department for Transport
 - Train times: [Planar Network GB timetable](https://planarnetwork.github.io/gb-transit/) through [Transitous](https://transitous.org/sources/). Contains data derived from Rail Delivery Group under RSP Data Licence, DfT under OGL v3.0 and National Rail Enquiries under National Rail Enquiries Knowledgebase Licence
 - Walks: [Saturday Walkers Club](https://www.walkingclub.org.uk/), and [Slow Ways](https://beta.slowways.org/) (© Slow Ways contributors) from a [collection by Hugh Hudson](https://beta.slowways.org/user/waylist/station-to-station-slowways/14706)
+- TfL lines: Powered by TfL Open Data
 - Counties: [postcodes.io](https://postcodes.io/)

@@ -48,6 +48,7 @@ select option, select optgroup { color: var(--ink); background: #fff; font-size:
 .walk h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; text-wrap: balance; }
 .walk h2 a:hover { color: var(--path); }
 .walk p { margin: .2rem 0 0; color: var(--soft); }
+.filters select:disabled { opacity: .5; }
 .walk p strong { color: var(--ink); font-weight: 600; }
 .walk .ticket { color: var(--green); }
 .walk .few { color: #8a3b00; font-weight: 600; }
