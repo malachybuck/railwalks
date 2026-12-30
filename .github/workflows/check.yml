@@ -1,0 +1,21 @@
+name: Check unclear
+on:
+  push:
+    branches: [tfl]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          python3 - <<'P'
+          import json,urllib.request as u,time
+          H={"User-Agent":"RailWalksIndex/0.1 (non-commercial; github.com railwalks)"}
+          g=lambda p: json.load(u.urlopen(u.Request("https://api.tfl.gov.uk"+p,headers=H),timeout=60))
+          L=g("/Line/Mode/tube,dlr,overground,elizabeth-line,tram")
+          print("LINES",[(x["id"],x["name"],x["modeName"]) for x in L])
+          for i in ("northern","elizabeth","windrush"):
+              s=g(f"/Line/{i}/StopPoints"); print("STOPS",i,len(s),[(x["naptanId"],x["commonName"],x["lat"],x["lon"]) for x in s[:4]]); time.sleep(1)
+          P
