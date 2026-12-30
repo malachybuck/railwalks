@@ -1,0 +1,41 @@
+name: Check unclear
+on:
+  push:
+    branches: [everystation]
+    paths: ["scripts/**"]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt numba
+      - run: time python -u scripts/get_times.py
+      - run: |
+          python - <<'P'
+          import json,pandas as pd
+          t=pd.read_csv('data/times.csv'); idx=dict((n,c) for c,n in json.load(open('data/from/index.json')))
+          for hub in t.hub.unique():
+              n=hub if hub in idx else hub.replace('Birmingham New Street','Birmingham New Street')
+              if n not in idx: print('NOIDX',hub); continue
+              f=json.load(open(f"data/from/{idx[n]}-times.json"))['to']; x=t[(t.hub==hub)&(t.mins<=120)]
+              same=diff=miss=0; ex=[]
+              for r in x.itertuples():
+                  v=f.get(r.station_code[4:]); v=v and v[['sat','sun','wd'].index(r.day)]
+                  if not v: miss+=1; continue
+                  if v[0]==r.mins and v[2]==r.changes: same+=1
+                  else: diff+=1; ex.append((r.station_code,r.day,r.mins,r.changes,v))
+              print('CMP',hub,'same',same,'diff',diff,'miss',miss,'slower',sum(e[4][0]>e[2] for e in ex),ex[:2])
+          for n in ('Clapham Junction','Brighton','Reading','Lewes','Inverness','Penzance','Durham','Settle'):
+              f=json.load(open(f"data/from/{idx[n]}-times.json")); print('ST',n,len(f['to']),len(f['one']),list(f['to'].items())[:4])
+          P
+          du -sh data/from; tar czf - data/from | wc -c; ls -S data/from | head -3 | while read f; do wc -c data/from/$f; done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: from
+          path: data/from
