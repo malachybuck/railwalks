@@ -4,11 +4,12 @@ const $ = (id) => document.getElementById(id);
 const form = $("filters"), list = $("walks"), sortBox = $("sort");
 const FIELDS = ["from", "day", "journey", "ticket", "length", "route", "difficulty", "area", "source", "q"];
 // Special choices in the "from" list, besides single stations.
-const NO_HUB = "none", LONDON = "london", TFL = "tfl";
+const LONDON = "london", TFL = "tfl";
+const CITIES = ["BHM", "BRI", "CDF", "EDB", "EXD", "GLC", "GLQ", "LDS", "LIV", "MAN", "NCL", "NOT", "SHF", "YRK"];
 const inLondon = (hub) => hub.startsWith("London ") || hub === "Moorgate";
 const PAGE = 100, FEW_TRAINS = 16;
 const DAY_NAMES = { "": "Saturday", sun: "Sunday", wd: "weekday" };
-let limit = PAGE;
+let limit = PAGE, sortChosen = false;
 let walks = [], shown = [], map = null, layer = null;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -24,32 +25,36 @@ function state() {
   return f;
 }
 
+// Three-letter codes are single stations, whose times load when they're chosen.
+const isStation = (from) => /^[A-Z]{3}$/.test(from);
+
 // The starting points of a walk that fit the choice in the headline.
 function hubsFor(w, from) {
   if (from === TFL) return [];
   if (from === LONDON) return w.hubs.filter((h) => inLondon(h.hub));
-  return w.hubs.filter((h) => !from || from === NO_HUB || h.hub === from);
+  if (isStation(from)) return w.local ? [w.local] : [];
+  return w.hubs.filter((h) => !from || h.hub === from);
 }
 
 // True if the start is a TfL station, even if you'd come home another way.
 const onTfl = (w) => Boolean(w.tfl) || w.start_code.startsWith("940");
 
-function startsFrom(w, from) {
-  if (from === TFL) return Boolean(w.tfl);
-  if (from === NO_HUB) return !w.hubs.length && !onTfl(w);
-  return !from || hubsFor(w, from).length > 0 || (from === LONDON && onTfl(w));
+function startsFrom(w, f) {
+  if (f.from === TFL) return Boolean(w.tfl);
+  if (isStation(f.from)) return journeys(w, f).length > 0;
+  return !f.from || hubsFor(w, f.from).length > 0 || (f.from === LONDON && onTfl(w));
 }
 
 // Every timed trip to a walk on the chosen day, quickest first.
 function journeys(w, f) {
   return hubsFor(w, f.from)
     .map((h) => (f.day ? { ...h, journey_mins: null, ...h[f.day] } : h))
-    .filter((h) => h.journey_mins)
+    .filter((h) => h.journey_mins !== null)
     .sort((a, b) => a.journey_mins - b.journey_mins);
 }
 
 function matches(w, f) {
-  if (!startsFrom(w, f.from)) return false;
+  if (!startsFrom(w, f)) return false;
   if (!w.runs.includes(f.day || "sat")) return false;
   if (f.journey && !(journeys(w, f)[0]?.journey_mins <= +f.journey)) return false;
   if (f.ticket && !hubsFor(w, f.from).some((h) => h.ticket_to)) return false;
@@ -113,11 +118,13 @@ function tripText(w, day) {
   if (!t && onTfl(w)) return "Starts at a Tube station, but finishes off the TfL network";
   if (!t) return !w.hubs.length ? "" : `From ${andList(w.hubs.map((h) => shortHub(h.hub)))}`
     + (w.start_code.startsWith("9100") ? `. No usual ${DAY_NAMES[day]} morning train, so check first.` : "");
+  if (t.journey_mins === 0) return `<strong>Starts at ${esc(t.hub)}</strong>, so no train needed to get there`;
   const often = Math.round(t.trains_per_hour);
   const rate = t.trains_per_hour < 0.75 ? "less than hourly" : often === 1 ? "hourly" : `${often} trains an hour`;
-  const how = t.changes ? `${t.changes} ${t.changes === 1 ? "change" : "changes"}` : "direct";
-  const others = (inLondon(t.hub) && $("hub").value === LONDON ? hubsFor(w, LONDON) : w.hubs).filter((h) => h.hub !== t.hub && (day ? h[day] : h.journey_mins)).map((h) => shortHub(h.hub));
-  return `<strong>${duration(t.journey_mins)} from ${shortHub(t.hub)}</strong>, ${how}, ${rate}`
+  const how = t.changes ? `${t.changes} ${t.changes === 1 ? "change" : "changes"}${t.crossed ? " and crossing London" : ""}` : "direct";
+  const from = $("from").value;
+  const others = (from === LONDON ? hubsFor(w, LONDON) : isStation(from) ? [] : w.hubs).filter((h) => h.hub !== t.hub && (day ? h[day] : h.journey_mins)).map((h) => shortHub(h.hub));
+  return `<strong>${duration(t.journey_mins)} from ${esc(shortHub(t.hub))}</strong>, ${how}, ${rate}`
     + (others.length ? `<br>Also from ${andList(others)}` : "");
 }
 
@@ -142,7 +149,7 @@ function row(w) {
 
 function update() {
   // Train times and return tickets don't apply to TfL journeys.
-  for (const name of ["journey", "ticket"]) form.elements[name].disabled = $("hub").value === TFL;
+  for (const name of ["journey", "ticket"]) form.elements[name].disabled = $("from").value === TFL;
   const f = state();
   shown = walks.filter((w) => matches(w, f));
   for (const w of shown) w.trip = journeys(w, f)[0];
@@ -153,12 +160,13 @@ function update() {
   limit = PAGE;
   $("more").hidden = shown.length <= limit;
   list.innerHTML = shown.length ? shown.slice(0, limit).map(row).join("")
+    : isStation(f.from) && !walks.some((w) => w.local) ? `<li class="empty">We don't have any walks within two hours of ${esc($("hub").value)} by train.</li>`
     : `<li class="empty">No walks match all of these filters. Try a longer train journey or a different length, or clear the filters to start again.</li>`;
   drawMap();
 
   const params = new URLSearchParams();
   for (const k of FIELDS) if (f[k]) params.set(k, f[k]);
-  if (sortBox.value !== "title") params.set("sort", sortBox.value);
+  if (sortChosen) params.set("sort", sortBox.value);
   if (!$("map-panel").hidden) params.set("map", "1");
   const query = params.toString();
   history.replaceState(null, "", query ? `?${query}` : location.pathname);
@@ -229,6 +237,124 @@ function showMap(open) {
   if (open) map.invalidateSize();
 }
 
+/* ---------- choosing where to start ---------- */
+
+let places = [];        // everything you can choose: { value, name, group }
+let options = [], current = 0, asked = 0;
+
+function findPlaces(text) {
+  const q = plain(text).trim();
+  if (!q) return places.filter((p) => p.group);
+  const score = (p) => {
+    const name = plain(p.name).replace(/^london /, "");
+    if (name.startsWith(q) || plain(p.name).startsWith(q)) return name === q ? 0 : 1;
+    if (p.value.toLowerCase() === q) return 1;
+    return ` ${name}`.includes(` ${q}`) ? 2 : 9;
+  };
+  return places.map((p) => [score(p), p]).filter(([n]) => n < 9)
+    .sort((a, b) => a[0] - b[0] || Boolean(b[1].group) - Boolean(a[1].group) || a[1].name.localeCompare(b[1].name))
+    .slice(0, 12).map(([, p]) => ({ ...p, group: null }));
+}
+
+function openPlaces(text) {
+  options = findPlaces(text);
+  current = 0;
+  let group = null, html = text ? "" : `<li role="presentation">Type any station name, or choose one of these</li>`;
+  options.forEach((p, i) => {
+    if (p.group && p.group !== group && p.group !== "Everywhere") html += `<li role="presentation">${p.group}</li>`;
+    group = p.group;
+    html += `<li role="option" id="place-${i}" data-i="${i}">${esc(p.name)}</li>`;
+  });
+  $("hub-list").innerHTML = options.length ? html
+    : `<li role="presentation">No railway station has that name. For the Tube or DLR, choose \u201cany Tube or TfL station\u201d.</li>`;
+  $("hub-list").hidden = false;
+  $("hub").setAttribute("aria-expanded", "true");
+  markPlace(0);
+}
+
+function markPlace(i) {
+  if (!options.length) return $("hub").removeAttribute("aria-activedescendant");
+  current = (i + options.length) % options.length;
+  for (const li of $("hub-list").querySelectorAll("[role=option]")) li.setAttribute("aria-selected", Number(li.dataset.i) === current);
+  $("hub").setAttribute("aria-activedescendant", `place-${current}`);
+  if (current) $(`place-${current}`).scrollIntoView({ block: "nearest" });
+}
+
+function closePlaces() {
+  $("hub-list").hidden = true;
+  $("hub").setAttribute("aria-expanded", "false");
+  $("hub").removeAttribute("aria-activedescendant");
+  $("hub").value = (places.find((p) => p.value === $("from").value) || places[0]).name;
+}
+
+// Attach the chosen station's train times to each walk.
+async function loadTimes(place) {
+  const res = await fetch(`data/from/${place.value}-times.json`);
+  if (!res.ok) throw new Error(res.status);
+  const data = await res.json();
+  const day = (d) => d ? { journey_mins: d[0], trains_per_hour: d[1], changes: d[2] % 10, crossed: d[2] >= 10 } : null;
+  return () => {
+    for (const w of walks) {
+      const start = w.start_code.slice(4), found = w.start_code.startsWith("9100") && data.to[start];
+      if (!found) { w.local = null; continue; }
+      const [sat, sun, wd] = found.map(day);
+      const one = data.one[`${start}>${w.end_code.slice(4)}`];
+      const here = found[0] && found[0][0] === 0;
+      w.local = { hub: place.name, journey_mins: null, ...sat, sun, wd,
+        ticket_to: w.region === "London" || here ? null : w.route_type === "circular" ? w.start_station
+          : one === undefined ? null : one ? w.end_station : w.start_station };
+    }
+  };
+}
+
+async function choosePlace(value) {
+  const place = places.find((p) => p.value === value) || places[0], ask = ++asked;
+  let attach = () => { for (const w of walks) w.local = null; };
+  if (isStation(place.value)) {
+    $("count").textContent = "Loading train times";
+    try {
+      attach = await loadTimes(place);
+    } catch {
+      if (ask !== asked) return;
+      closePlaces();
+      update();
+      $("count").textContent = `Train times from ${place.name} didn't load. Check your connection and try again.`;
+      return;
+    }
+    if (ask !== asked) return;      // another station was chosen while this one loaded
+  }
+  attach();
+  $("from").value = place.value;
+  closePlaces();
+  if (!sortChosen) sortBox.value = isStation(place.value) || inLondon(place.value) || place.value === LONDON ? "quick" : "title";
+  update();
+}
+
+function setUpPlaces() {
+  const box = $("hub"), menu = $("hub-list");
+  box.addEventListener("focus", () => { box.select(); openPlaces(""); });
+  box.addEventListener("click", () => { if (menu.hidden) { box.select(); openPlaces(""); } });
+  box.addEventListener("input", (e) => { e.stopPropagation(); openPlaces(box.value); });
+  box.addEventListener("blur", closePlaces);
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (menu.hidden) openPlaces(""); else markPlace(current + (e.key === "ArrowDown" ? 1 : -1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (!menu.hidden && options.length) choosePlace(options[current].value);
+    } else if (e.key === "Escape" && !menu.hidden) {
+      e.preventDefault();
+      closePlaces();
+    }
+  });
+  menu.addEventListener("mousedown", (e) => e.preventDefault());    // keep the box focused
+  menu.addEventListener("click", (e) => {
+    const li = e.target.closest("[role=option]");
+    if (li) { choosePlace(options[Number(li.dataset.i)].value); box.blur(); }
+  });
+}
+
 /* ---------- start ---------- */
 
 function fill(select, values, label = (v) => v) {
@@ -253,31 +379,34 @@ async function start() {
   for (const w of walks) {
     w.text = plain([w.title, w.start_station, w.end_station, w.region, w.protected_area || "", ...w.landscape].join(" "));
   }
-  const hubs = [...new Set(walks.flatMap((w) => w.hubs.map((h) => h.hub)))].sort();
-  for (const [label, group] of [["London", hubs.filter(inLondon)], ["Other cities", hubs.filter((h) => !inLondon(h))]]) {
-    const g = document.createElement("optgroup");
-    g.label = label;
-    if (label === "London") g.append(new Option("any London station", LONDON), new Option("any Tube or TfL station", TFL));
-    g.append(...group.map((h) => new Option(h, h)));
-    $("hub").append(g);
-  }
-  $("hub").add(new Option("somewhere else", NO_HUB));
+  const stations = await fetch("data/from/index.json").then((r) => r.ok ? r.json() : []).catch(() => []);
+  const terminals = [...new Set(walks.flatMap((w) => w.hubs.map((h) => h.hub)))].filter(inLondon).sort();
+  const isTerminal = (name) => terminals.some((t) => name === t || name === `${t} International`);
+  places = [
+    { value: "", name: "anywhere", group: "Everywhere" },
+    { value: LONDON, name: "any London station", group: "London" },
+    { value: TFL, name: "any Tube or TfL station", group: "London" },
+    ...terminals.map((name) => ({ value: name, name, group: "London" })),
+    ...CITIES.map((c) => stations.find(([code]) => code === c)).filter(Boolean)
+      .map(([value, name]) => ({ value, name, group: "Other cities" })),
+    ...stations.filter(([code, name]) => !CITIES.includes(code) && !isTerminal(name)).map(([value, name]) => ({ value, name })),
+  ];
   fill($("area"), [...new Set(walks.map((w) => w.region).filter(Boolean))].sort());
   fill($("source"), [...new Set(walks.map((w) => w.source))].sort());
 
   const params = new URLSearchParams(location.search);
   for (const k of FIELDS) {
     const el = form.querySelector(`[name="${k}"]`);
-    if (!params.has(k)) continue;
+    if (!params.has(k) || k === "from") continue;
     el.value = params.get(k);
     if (el.selectedIndex === -1) el.value = "";   // an old or mistyped link
   }
-  if (SORTS[params.get("sort")]) sortBox.value = params.get("sort");
+  if (SORTS[params.get("sort")]) { sortBox.value = params.get("sort"); sortChosen = true; }
   showMap(params.has("map"));
 
   form.addEventListener("input", update);
   form.addEventListener("submit", (e) => { e.preventDefault(); list.focus(); });
-  sortBox.addEventListener("change", update);
+  sortBox.addEventListener("change", () => { sortChosen = true; update(); });
   const box = form.querySelector(".filters"), toggle = $("more-filters");
   const openFilters = (open) => {
     box.classList.toggle("open", open);
@@ -287,9 +416,13 @@ async function start() {
   toggle.addEventListener("click", () => openFilters(!box.classList.contains("open")));
   openFilters(["route", "difficulty", "area", "ticket", "source"].some((k) => params.get(k)));
   $("more").addEventListener("click", showMore);
-  $("clear").addEventListener("click", () => { form.reset(); update(); $("hub").focus(); });
+  $("clear").addEventListener("click", () => { form.reset(); choosePlace(""); });
   $("map-toggle").addEventListener("click", () => { showMap($("map-panel").hidden); update(); });
-  update();
+  setUpPlaces();
+  // Older links used the name of a city's station instead of its code.
+  const from = params.get("from") || "";
+  const chosen = places.find((p) => p.value === from) || places.find((p) => p.name === from || p.name === `Edinburgh` && from === "Edinburgh Waverley");
+  await choosePlace(chosen ? chosen.value : "");
 }
 
 start();
