@@ -68,6 +68,8 @@ h1 input::selection { background: var(--mint); color: var(--green-deep); }
 .path circle { fill: #fff; stroke: var(--ink); stroke-width: 3; }
 .facts { display: grid; gap: .1rem; }
 .facts span { color: var(--soft); }
+.facts .report { justify-self: start; color: var(--soft); font-size: .95rem; }
+.facts .report:hover { color: var(--path); }
 .facts strong { font-weight: 600; }
 .empty { padding-block: 3rem; font-size: 1.15rem; max-width: 36rem; }
 

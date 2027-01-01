@@ -128,6 +128,13 @@ function tripText(w, day) {
     + (others.length ? `<br>Also from ${andList(others)}` : "");
 }
 
+// Opens a new report on GitHub with the details of the walk already filled in.
+const REPORTS = "https://github.com/malachybuck/railwalks/issues/new";
+function reportUrl(w) {
+  const body = `What's wrong?\n\n\n\nIf it's about a train time, which station and day did you choose?\n\n\n\n---\nWalk: ${w.title} (${w.id})\nLink: ${w.url}\nStations: ${w.start_station} to ${w.end_station}`;
+  return `${REPORTS}?${new URLSearchParams({ title: `Problem with ${w.title}`, body })}`;
+}
+
 function row(w) {
   const day = $("day").value;
   const { here, back } = w.trip || {};
@@ -147,7 +154,8 @@ function row(w) {
     <div class="path">${pathSvg(w)}<b>${w.distance_km} km</b></div>
     <div class="facts"><strong>${effort(w)}</strong>
       <span>${hours(w.est_hours)} walking</span><span>${esc(w.region || "")}</span>
-      <span>On ${w.source === "Slow Ways" ? "Slow Ways" : "the Saturday Walkers Club site"}</span></div>
+      <span>On ${w.source === "Slow Ways" ? "Slow Ways" : "the Saturday Walkers Club site"}</span>
+      <a class="report" href="${esc(reportUrl(w))}" aria-label="Report a problem with ${esc(w.title)}">Report a problem</a></div>
   </li>`;
 }
 
