@@ -64,6 +64,8 @@ jobs:
       - run: python -u scripts/extract_swc_short.py
       - run: python -u scripts/extract_slowways.py
       - run: python scripts/build_walks.py
+        env:
+          LISTS_READ: "1"
       - name: Save the walks
         run: |
           git config user.name "github-actions[bot]"
@@ -120,13 +122,18 @@ jobs:
       - id: stations
         continue-on-error: true
         run: python scripts/get_stations.py
+      # PAUSED on the monthly run until the Saturday Walkers Club and Slow Ways have
+      # said they're happy with it. To resume, delete the three "if:" lines below.
       - id: club
+        if: github.event_name != 'schedule'
         continue-on-error: true
         run: python -u scripts/fetch_swc.py --list-only --refresh-list && python scripts/extract_swc.py
       - id: short
+        if: github.event_name != 'schedule'
         continue-on-error: true
         run: python -u scripts/extract_swc_short.py
       - id: slowways
+        if: github.event_name != 'schedule'
         continue-on-error: true
         run: python -u scripts/extract_slowways.py
       - id: tfl
@@ -138,8 +145,12 @@ jobs:
       # If any of these fail, nothing is saved and the live site stays as it was.
       - run: python -u scripts/get_times.py --service
       - run: python scripts/build_walks.py
+        env:
+          LISTS_READ: ${{ github.event_name != 'schedule' && '1' || '' }}
       - run: python -u scripts/get_times.py
       - run: python scripts/build_walks.py
+        env:
+          LISTS_READ: ${{ github.event_name != 'schedule' && '1' || '' }}
       - name: Save everything
         run: |
           git config user.name "github-actions[bot]"

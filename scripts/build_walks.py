@@ -11,6 +11,7 @@ Run:  python scripts/build_walks.py
 
 import json
 import math
+import os
 import re
 import sys
 from datetime import date
@@ -401,9 +402,12 @@ def main():
     today = date.today().isoformat()
 
     out_file = DATA / "walks.json"
-    added = {}
+    added, listed = {}, {}
     if out_file.exists():
-        added = {w["id"]: w["date_added"] for w in json.loads(out_file.read_text(encoding="utf-8"))}
+        before = json.loads(out_file.read_text(encoding="utf-8"))
+        added = {w["id"]: w["date_added"] for w in before}
+        if not os.environ.get("LISTS_READ"):        # the source lists weren't read this time
+            listed = {w["id"]: w["last_listed"] for w in before}
     over = pd.read_csv(DATA / "overrides.csv", dtype=str, keep_default_na=False)
     overrides = {r["id"]: r for r in over.to_dict("records")}
 
@@ -437,7 +441,7 @@ def main():
         hubs = hub_entries(w, start, end, times, tickets, stations)
         out.append({
             "id": w["id"], "title": w["title"], "url": w["url"], "source": w["source"],
-            "date_added": added.get(w["id"], today), "last_listed": today,
+            "date_added": added.get(w["id"], today), "last_listed": listed.get(w["id"], today),
             "start_station": start["name"], "start_code": start["code"],
             "start_lat": start["lat"], "start_lon": start["lon"],
             "end_station": end["name"], "end_code": end["code"],

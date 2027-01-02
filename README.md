@@ -9,7 +9,8 @@ reading `data/walks.json`. There is no build step.
 
 ## Fetching data
 
-Everything refreshes by itself on the 3rd of each month. If a source is down or its
+Train times refresh by themselves on the 3rd of each month. Re-reading the walk lists is
+paused on that run until both sources have agreed to it (see `get-data.yml`). If a source is down or its
 page has changed, its old data is kept and the run is marked as failed.
 
 To refresh by hand, open the **Actions** tab, choose **Get data**, press **Run workflow** and pick:
